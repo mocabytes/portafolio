@@ -18,7 +18,7 @@ const navLinks = NAV_LINKS;
     <div class="nav-track">
       {
         navLinks.map((link) => (
-          <a href={link.href} class="nav-link">
+          <a href={link.href} class="nav-link" data-section={link.id}>
             {link.label}
           </a>
         ))
@@ -72,7 +72,7 @@ const navLinks = NAV_LINKS;
 
       {
         navLinks.map((link, i) => (
-          <a href={link.href} class="nav-menu-link" style={`--i: ${i}`}>
+          <a href={link.href} class="nav-menu-link" style={`--i: ${i}`} data-section={link.id}>
             <span class="menu-link-bar" aria-hidden="true" />
 
             <span class="menu-link-index" aria-hidden="true">
@@ -438,12 +438,25 @@ const navLinks = NAV_LINKS;
   }
 
   .nav-brand:hover {
-    transform: translateY(-2px);
+    transform: translateY(-2px) rotate(360deg);
   }
 
   .brand-logo {
     width: 28px;
     height: 28px;
+    animation: spinIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: 0.2s;
+  }
+
+  @keyframes spinIn {
+    from {
+      opacity: 0;
+      transform: rotate(-180deg) scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
   }
 
   .nav-track {

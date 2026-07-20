@@ -88,44 +88,6 @@ export const PROJECTS: Project[] = [
     codeUrl: "https://github.com/mocabytes/Manos-Creativas",
   },
   {
-    id: "taskmanager",
-    title: "TaskFlow - Gestor de Proyectos",
-    status: "deployed",
-    description:
-      "Aplicación web para gestión de proyectos y tareas con sistema de colaboración en tiempo real.",
-    longDescription:
-      "TaskFlow es una aplicación de gestión de proyectos inspirada en Trello pero optimizada para equipos pequeños. **Retos técnicos:** Implementación de WebSockets para sincronización en tiempo real, arquitectura de componentes reutilizables en React, y sistema de autenticación JWT. **Resultados:** Plataforma funcional con tableros Kanban, arrastrar y soltar, notificaciones en tiempo real, y sistema de comentarios. Backend en Node.js con Express y base de datos MongoDB.",
-    accentColor: "#3B82F6",
-    techStack: ["react", "typescript", "nodejs", "express", "mongodb", "socket.io"],
-    images: [
-      {
-        src: "coming-soon.webp",
-        alt: "Dashboard de TaskFlow",
-      },
-    ],
-    demoUrl: "https://taskflow-demo.vercel.app/",
-    codeUrl: "https://github.com/mocabytes/taskflow",
-  },
-  {
-    id: "weatherapp",
-    title: "WeatherNow - Aplicación del Clima",
-    status: "deployed",
-    description:
-      "Aplicación del clima con geolocalización automática y pronósticos de 7 días.",
-    longDescription:
-      "WeatherNow es una aplicación del clima moderna que utiliza la API de OpenWeatherMap. **Retos técnicos:** Implementación de geolocalización del navegador, manejo de errores de API, y diseño responsive. **Resultados:** Aplicación funcional con datos en tiempo real, pronósticos extendidos, y detección automática de ubicación. Desarrollada con React y TailwindCSS para un diseño limpio y moderno.",
-    accentColor: "#F59E0B",
-    techStack: ["react", "typescript", "tailwindcss", "openweathermap-api"],
-    images: [
-      {
-        src: "coming-soon.webp",
-        alt: "Interfaz de WeatherNow",
-      },
-    ],
-    demoUrl: "https://weathernow-demo.vercel.app/",
-    codeUrl: "https://github.com/mocabytes/weathernow",
-  },
-  {
     id: "portfolio",
     title: "Portfolio Personal - Maria Serrano",
     status: "deployed",

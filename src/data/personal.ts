@@ -58,7 +58,7 @@ export const STATS: StatConfig[] = [
     duration: 2500,
   },
   {
-    target: 5,
+    target: 3,
     prefix: "+",
     label: "Proyectos Completados",
     variant: "alt",

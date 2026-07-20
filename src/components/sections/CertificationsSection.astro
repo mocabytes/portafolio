@@ -1,5 +1,7 @@
 ---
 
+
+
 import { CERTIFICATIONS } from "@data/certifications";
 
 ---
@@ -8,17 +10,31 @@ import { CERTIFICATIONS } from "@data/certifications";
 
 <section id="certificaciones" class="section-wrapper certifications-section">
 
+
+
   <div class="section-heading reveal-item">
+
+
 
     <h2 class="title-block">
 
-      <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
+
+
+      <span class="bracket bracket--open" aria-hidden="true"><</span>
+
+
 
       <span class="title-main">Certificaciones</span>
 
-      <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
+
+
+      <span class="bracket bracket--close" aria-hidden="true">/></span>
+
+
 
     </h2>
+
+
 
   </div>
 
@@ -26,49 +42,95 @@ import { CERTIFICATIONS } from "@data/certifications";
 
   <div class="certifications-grid stagger-children">
 
+
+
     {CERTIFICATIONS.map((cert, index) => (
+
+
 
       <div class={`cert-card stagger-${index + 1}`}>
 
+
+
         <div class="cert-icon">
+
+
 
           {cert.category === "language" && (
 
+
+
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+
+
 
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
 
+
+
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+
+
 
             </svg>
 
+
+
           )}
+
+
 
           {cert.category === "technical" && (
 
+
+
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+
+
 
               <path d="M12 2L2 7l10 5 10-5-10-5z" />
 
+
+
               <path d="M2 17l10 5 10-5" />
+
+
 
               <path d="M2 12l10 5 10-5" />
 
+
+
             </svg>
 
+
+
           )}
+
+
 
           {cert.category === "other" && (
 
+
+
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+
+
 
               <circle cx="12" cy="8" r="6" />
 
+
+
               <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
+
+
 
             </svg>
 
+
+
           )}
+
+
 
         </div>
 
@@ -76,41 +138,79 @@ import { CERTIFICATIONS } from "@data/certifications";
 
         <div class="cert-content">
 
+
+
           <h3 class="cert-name">{cert.name}</h3>
+
+
 
           <p class="cert-issuer">{cert.issuer}</p>
 
+
+
           <p class="cert-date">{cert.date}</p>
+
+
 
           {cert.description && <p class="cert-description">{cert.description}</p>}
 
+
+
           {cert.url && (
+
+
 
             <a href={cert.url} class="cert-link" target="_blank" rel="noopener noreferrer">
 
+
+
               <span>Ver credencial</span>
+
+
 
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 
+
+
                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+
+
 
                 <polyline points="15 3 21 3 21 9" />
 
+
+
                 <line x1="10" y1="14" x2="21" y2="3" />
+
+
 
               </svg>
 
+
+
             </a>
+
+
 
           )}
 
+
+
         </div>
+
+
 
       </div>
 
+
+
     ))}
 
+
+
   </div>
+
+
 
 </section>
 
@@ -120,11 +220,19 @@ import { CERTIFICATIONS } from "@data/certifications";
 
   .certifications-section {
 
+
+
     display: flex;
+
+
 
     flex-direction: column;
 
+
+
     align-items: center;
+
+
 
   }
 
@@ -132,15 +240,27 @@ import { CERTIFICATIONS } from "@data/certifications";
 
   .certifications-grid {
 
+
+
     display: grid;
+
+
 
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 
+
+
     gap: var(--space-6);
+
+
 
     width: 100%;
 
+
+
     max-width: 1200px;
+
+
 
   }
 
@@ -148,29 +268,59 @@ import { CERTIFICATIONS } from "@data/certifications";
 
   .cert-card {
 
+
+
     display: flex;
+
+
 
     gap: var(--space-4);
 
+
+
     padding: var(--space-5);
+
+
 
     background: var(--color-bg-elevated);
 
+
+
     backdrop-filter: blur(14px);
+
+
 
     -webkit-backdrop-filter: blur(14px);
 
+
+
     border: 1px solid var(--color-border-default);
+
+
 
     border-radius: 12px;
 
+
+
     transition:
+
+
 
       border-color 0.3s var(--ease-out-quint),
 
+
+
       transform 0.3s var(--ease-out-quint),
 
+
+
       background 0.3s var(--ease-out-quint);
+
+
+
+    height: 100%;
+
+
 
   }
 
@@ -178,11 +328,19 @@ import { CERTIFICATIONS } from "@data/certifications";
 
   .cert-card:hover {
 
+
+
     border-color: var(--color-accent);
+
+
 
     background: var(--color-bg-elevated);
 
+
+
     transform: translateY(-2px);
+
+
 
   }
 
@@ -190,23 +348,43 @@ import { CERTIFICATIONS } from "@data/certifications";
 
   .cert-icon {
 
+
+
     display: flex;
+
+
 
     align-items: center;
 
+
+
     justify-content: center;
+
+
 
     width: 48px;
 
+
+
     height: 48px;
+
+
 
     background: var(--color-accent-muted);
 
+
+
     border-radius: 10px;
+
+
 
     color: var(--color-accent);
 
+
+
     flex-shrink: 0;
+
+
 
   }
 
@@ -214,13 +392,23 @@ import { CERTIFICATIONS } from "@data/certifications";
 
   .cert-content {
 
+
+
     display: flex;
+
+
 
     flex-direction: column;
 
+
+
     gap: var(--space-2);
 
+
+
     flex: 1;
+
+
 
   }
 
@@ -228,13 +416,23 @@ import { CERTIFICATIONS } from "@data/certifications";
 
   .cert-name {
 
+
+
     font-size: 1rem;
+
+
 
     font-weight: 600;
 
+
+
     color: var(--color-text-primary);
 
+
+
     margin: 0;
+
+
 
   }
 
@@ -242,11 +440,19 @@ import { CERTIFICATIONS } from "@data/certifications";
 
   .cert-issuer {
 
+
+
     font-size: 0.875rem;
+
+
 
     color: var(--color-accent);
 
+
+
     margin: 0;
+
+
 
   }
 
@@ -254,13 +460,23 @@ import { CERTIFICATIONS } from "@data/certifications";
 
   .cert-date {
 
+
+
     font-family: var(--font-mono);
+
+
 
     font-size: 0.75rem;
 
+
+
     color: var(--color-text-secondary);
 
+
+
     margin: 0;
+
+
 
   }
 
@@ -268,13 +484,23 @@ import { CERTIFICATIONS } from "@data/certifications";
 
   .cert-description {
 
+
+
     font-size: 0.875rem;
+
+
 
     color: var(--color-text-secondary);
 
+
+
     line-height: 1.5;
 
+
+
     margin: 0;
+
+
 
   }
 
@@ -282,21 +508,39 @@ import { CERTIFICATIONS } from "@data/certifications";
 
   .cert-link {
 
+
+
     display: inline-flex;
+
+
 
     align-items: center;
 
+
+
     gap: 4px;
+
+
 
     font-size: 0.875rem;
 
+
+
     color: var(--color-accent);
+
+
 
     text-decoration: none;
 
-    margin-top: var(--space-2);
+
+
+    margin-top: auto;
+
+
 
     transition: color 0.2s var(--ease-out-quint);
+
+
 
   }
 
@@ -304,7 +548,11 @@ import { CERTIFICATIONS } from "@data/certifications";
 
   .cert-link:hover {
 
+
+
     color: var(--color-accent-hover);
+
+
 
   }
 
@@ -312,9 +560,15 @@ import { CERTIFICATIONS } from "@data/certifications";
 
   @media (max-width: 640px) {
 
+
+
     .certifications-grid {
 
+
+
       grid-template-columns: 1fr;
+
+
 
     }
 
@@ -322,9 +576,15 @@ import { CERTIFICATIONS } from "@data/certifications";
 
     .cert-card {
 
+
+
       padding: var(--space-4);
 
+
+
     }
+
+
 
   }
 
