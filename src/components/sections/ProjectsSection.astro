@@ -1,6 +1,7 @@
 ---
 import ProjectCardGrid from "@components/react/ProjectCardGrid.tsx";
 import ProjectLightbox from "@components/react/ProjectLightbox.tsx";
+import ProjectSearch from "@components/react/ProjectSearch.tsx";
 import { PROJECTS } from "@data/projects";
 ---
 
@@ -8,14 +9,51 @@ import { PROJECTS } from "@data/projects";
   <div class="section-heading reveal-item">
     <h2 class="title-block">
       <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
-      <span class="title-main">Proyectos</span>
+      <span class="title-main" data-i18n="projects.title">Proyectos</span>
       <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
     </h2>
   </div>
 
-  <ProjectCardGrid projects={PROJECTS} client:load />
-  <ProjectLightbox projects={PROJECTS} client:load />
+  <ProjectSearch projects={PROJECTS} client:idle />
+
+  <div class="projects-filters reveal-item">
+    <button class="filter-btn filter-btn--active" data-filter="all" data-i18n="projects.filter.all">Todos</button>
+    <button class="filter-btn" data-filter="development" data-i18n="projects.filter.development">En Desarrollo</button>
+    <button class="filter-btn" data-filter="deployed" data-i18n="projects.filter.deployed">Desplegados</button>
+  </div>
+
+  <ProjectCardGrid projects={PROJECTS} client:visible />
+  <ProjectLightbox projects={PROJECTS} client:idle />
 </section>
+
+<script>
+  (function() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+
+        // Update active button
+        filterButtons.forEach(btn => btn.classList.remove('filter-btn--active'));
+        button.classList.add('filter-btn--active');
+
+        // Filter projects
+        projectCards.forEach(card => {
+          const status = card.dataset.status;
+          if (filter === 'all' || status === filter) {
+            card.style.display = '';
+            card.classList.add('reveal-item');
+          } else {
+            card.style.display = 'none';
+            card.classList.remove('reveal-item');
+          }
+        });
+      });
+    });
+  })();
+</script>
 
 <style>
   .projects-section {
@@ -26,9 +64,51 @@ import { PROJECTS } from "@data/projects";
     padding: 24px;
   }
 
+  .projects-filters {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .filter-btn {
+    padding: 0.5rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-default);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-out-quint);
+  }
+
+  .filter-btn:hover {
+    color: var(--color-text-primary);
+    border-color: var(--color-accent);
+    background: var(--color-accent-muted);
+  }
+
+  .filter-btn--active {
+    color: var(--color-text-primary);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
   @media (max-width: 640px) {
     .projects-section {
       padding: var(--space-6) var(--space-4);
+    }
+
+    .projects-filters {
+      gap: var(--space-2);
+    }
+
+    .filter-btn {
+      padding: 0.4rem 0.8rem;
+      font-size: 0.6875rem;
     }
   }
 </style>

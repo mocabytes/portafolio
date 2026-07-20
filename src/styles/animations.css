@@ -65,6 +65,11 @@
   }
 }
 
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
 @keyframes bg-drift {
   0% {
     background-position: 0% 50%;
@@ -86,6 +91,22 @@
   }
 }
 
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 /* === UTILITY CLASSES === */
 
 .animate-fade-in-up {
@@ -103,6 +124,10 @@
 
 .animate-float {
   animation: float 20s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
 }
 
 .animate-shimmer {
@@ -164,4 +189,38 @@
 }
 .revealed > .stagger-6 {
   transition-delay: 400ms;
+}
+.revealed > .stagger-7 {
+  transition-delay: 480ms;
+}
+.revealed > .stagger-8 {
+  transition-delay: 560ms;
+}
+
+/* === GLOW TEXT EFFECT === */
+.glow-text {
+  text-shadow: 0 0 40px var(--color-accent-muted), 0 0 80px var(--color-accent-muted);
+}
+
+/* === GLASS CARD BASE === */
+.glass-card {
+  background: rgb(19 19 23 / 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--color-border-default);
+  border-radius: 14px;
+  transition:
+    border-color 0.3s var(--ease-out-quint),
+    transform 0.4s var(--ease-spring),
+    box-shadow 0.4s var(--ease-out-quint),
+    background 0.3s var(--ease-out-quint);
+}
+
+.glass-card:hover {
+  border-color: rgb(139 92 246 / 0.25);
+  transform: translateY(-3px);
+  box-shadow:
+    0 8px 30px rgb(0 0 0 / 0.35),
+    0 0 40px rgb(139 92 246 / 0.04);
+  background: rgb(19 19 23 / 0.6);
 }

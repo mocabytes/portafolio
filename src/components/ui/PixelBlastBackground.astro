@@ -1,0 +1,80 @@
+---
+import PixelBlast from "@components/react/PixelBlast.jsx";
+
+export interface Props {
+  variant?: "square" | "circle" | "triangle" | "diamond";
+  pixelSize?: number;
+  color?: string;
+  patternScale?: number;
+  patternDensity?: number;
+  pixelSizeJitter?: number;
+  enableRipples?: boolean;
+  rippleSpeed?: number;
+  rippleThickness?: number;
+  rippleIntensityScale?: number;
+  liquid?: boolean;
+  liquidStrength?: number;
+  liquidRadius?: number;
+  liquidWobbleSpeed?: number;
+  speed?: number;
+  edgeFade?: number;
+  transparent?: boolean;
+}
+
+const {
+  variant = "circle",
+  pixelSize = 4,
+  color = "#84CC16",
+  patternScale = 3,
+  patternDensity = 1.2,
+  pixelSizeJitter = 0.5,
+  enableRipples = true,
+  rippleSpeed = 0.4,
+  rippleThickness = 0.12,
+  rippleIntensityScale = 1.5,
+  liquid = false,
+  liquidStrength = 0.12,
+  liquidRadius = 1.2,
+  liquidWobbleSpeed = 5,
+  speed = 0.6,
+  edgeFade = 0.25,
+  transparent = false,
+} = Astro.props;
+---
+
+<div class="pixel-blast-bg" aria-hidden="true">
+  <PixelBlast
+    variant={variant}
+    pixelSize={pixelSize}
+    color={color}
+    patternScale={patternScale}
+    patternDensity={patternDensity}
+    pixelSizeJitter={pixelSizeJitter}
+    enableRipples={enableRipples}
+    rippleSpeed={rippleSpeed}
+    rippleThickness={rippleThickness}
+    rippleIntensityScale={rippleIntensityScale}
+    liquid={liquid}
+    liquidStrength={liquidStrength}
+    liquidRadius={liquidRadius}
+    liquidWobbleSpeed={liquidWobbleSpeed}
+    speed={speed}
+    edgeFade={edgeFade}
+    transparent={transparent}
+    client:load
+  />
+</div>
+
+<style>
+  .pixel-blast-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .pixel-blast-bg canvas {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none;
+  }
+</style>

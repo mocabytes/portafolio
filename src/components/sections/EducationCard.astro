@@ -1,7 +1,7 @@
 ---
 import { EDUCATION, getProgressRingDash } from "@data/education";
 
-const { degree, institution, address, yearRange, status, progress } = EDUCATION;
+const { degree: originalDegree, institution: originalInstitution, address: originalAddress, yearRange: originalYearRange, status: originalStatus, progress } = EDUCATION;
 const ringDash = getProgressRingDash();
 ---
 
@@ -37,16 +37,16 @@ const ringDash = getProgressRingDash();
 
   <div class="edu-card__inner">
     <div class="edu-info">
-      <h3 class="edu-degree">{degree}</h3>
+      <h3 class="edu-degree" data-translate="data.education.degree">{originalDegree}</h3>
       <div class="edu-institution-row">
-        <span class="edu-institution">{institution}</span>
+        <span class="edu-institution" data-translate="data.education.institution">{originalInstitution}</span>
       </div>
-      <span class="edu-address">{address}</span>
+      <span class="edu-address" data-translate="data.education.address">{originalAddress}</span>
       <div class="edu-meta">
-        <span class="edu-year">{yearRange}</span>
+        <span class="edu-year" data-translate-present="data.present">{originalYearRange}</span>
         <span class="edu-status">
           <span class="edu-status__dot" aria-hidden="true"></span>
-          {status}
+          <span data-translate="data.education.status">{originalStatus}</span>
         </span>
       </div>
     </div>
@@ -74,7 +74,7 @@ const ringDash = getProgressRingDash();
         </svg>
         <div class="edu-gpa-ring__content">
           <span class="edu-gpa-ring__value">{progress.value}</span>
-          <span class="edu-gpa-ring__label">{progress.label}</span>
+          <span class="edu-gpa-ring__label" data-translate="data.education.progressLabel">{progress.label}</span>
         </div>
       </div>
     </div>
@@ -88,7 +88,7 @@ const ringDash = getProgressRingDash();
     position: relative;
     width: 100%;
     max-width: 780px;
-    background: rgb(19 19 23 / 0.45);
+    background: var(--color-bg-elevated);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--color-border-default);

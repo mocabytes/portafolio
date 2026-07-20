@@ -1,6 +1,7 @@
 import { useState, useCallback } from "react";
 import { PERSONAL } from "@data/personal";
 import { CONTACT_TEXT } from "@data/contact";
+import { useLanguage } from "@lib/LanguageContext";
 import {
   MailIcon,
   MapPinIcon,
@@ -13,6 +14,7 @@ import {
 
 export default function ContactInfo({ className }: { className?: string }) {
   const [copied, setCopied] = useState(false);
+  const { language } = useLanguage();
 
   const handleCopyEmail = useCallback(async () => {
     try {
@@ -25,11 +27,20 @@ export default function ContactInfo({ className }: { className?: string }) {
   }, []);
 
   const { info } = CONTACT_TEXT;
+  const t = {
+    contactTitle: info.contactTitle,
+    availabilityTitle: info.availabilityTitle,
+    cvTitle: info.cvTitle,
+    cvDownload: info.cvDownload,
+    socialTitle: info.socialTitle,
+    copied: language === 'es' ? "Copiado" : "Copied",
+    copyEmail: language === 'es' ? "Copiar email al portapapeles" : "Copy email to clipboard",
+  };
 
   return (
     <div className={`contact-info ${className ?? ""}`}>
       <div className="info-card">
-        <h4 className="info-card-title">{info.contactTitle}</h4>
+        <h4 className="info-card-title">{t.contactTitle}</h4>
         <ul className="info-list">
           <li className="info-item">
             <MailIcon />
@@ -39,7 +50,7 @@ export default function ContactInfo({ className }: { className?: string }) {
                 type="button"
                 className="copy-btn"
                 onClick={handleCopyEmail}
-                aria-label={copied ? "Copiado" : "Copiar email al portapapeles"}
+                aria-label={copied ? t.copied : t.copyEmail}
               >
                 {copied ? <CheckmarkIcon /> : <CopyIcon />}
               </button>
@@ -53,7 +64,7 @@ export default function ContactInfo({ className }: { className?: string }) {
       </div>
 
       <div className="info-card">
-        <h4 className="info-card-title">{info.availabilityTitle}</h4>
+        <h4 className="info-card-title">{t.availabilityTitle}</h4>
         <p className="info-availability">
           <span className="availability-dot" aria-hidden="true" />
           {PERSONAL.availability}
@@ -61,15 +72,15 @@ export default function ContactInfo({ className }: { className?: string }) {
       </div>
 
       <div className="info-card">
-        <h4 className="info-card-title">{info.cvTitle}</h4>
+        <h4 className="info-card-title">{t.cvTitle}</h4>
         <a href={PERSONAL.cvPath} className="cv-download-link" download>
           <DownloadIcon />
-          {info.cvDownload}
+          {t.cvDownload}
         </a>
       </div>
 
       <div className="info-card">
-        <h4 className="info-card-title">{info.socialTitle}</h4>
+        <h4 className="info-card-title">{t.socialTitle}</h4>
         <div className="info-social">
           <a
             href={PERSONAL.social.github}

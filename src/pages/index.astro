@@ -6,6 +6,8 @@ import Navbar from "@components/sections/Navbar.astro";
 import HeroSection from "@components/sections/HeroSection.astro";
 import Profile from "@components/sections/Profile.astro";
 import StrengthsSection from "@components/sections/StrengthsSection.astro";
+import ExperienceSection from "@components/sections/ExperienceSection.astro";
+import CertificationsSection from "@components/sections/CertificationsSection.astro";
 import ProjectsSection from "@components/sections/ProjectsSection.astro";
 import ContactForm from "@components/react/ContactForm.tsx";
 import SocialCircles from "@components/react/SocialCircles.tsx";
@@ -15,17 +17,18 @@ import { PERSONAL } from "@data/personal";
 
 <BaseLayout
   title={`${PERSONAL.name} — ${PERSONAL.jobTitle}`}
-  description="Desarrollador Full Stack especializado en Aplicaciones Web."
+  description="Maria Serrano - Desarrolladora Full Stack en Venezuela. Especialista en Laravel, React, Python, y desarrollo de software full stack. Inglés C1 certificado."
 >
-  <Navbar />
-  <SocialCircles client:load />
-
   <main class="page-container">
+    <Navbar />
+    <SocialCircles client:visible />
     <HeroSection />
     <Profile />
     <StrengthsSection />
+    <ExperienceSection />
+    <CertificationsSection />
     <ProjectsSection />
-    <ContactForm client:load />
+    <ContactForm client:visible />
   </main>
 </BaseLayout>
 

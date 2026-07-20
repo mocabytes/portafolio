@@ -2,14 +2,39 @@
 import "@styles/tokens.css";
 import "@styles/global.css";
 import "@styles/animations.css";
-import DarkVeilBackground from "@components/ui/DarkVeilBackground.astro";
+import Particles from "@components/react/Particles.jsx";
+import { PERSONAL } from "@data/personal";
+import { LanguageProvider } from "@lib/LanguageContext";
 
 export interface Props {
   title?: string;
   description?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description = "Maria Serrano - Desarrolladora Full Stack en Venezuela. Especialista en Laravel, React, Python, y desarrollo de software full stack. Inglés C1 certificado." } = Astro.props;
+
+const schemaOrgData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": PERSONAL.fullName,
+  "jobTitle": PERSONAL.jobTitle,
+  "email": PERSONAL.email,
+  "url": "https://mariaserrano.tech/",
+  "sameAs": [
+    PERSONAL.social.github,
+    PERSONAL.social.linkedin
+  ],
+  "knowsAbout": [
+    "Laravel",
+    "React",
+    "Python",
+    "TypeScript",
+    "PHP",
+    "Full Stack Development",
+    "Web Development"
+  ],
+  "description": PERSONAL.bio
+};
 ---
 
 <!doctype html>
@@ -23,27 +48,86 @@ const { title, description } = Astro.props;
 
     <link rel="icon" type="image/svg" href="/favicon.svg" />
 
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+
+    <!-- Preload critical fonts -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" />
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" as="style" />
+
+    <!-- Load fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
+
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:site_name"
-      content="Ariel Seijo — Desarrollador Full Stack"
-    />
+    <meta property="og:url" content="https://mariaserrano.tech/" />
+    <meta property="og:site_name" content="Maria Serrano — Full Stack Developer" />
+    <meta property="og:image" content="https://mariaserrano.tech/avatar-profile-img.svg" />
+    <meta property="og:image:width" content="400" />
+    <meta property="og:image:height" content="400" />
+    <meta property="og:image:alt" content="Maria Serrano - Desarrolladora Full Stack" />
+    <meta property="og:locale" content="es_ES" />
 
-    <title>{title ?? "Maria  — Desarrollador Full Stack"}</title>
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@mariaserrano" />
+    <meta name="twitter:creator" content="@mariaserrano" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://mariaserrano.tech/avatar-profile-img.svg" />
+
+    <!-- LinkedIn Card -->
+    <meta property="linkedin:owner" content="macastillejo" />
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrgData)} />
+
+    <!-- Plausible Analytics -->
+    <script defer data-domain="mariaserrano.tech" src="https://plausible.io/js/script.js"></script>
+
+    <title>{title ?? "Maria — Desarrolladora Full Stack"}</title>
   </head>
   <body class="loading">
+    <a href="#main-content" class="skip-link" id="skip-link" data-i18n="accessibility.skipLink">Saltar al contenido principal</a>
     <div class="page-loader" aria-hidden="true">
       <div class="page-loader__spinner"></div>
     </div>
-    <DarkVeilBackground />
-    <slot />
+    <Particles
+      client:visible
+      particleColors={["#7C3AED"]}
+      particleCount={200}
+      particleSpread={10}
+      speed={0.1}
+      particleBaseSize={100}
+      alphaParticles
+      disableRotation
+      className=""
+    />
+    <div id="main-content">
+      <LanguageProvider>
+        <slot />
+      </LanguageProvider>
+    </div>
 
     <script>
       (function () {
         var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+        var pageLoaded = false;
+
+        function finishLoading() {
+          if (pageLoaded) return;
+          pageLoaded = true;
+          document.body.classList.remove("loading");
+        }
+
+        window.addEventListener("darkveil-ready", finishLoading, { once: true });
+
+        window.addEventListener("load", function () {
+          window.setTimeout(finishLoading, 300);
+        }, { once: true });
 
         var observer = new IntersectionObserver(
           function (entries) {
@@ -64,6 +148,10 @@ const { title, description } = Astro.props;
           document
             .querySelectorAll(".stagger-children, .reveal-item")
             .forEach(function (el) {
+              // Skip elements inside React components to avoid hydration mismatch
+              if (el.closest('[data-astro-cid]') || el.closest('[data-react-component]')) {
+                return;
+              }
               if (motionQuery.matches) {
                 el.classList.add("revealed");
               } else {
@@ -77,24 +165,280 @@ const { title, description } = Astro.props;
         } else {
           observeAll();
         }
+
       })();
-    </script>
 
-    <script>
+      // Translation system for static content
       (function () {
-        var body = document.body;
-        var done = false;
+        const translations = {
+          es: {
+            "nav.home": "Inicio",
+            "nav.about": "Sobre Mi",
+            "nav.strengths": "Fortalezas",
+            "nav.experience": "Experiencia",
+            "nav.certifications": "Certificaciones",
+            "nav.projects": "Proyectos",
+            "nav.contact": "Contacto",
+            "hero.greeting": "Hola, soy",
+            "hero.role": "Desarrolladora Full Stack",
+            "hero.tagline": "Construyendo software. Conectando infraestructura.",
+            "hero.cta": "Ver Proyectos",
+            "hero.downloadCV": "Descargar CV",
+            "hero.contact": "Contactar",
+            "hero.scroll": "Scroll",
+            "profile.title": "Sobre Mi",
+            "profile.availability": "Disponible para nuevas oportunidades",
+            "profile.technologies": "Tecnologías",
+            "profile.education": "Educación",
+            "strengths.title": "Fortalezas",
+            "strengths.subtitle": "Lo que hago mejor",
+            "experience.title": "Experiencia",
+            "experience.subtitle": "Mi trayectoria profesional",
+            "certifications.title": "Certificaciones",
+            "certifications.subtitle": "Mis credenciales",
+            "certifications.viewCredential": "Ver credencial",
+            "projects.title": "Proyectos",
+            "projects.subtitle": "Mis trabajos destacados",
+            "projects.filter.all": "Todos",
+            "projects.filter.development": "En Desarrollo",
+            "projects.filter.deployed": "Desplegados",
+            "contact.title": "Contacto",
+            "contact.subtitle": "Hablemos",
+            "accessibility.skipLink": "Saltar al contenido principal",
+            // Data translations
+            "data.personal.availability": "Disponible para nuevas oportunidades",
+            "data.personal.tagline": "Construyendo software. Conectando infraestructura.",
+            "data.personal.bio": "Soy estudiante de Ingeniería Informática con un perfil híbrido que integra la lógica del desarrollo Full Stack y la gestión de infraestructura de redes. Gracias a mi nivel de inglés C1 certificado, me enfoco en diseñar aplicaciones estructuradas, optimizar flujos operativos y resolver problemas complejos mediante soluciones basadas en datos.",
+            "data.personal.jobTitle": "Desarrolladora Full Stack",
+            "data.stats.years": "Años de Experiencia",
+            "data.stats.projects": "Proyectos Completados",
+            "data.stats.technologies": "Tecnologías Dominadas",
+            "data.stats.english": "Inglés C1 Certificado",
+            "data.strengths.hire": "¿Por qué contratarme?",
+            "data.strengths.differentiate": "¿Qué me diferencia?",
+            "data.present": "Presente",
+            "data.academicProject": "Proyecto Académico",
+            "data.education.degree": "Ingeniería en Informática",
+            "data.education.institution": "Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI)",
+            "data.education.address": "Caracas, Venezuela",
+            "data.education.status": "En curso",
+            "data.education.progressLabel": "Completado",
+            "data.tech.frontend": "FRONTEND",
+            "data.tech.backend": "BACKEND",
+            "data.tech.database": "BASES DE DATOS",
+            "data.tech.tools": "HERRAMIENTAS Y SISTEMAS",
+            "data.projects.searchPlaceholder": "Buscar proyectos...",
+            "data.projects.status.development": "DESARROLLO",
+            "data.projects.status.deployed": "PRODUCCIÓN",
+            "data.projects.code": "Código",
+            // Experience data
+            "data.experience.Freelance.position": "Desarrolladora Full Stack",
+            "data.experience.Freelance.description": "Desarrollo de aplicaciones web personalizadas para clientes, enfocándome en soluciones escalables y optimizadas.",
+            "data.experience.Proyecto Académico.position": "Desarrolladora Backend",
+            "data.experience.Proyecto Académico.description": "Desarrollo de sistemas de gestión académica como parte de proyectos universitarios, aplicando arquitectura MVC y buenas prácticas de desarrollo.",
+            "data.experience.Asistencia Técnica Independiente.position": "Soporte Técnico y Redes",
+            "data.experience.Asistencia Técnica Independiente.description": "Soporte técnico a pequeñas empresas y usuarios domésticos, incluyendo configuración de redes, mantenimiento de equipos y migración de sistemas.",
+            // Certifications data
+            "data.certifications.Inglés C1 - Advanced.name": "Inglés C1 - Advanced",
+            "data.certifications.Inglés C1 - Advanced.description": "Nivel avanzado de inglés certificado, capacidad para comunicarse efectivamente en entornos profesionales y técnicos.",
+            "data.certifications.Desarrollo Web Full Stack.name": "Desarrollo Web Full Stack",
+            "data.certifications.Desarrollo Web Full Stack.description": "Formación continua en tecnologías web modernas incluyendo React, Laravel, Python y arquitecturas cloud.",
+            // Stats labels
+            "data.stats.Años de Experiencia": "Años de Experiencia",
+            "data.stats.Proyectos Completados": "Proyectos Completados",
+            "data.stats.Tecnologías Dominadas": "Tecnologías Dominadas",
+            "data.stats.Inglés C1 Certificado": "Inglés C1 Certificado",
+          },
+          en: {
+            "nav.home": "Home",
+            "nav.about": "About",
+            "nav.strengths": "Strengths",
+            "nav.experience": "Experience",
+            "nav.certifications": "Certifications",
+            "nav.projects": "Projects",
+            "nav.contact": "Contact",
+            "hero.greeting": "Hi, I'm",
+            "hero.role": "Full Stack Developer",
+            "hero.tagline": "Building software. Connecting infrastructure.",
+            "hero.cta": "View Projects",
+            "hero.downloadCV": "Download CV",
+            "hero.contact": "Contact",
+            "hero.scroll": "Scroll",
+            "profile.title": "About Me",
+            "profile.availability": "Available for new opportunities",
+            "profile.technologies": "Technologies",
+            "profile.education": "Education",
+            "strengths.title": "Strengths",
+            "strengths.subtitle": "What I do best",
+            "experience.title": "Experience",
+            "experience.subtitle": "My professional journey",
+            "certifications.title": "Certifications",
+            "certifications.subtitle": "My credentials",
+            "certifications.viewCredential": "View credential",
+            "projects.title": "Projects",
+            "projects.subtitle": "Featured work",
+            "projects.filter.all": "All",
+            "projects.filter.development": "In Development",
+            "projects.filter.deployed": "Deployed",
+            "contact.title": "Contact",
+            "contact.subtitle": "Let's talk",
+            "accessibility.skipLink": "Skip to main content",
+            // Data translations
+            "data.personal.availability": "Available for new opportunities",
+            "data.personal.tagline": "Building software. Connecting infrastructure.",
+            "data.personal.bio": "I am a Computer Engineering student with a hybrid profile that integrates Full Stack development logic and network infrastructure management. Thanks to my certified C1 English level, I focus on designing structured applications, optimizing operational flows, and solving complex problems through data-driven solutions.",
+            "data.personal.jobTitle": "Full Stack Developer",
+            "data.stats.years": "Years of Experience",
+            "data.stats.projects": "Completed Projects",
+            "data.stats.technologies": "Mastered Technologies",
+            "data.stats.english": "Certified C1 English",
+            "data.strengths.hire": "Why hire me?",
+            "data.strengths.differentiate": "What sets me apart?",
+            "data.present": "Present",
+            "data.academicProject": "Academic Project",
+            "data.education.degree": "Computer Engineering",
+            "data.education.institution": "National Experimental University of Telecommunications and Informatics (UNETI)",
+            "data.education.address": "Caracas, Venezuela",
+            "data.education.status": "In Progress",
+            "data.education.progressLabel": "Completed",
+            "data.tech.frontend": "FRONTEND",
+            "data.tech.backend": "BACKEND",
+            "data.tech.database": "DATABASES",
+            "data.tech.tools": "TOOLS & SYSTEMS",
+            "data.projects.searchPlaceholder": "Search projects...",
+            "data.projects.status.development": "DEVELOPMENT",
+            "data.projects.status.deployed": "PRODUCTION",
+            "data.projects.code": "Code",
+            // Experience data
+            "data.experience.Freelance.position": "Full Stack Developer",
+            "data.experience.Freelance.description": "Development of custom web applications for clients, focusing on scalable and optimized solutions.",
+            "data.experience.Proyecto Académico.position": "Backend Developer",
+            "data.experience.Proyecto Académico.description": "Development of academic management systems as part of university projects, applying MVC architecture and development best practices.",
+            "data.experience.Asistencia Técnica Independiente.position": "Technical Support and Networks",
+            "data.experience.Asistencia Técnica Independiente.description": "Technical support for small businesses and home users, including network configuration, equipment maintenance, and system migration.",
+            // Certifications data
+            "data.certifications.Inglés C1 - Advanced.name": "English C1 - Advanced",
+            "data.certifications.Inglés C1 - Advanced.description": "Certified advanced English level, ability to communicate effectively in professional and technical environments.",
+            "data.certifications.Desarrollo Web Full Stack.name": "Full Stack Web Development",
+            "data.certifications.Desarrollo Web Full Stack.description": "Continuous training in modern web technologies including React, Laravel, Python, and cloud architectures.",
+            // Stats labels
+            "data.stats.Años de Experiencia": "Years of Experience",
+            "data.stats.Proyectos Completados": "Completed Projects",
+            "data.stats.Tecnologías Dominadas": "Mastered Technologies",
+            "data.stats.Inglés C1 Certificado": "Certified C1 English",
+          },
+        };
 
-        function finish() {
-          if (done) return;
-          done = true;
-          body.classList.remove("loading");
+        function updateTranslations(lang) {
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            const key = el.getAttribute('data-i18n');
+            if (translations[lang] && translations[lang][key]) {
+              el.textContent = translations[lang][key];
+            }
+          });
+
+          // Update nav links dynamically
+          const navLinks = {
+            'hero': translations[lang]['nav.home'],
+            'perfil': translations[lang]['nav.about'],
+            'fortalezas': translations[lang]['nav.strengths'],
+            'experiencia': translations[lang]['nav.experience'],
+            'certificaciones': translations[lang]['nav.certifications'],
+            'proyectos': translations[lang]['nav.projects'],
+            'contacto': translations[lang]['nav.contact']
+          };
+
+          document.querySelectorAll('[data-section]').forEach(function (el) {
+            const section = el.getAttribute('data-section');
+            if (navLinks[section]) {
+              el.textContent = navLinks[section];
+            }
+          });
+
+          // Update aria-labels for navigation
+          const nav = document.querySelector('.nav');
+          if (nav && translations[lang]['nav.ariaLabel']) {
+            nav.setAttribute('aria-label', translations[lang]['nav.ariaLabel']);
+          }
+
+          const navMenu = document.querySelector('#nav-menu');
+          if (navMenu && translations[lang]['nav.menuAriaLabel']) {
+            navMenu.setAttribute('aria-label', translations[lang]['nav.menuAriaLabel']);
+          }
+
+          // Update data-translated elements
+          document.querySelectorAll('[data-translate]').forEach(function (el) {
+            const key = el.getAttribute('data-translate');
+            if (translations[lang] && translations[lang][key]) {
+              el.textContent = translations[lang][key];
+            }
+          });
+
+          // Update placeholders
+          document.querySelectorAll('[data-translate-placeholder]').forEach(function (el) {
+            const key = el.getAttribute('data-translate-placeholder');
+            if (translations[lang] && translations[lang][key]) {
+              el.setAttribute('placeholder', translations[lang][key]);
+            }
+          });
+
+          // Update aria-labels with data-translate-aria
+          document.querySelectorAll('[data-translate-aria]').forEach(function (el) {
+            const key = el.getAttribute('data-translate-aria');
+            if (translations[lang] && translations[lang][key]) {
+              el.setAttribute('aria-label', translations[lang][key]);
+            }
+          });
+
+          // Replace "Presente" with translated version
+          document.querySelectorAll('[data-translate-present]').forEach(function (el) {
+            const key = el.getAttribute('data-translate-present');
+            if (translations[lang] && translations[lang][key]) {
+              el.textContent = el.textContent.replace('Presente', translations[lang][key]).replace('Present', translations[lang][key]);
+            }
+          });
+
+          // Update experience positions
+          document.querySelectorAll('[data-translate-position]').forEach(function (el) {
+            const key = el.getAttribute('data-translate-position');
+            if (translations[lang] && translations[lang]['data.experience.' + key]) {
+              el.textContent = translations[lang]['data.experience.' + key];
+            }
+          });
+
+          // Update experience descriptions
+          document.querySelectorAll('[data-translate-description]').forEach(function (el) {
+            const company = el.getAttribute('data-translate-description');
+            if (translations[lang] && translations[lang]['data.experience.' + company + '.description']) {
+              el.textContent = translations[lang]['data.experience.' + company + '.description'];
+            }
+          });
+
+          // Update certification names and descriptions
+          document.querySelectorAll('[data-translate-cert]').forEach(function (el) {
+            const certName = decodeURIComponent(el.getAttribute('data-translate-cert') || '');
+            if (translations[lang] && translations[lang]['data.certifications.' + certName + '.name']) {
+              el.textContent = translations[lang]['data.certifications.' + certName + '.name'];
+            }
+          });
+
+          // Update stat labels
+          document.querySelectorAll('[data-translate-label]').forEach(function (el) {
+            const label = el.getAttribute('data-translate-label');
+            if (translations[lang] && translations[lang]['data.stats.' + label]) {
+              el.textContent = translations[lang]['data.stats.' + label];
+            }
+          });
         }
 
-        window.addEventListener("darkveil-ready", finish, { once: true });
+        // Listen for language changes
+        window.addEventListener('languageChange', function (e) {
+          updateTranslations(e.detail.language);
+        });
 
-        // Safety fallback — 8 second timeout
-        setTimeout(finish, 8000);
+        // Initial translation
+        const savedLang = localStorage.getItem('language') || 'es';
+        updateTranslations(savedLang);
       })();
     </script>
   </body>

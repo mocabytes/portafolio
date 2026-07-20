@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import type { Project, ProjectStatus } from "@data/projects";
 import { getTechIcon } from "@data/techIcons";
+import { useLanguage } from "@lib/LanguageContext";
 import {
   ExternalLinkIcon,
   GalleryGridIcon,
@@ -35,16 +36,30 @@ function truncateAtLines(el: HTMLElement, text: string, lineHeight: number, maxL
   return lo > 0 ? text.slice(0, lo).trimEnd() : text.slice(0, 1);
 }
 
-const STATUS_CONFIG: Record<ProjectStatus, { label: string; dot: string; glow: string }> = {
-  deployed: {
-    label: "Produccion",
-    dot: "var(--color-success)",
-    glow: "var(--color-success-muted)",
+const STATUS_CONFIG: Record<string, Record<ProjectStatus, { label: string; dot: string; glow: string }>> = {
+  es: {
+    deployed: {
+      label: "PRODUCCIÓN",
+      dot: "var(--color-success)",
+      glow: "var(--color-success-muted)",
+    },
+    development: {
+      label: "DESARROLLO",
+      dot: "var(--color-warning)",
+      glow: "var(--color-warning-muted)",
+    },
   },
-  development: {
-    label: "Desarrollo",
-    dot: "var(--color-warning)",
-    glow: "var(--color-warning-muted)",
+  en: {
+    deployed: {
+      label: "PRODUCTION",
+      dot: "var(--color-success)",
+      glow: "var(--color-success-muted)",
+    },
+    development: {
+      label: "DEVELOPMENT",
+      dot: "var(--color-warning)",
+      glow: "var(--color-warning-muted)",
+    },
   },
 };
 
@@ -73,6 +88,13 @@ export default function ProjectCard({ project, index }: { project: Project; inde
   const measureRef = useRef<HTMLParagraphElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [truncatedText, setTruncatedText] = useState<string | null>(null);
+  const { language } = useLanguage();
+  const status = STATUS_CONFIG[language][project.status];
+  const viewMore = language === 'es' ? "Ver más" : "View more";
+  const viewLess = language === 'es' ? "Ver menos" : "View less";
+  const code = language === 'es' ? "Código" : "Code";
+  const viewGallery = language === 'es' ? `Ver galería de ${project.title}` : `View gallery of ${project.title}`;
+  const demoLabel = language === 'es' ? "Demo" : "Demo";
 
   // Measure exact truncation point (hidden element, no flicker)
   useLayoutEffect(() => {
@@ -86,7 +108,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         project.description,
         lh,
         MAX_LINES,
-        "\u2026Ver más",
+        `\u2026${viewMore}`,
       );
       setTruncatedText(result);
     };
@@ -107,15 +129,15 @@ export default function ProjectCard({ project, index }: { project: Project; inde
     );
   }, [project.id, project.images.length]);
 
-  const status = STATUS_CONFIG[project.status];
-  const accent = project.accentColor || "#8b5cf6";
+  const accent = project.accentColor || "#8B5CF6";
   const mainImage = project.images[0];
   const hasGallery = project.images.length > 1;
 
   return (
     <article
       ref={cardRef}
-      className="gallery-card"
+      className="gallery-card project-card"
+      data-status={project.status}
       style={{
         "--card-accent": accent,
         "--card-accent-muted": `${accent}1a`,
@@ -128,7 +150,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         onClick={handleImageClick}
         role="button"
         tabIndex={0}
-        aria-label={`Ver galería de ${project.title}`}
+        aria-label={viewGallery}
         onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
@@ -189,7 +211,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
                   className="gallery-card__inline-expand"
                   onClick={() => setExpanded(false)}
                 >
-                  Ver menos
+                  {viewLess}
                 </button>
               </>
             )
@@ -203,7 +225,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
                   className="gallery-card__inline-expand"
                   onClick={() => setExpanded(true)}
                 >
-                  Ver más
+                  {viewMore}
                 </button>
               </>
             )
@@ -217,10 +239,10 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           {project.techStack.map((tech) => {
             const svg = getTechIcon(tech);
             return (
-              <span className="gallery-card__pill" key={tech}>
+              <span className="tech-tag" key={tech}>
                 {svg && (
                   <span
-                    className="gallery-card__pill-icon"
+                    className="tech-tag-icon"
                     aria-hidden="true"
                     dangerouslySetInnerHTML={{ __html: svg }}
                   />
@@ -241,8 +263,8 @@ export default function ProjectCard({ project, index }: { project: Project; inde
               rel="noopener noreferrer"
               style={{ "--btn-accent": accent } as React.CSSProperties}
             >
-              <ExternalLinkIcon />
-              Demo
+               <ExternalLinkIcon />
+               {demoLabel}
             </a>
           )}
           {project.codeUrl && (
@@ -253,7 +275,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
               rel="noopener noreferrer"
             >
               <GitHubProjectIcon />
-              Código
+              {code}
             </a>
           )}
         </div>

@@ -1,57 +1,187 @@
 ---
-import { PERSONAL } from "@data/personal";
+import { PERSONAL, STATS } from "@data/personal";
 
 const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
 ---
 
 <section id="hero" class="section-wrapper hero-section">
+
   <div class="hero-grid">
+
     <div class="hero-content">
+
+      <div class="hero-badge">
+
+        <span class="hero-badge-dot" aria-hidden="true"></span>
+
+        <span data-i18n="profile.availability">{PERSONAL.availability}</span>
+
+      </div>
+
       <h1 class="hero-title">
-        {fullName}<br /><span class="hero-title-accent">{jobTitle}</span>
+
+        {fullName}<br /><span class="hero-title-accent" data-i18n="hero.role">{jobTitle}</span>
+
       </h1>
-      <p class="hero-description">{tagline}</p>
+      <p class="hero-description" data-i18n="hero.tagline">{tagline}</p>
 
       <div class="hero-actions">
-        <a href="#proyectos" class="btn btn-primary">Ver experiencia</a>
-        <a href="#contacto" class="btn btn-secondary">Contactar</a>
-        <a href={cvPath} class="btn btn-ghost" download>
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M8 11L8 1M8 11L5 8M8 11L11 8"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"></path>
-            <path
-              d="M2 13H14"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"></path>
+
+        <a href="#proyectos" class="btn btn-primary">
+
+          <span data-i18n="hero.cta">Ver proyectos</span>
+
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+
+            <path d="M5 12L9 8L5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
           </svg>
-          Descargar CV
+
         </a>
+        <a href="#contacto" class="btn btn-secondary" data-i18n="hero.contact">Contactar</a>
+        <a href={cvPath} class="btn btn-ghost" download>
+
+          <svg
+
+            width="16"
+
+            height="16"
+
+            viewBox="0 0 16 16"
+
+            fill="none"
+
+            aria-hidden="true"
+
+          >
+
+            <path
+
+              d="M8 11L8 1M8 11L5 8M8 11L11 8"
+
+              stroke="currentColor"
+
+              stroke-width="1.5"
+
+              stroke-linecap="round"
+
+              stroke-linejoin="round"></path>
+
+            <path
+
+              d="M2 13H14"
+
+              stroke="currentColor"
+
+              stroke-width="1.5"
+
+              stroke-linecap="round"></path>
+
+          </svg>
+
+          <span data-i18n="hero.downloadCV">Descargar CV</span>
+
+        </a>
+
       </div>
+
+      <div class="hero-metrics">
+
+        {STATS.slice(0, 3).map((stat) => (
+
+          <>
+
+            <div class="hero-metric">
+
+              <span class="hero-metric-value">{stat.prefix}{stat.target}</span>
+
+              <span class="hero-metric-label">{stat.label}</span>
+
+            </div>
+
+            {STATS.slice(0, 3).indexOf(stat) < 2 && (
+
+              <div class="hero-metric-divider" aria-hidden="true"></div>
+
+            )}
+
+          </>
+
+        ))}
+
+      </div>
+
     </div>
 
     <div class="hero-avatar">
-      <img src={avatar.hero} alt={fullName} width="400" height="400" />
+
+      <div class="hero-avatar-ring" aria-hidden="true">
+
+        <div class="hero-avatar-ring-inner"></div>
+
+      </div>
+      <div class="hero-avatar-image">
+
+        <img src={avatar.hero} alt={`${fullName} - ${jobTitle}`} width="400" height="400" />
+
+      </div>
+
     </div>
+
   </div>
+
+  <div class="hero-scroll-indicator" aria-hidden="true">
+
+    <div class="hero-bg-glow" aria-hidden="true"></div>
+
+    <span class="hero-scroll-text" data-i18n="hero.scroll">Scroll</span>
+
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="animate-bounce-subtle">
+
+      <path d="M8 12L4 8M8 12L12 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    </svg>
+
+  </div>
+
 </section>
 
 <style>
+  .hero-section {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-width: none;
+    margin-inline: 0;
+    padding-block: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Glow behind the scroll indicator */
+  .hero-bg-glow {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--color-accent-muted) 0%, transparent 65%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
   .hero-grid {
+    position: relative;
+    z-index: 1;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: 1.1fr 0.9fr;
     gap: clamp(var(--space-8), 4vw, var(--space-12));
-    align-items: stretch;
+    align-items: center;
     max-width: 1200px;
     width: 100%;
     padding: var(--content-padding);
@@ -67,16 +197,28 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
     min-width: 0;
   }
 
-  .hero-avatar {
-    display: flex;
-    justify-content: flex-end;
+  .hero-badge {
+    display: inline-flex;
     align-items: center;
-    border-radius: 20px;
-    overflow: hidden;
+    gap: 8px;
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    color: #4ade80;
+    background: rgb(74 222 128 / 0.08);
+    border: 1px solid rgb(74 222 128 / 0.15);
+    border-radius: 100px;
+    letter-spacing: 0.01em;
   }
 
-  .hero-avatar img {
-    object-fit: cover;
+  .hero-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px rgb(74 222 128 / 0.5);
+    animation: glow-pulse 2s ease-in-out infinite;
   }
 
   .hero-title {
@@ -91,6 +233,10 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
   .hero-title-accent {
     font-size: clamp(1.5rem, 4vw + 0.3rem, 3rem);
     color: var(--color-accent);
+    background: linear-gradient(135deg, var(--color-accent-hover), var(--color-accent), var(--color-border-active));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .hero-description {
@@ -108,88 +254,155 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
     gap: var(--space-5);
   }
 
+  .hero-metrics {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-default);
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .hero-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hero-metric-value {
+    font-family: var(--font-mono);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-metric-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-metric-divider {
+    width: 1px;
+    height: 32px;
+    background: var(--color-border-default);
+    flex-shrink: 0;
+  }
+
+  .hero-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .hero-avatar-ring {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border-hover);
+    animation: float-slow 6s ease-in-out infinite;
+  }
+
+  .hero-avatar-ring-inner {
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    border: 1px solid var(--color-accent-muted);
+  }
+
+  .hero-avatar-image {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--color-accent-hover-2);
+    box-shadow: 0 0 60px var(--color-accent-muted);
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-avatar-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.3;
+    transition: opacity 0.3s var(--ease-out-quint), transform 0.3s var(--ease-out-quint);
+    animation: fade-in-up 0.8s var(--ease-out-expo) 1s both;
+  }
+
+  .hero-scroll-indicator.hidden {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+    pointer-events: none;
+  }
+
+  .hero-scroll-indicator:hover {
+    opacity: 0.6;
+  }
+
+  .hero-scroll-text {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-text-secondary);
+  }
+
   @media (max-width: 1024px) {
-    .hero-avatar {
-      display: none;
-    }
-
-    .hero-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .hero-content {
-      align-items: center;
-      text-align: center;
-    }
-
-    .hero-title {
-      font-size: clamp(2.8rem, 8vw + 0.5rem, 5.5rem);
-    }
-
-    .hero-title-accent {
-      font-size: clamp(2rem, 6vw + 0.3rem, 4rem);
-    }
-
-    .hero-description {
-      font-size: clamp(1rem, 3vw + 0.3rem, 1rem);
-      margin-inline: auto;
-      max-width: 44rem;
-    }
-
-    .hero-actions {
-      justify-content: center;
-    }
+    .hero-avatar { display: flex; width: 200px; height: 200px; }
+    .hero-avatar-ring { width: 220px; height: 220px; }
+    .hero-avatar-ring-inner { inset: 8px; }
+    .hero-avatar-image { width: 180px; height: 180px; }
+    .hero-grid { grid-template-columns: 1fr; justify-items: center; }
+    .hero-content { align-items: center; text-align: center; }
+    .hero-title { font-size: clamp(2.8rem, 8vw + 0.5rem, 5.5rem); }
+    .hero-title-accent { font-size: clamp(2rem, 6vw + 0.3rem, 4rem); }
+    .hero-description { font-size: clamp(1rem, 3vw + 0.3rem, 1rem); margin-inline: auto; max-width: 44rem; }
+    .hero-actions { justify-content: center; }
+    .hero-metrics { justify-content: center; max-width: none; }
+    .hero-badge { margin-inline: auto; }
   }
 
   @media (max-width: 768px) {
-    .hero-grid {
-      gap: var(--space-8);
-    }
+    .hero-grid { gap: var(--space-8); }
   }
 
   @media (max-width: 640px) {
-    .hero-section {
-      height: 100vh;
-    }
-    .hero-grid {
-      place-items: center;
-    }
-
-    .hero-description {
-      max-width: 30ch;
-    }
-
-    .hero-content {
-      gap: var(--space-4);
-      justify-content: center;
-    }
-
-    .hero-description {
-      font-size: clamp(0.875rem, 3.5vw, 1rem);
-    }
-
-    .btn {
-      justify-content: center;
-    }
+    .hero-section { height: 100vh; }
+    .hero-grid { place-items: center; }
+    .hero-description { max-width: 30ch; }
+    .hero-content { gap: var(--space-4); justify-content: center; }
+    .hero-description { font-size: clamp(0.875rem, 3.5vw, 1rem); }
+    .btn { justify-content: center; }
+    .hero-metrics { flex-wrap: wrap; gap: var(--space-3); }
   }
 
   @media (max-width: 480px) {
-    .hero-actions {
-      align-items: center;
-    }
+    .hero-actions { align-items: center; }
+    a { width: 120px; height: 80%; font-size: 0.7rem; }
+    .hero-title { font-size: clamp(2.3rem, 3.5vw, 2rem); }
+    .hero-title-accent { font-size: clamp(1.6rem, 3.5vw, 2rem); }
+  }
 
-    a {
-      width: 120px;
-      height: 80%;
-      font-size: 0.7rem;
-    }
-
-    .hero-title {
-      font-size: clamp(2.3rem, 3.5vw, 2rem);
-    }
-
-    .hero-title-accent {
-      font-size: clamp(1.6rem, 3.5vw, 2rem);
-    }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bg-glow, .hero-avatar-ring, .hero-avatar-ring-inner { animation: none; }
   }
 </style>

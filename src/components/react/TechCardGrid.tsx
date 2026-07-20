@@ -1,6 +1,8 @@
-import { useRef, useEffect, useCallback } from "react";
+import { useRef, useEffect, useCallback, useState } from "react";
 import { TECH_DATA } from "@data/techData";
-import { getTechIcon } from "@data/techIcons"; // <-- Cambiado a tus iconos locales
+import { getTechIcon } from "@data/techIcons";
+import { useLanguage } from "@lib/LanguageContext";
+import { translations, type Language } from "@lib/translations";
 import "./TechCardGrid.css";
 
 interface TechCardProps {
@@ -30,8 +32,9 @@ function TechCard({ id, name, color }: TechCardProps) {
       card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
       card.style.setProperty("--my", `${e.clientY - rect.top}px`);
 
-      const rotateX = ((yPct - 50) / 50) * -5;
-      const rotateY = ((xPct - 50) / 50) * 5;
+      // Aumentamos el rango de rotación para un efecto 3D más pronunciado
+      const rotateX = ((yPct - 50) / 50) * -8;
+      const rotateY = ((xPct - 50) / 50) * 8;
       inner.style.setProperty("--rx", `${rotateX}deg`);
       inner.style.setProperty("--ry", `${rotateY}deg`);
 
@@ -58,9 +61,16 @@ function TechCard({ id, name, color }: TechCardProps) {
     if (!card) return;
     card.addEventListener("mousemove", handleMouseMove, { passive: true });
     card.addEventListener("mouseleave", handleMouseLeave);
+    card.addEventListener("mouseenter", () => {
+      // Efecto de entrada suave
+      if (innerRef.current) {
+        innerRef.current.style.transition = "transform 0.1s ease-out";
+      }
+    });
     return () => {
       card.removeEventListener("mousemove", handleMouseMove);
       card.removeEventListener("mouseleave", handleMouseLeave);
+      card.removeEventListener("mouseenter", () => {});
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
         rafRef.current = null;
@@ -89,10 +99,12 @@ function TechCard({ id, name, color }: TechCardProps) {
         style={{ "--rx": "0deg", "--ry": "0deg" } as React.CSSProperties}
       >
         <div className="tech-card__spotlight" aria-hidden="true" />
-        <div
-          className="tech-card__icon"
-          dangerouslySetInnerHTML={{ __html: svg }}
-        />
+        <div className="tech-card__icon-wrapper">
+          <div
+            className="tech-card__icon"
+            dangerouslySetInnerHTML={{ __html: svg }}
+          />
+        </div>
         <span className="tech-card__name">{name}</span>
       </div>
     </div>
@@ -106,9 +118,65 @@ const CATEGORIES = [
   { id: "tools", label: "Herramientas & Sistemas" },
 ];
 
+const CATEGORY_TRANSLATIONS = {
+  es: {
+    frontend: "FRONTEND",
+    backend: "BACKEND",
+    database: "BASES DE DATOS",
+    tools: "HERRAMIENTAS Y SISTEMAS",
+  },
+  en: {
+    frontend: "FRONTEND",
+    backend: "BACKEND",
+    database: "DATABASES",
+    tools: "TOOLS & SYSTEMS",
+  },
+};
+
 export default function TechCardGrid() {
+  const [isRevealed, setIsRevealed] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Safely get language context, fallback to 'es' during SSR
+  let language: Language = "es";
+  try {
+    const context = useLanguage();
+    language = context.language;
+  } catch (e) {
+    // Context not available during SSR, use default
+  }
+
+  const categoryLabels = CATEGORY_TRANSLATIONS[language];
+
+  useEffect(() => {
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (motionQuery.matches) {
+      setIsRevealed(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsRevealed(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    if (containerRef.current) {
+      observer.observe(containerRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="tech-container reveal-item">
+    <div ref={containerRef} data-react-component className={`tech-container${isRevealed ? ' revealed' : ''}`}>
       {CATEGORIES.map((cat) => {
         const filteredAndSortedTech = TECH_DATA.filter(
           (tech) => tech.category === cat.id,
@@ -118,7 +186,7 @@ export default function TechCardGrid() {
 
         return (
           <div key={cat.id} className="tech-category-section">
-            <h3 className="tech-category-title">{cat.label}</h3>
+            <h3 className="tech-category-title">{categoryLabels[cat.id as keyof typeof categoryLabels] || cat.label}</h3>
             <div className="tech-card-grid">
               {filteredAndSortedTech.map((tech) => (
                 <TechCard

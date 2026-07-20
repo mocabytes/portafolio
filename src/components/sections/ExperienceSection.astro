@@ -1,0 +1,332 @@
+---
+
+import { EXPERIENCE } from "@data/experience";
+import { getTechIcon } from "@data/techIcons";
+
+---
+
+
+
+<section id="experiencia" class="section-wrapper experience-section">
+
+  <div class="section-heading reveal-item">
+
+    <h2 class="title-block">
+
+      <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
+
+      <span class="title-main" data-i18n="experience.title">Experiencia</span>
+
+      <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
+
+    </h2>
+
+  </div>
+
+
+
+  <div class="experience-timeline stagger-children">
+
+    {EXPERIENCE.map((exp, index) => (
+
+      <div class={`experience-item stagger-${index + 1}`}>
+
+        <div class="experience-header">
+
+        <div class="experience-company">{exp.company}</div>
+
+        <div class="experience-period" data-translate-present="data.present">{exp.period}</div>
+
+        </div>
+
+
+
+        <h3 class="experience-position" data-translate-position={exp.position.replace(" ", "%20")}>{exp.position}</h3>
+
+        <p class="experience-location">{exp.location}</p>
+
+
+
+        <p class="experience-description" data-translate-description={exp.company.replace(/\s+/g, "%20")}>{exp.description}</p>
+
+
+
+        <ul class="experience-achievements">
+
+          {exp.achievements.map((achievement) => (
+
+            <li>{achievement}</li>
+
+          ))}
+
+        </ul>
+
+
+
+        <div class="experience-tech">
+
+          {exp.technologies.map((tech) => {
+
+            const svg = getTechIcon(tech);
+
+            return (
+              <span class="tech-tag">
+                {svg && (
+                  <span class="tech-tag-icon" aria-hidden="true" set:html={svg} />
+                )}
+                {tech}
+              </span>
+            );
+          })}
+
+        </div>
+
+      </div>
+
+    ))}
+
+  </div>
+
+</section>
+
+
+
+<style>
+
+  .experience-section {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+  }
+
+
+
+  .experience-timeline {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: var(--space-8);
+
+    width: 100%;
+
+    max-width: 900px;
+
+  }
+
+
+
+  .experience-item {
+
+    position: relative;
+
+    padding: var(--space-6);
+
+    background: var(--color-bg-elevated);
+
+    backdrop-filter: blur(14px);
+
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid var(--color-border-default);
+
+    border-radius: 16px;
+
+    transition:
+
+      border-color 0.3s var(--ease-out-quint),
+
+      transform 0.3s var(--ease-out-quint),
+
+      background 0.3s var(--ease-out-quint);
+
+  }
+
+
+
+  .experience-item:hover {
+
+    border-color: var(--color-accent);
+
+    background: var(--color-bg-elevated);
+
+    transform: translateY(-2px);
+
+  }
+
+
+
+  .experience-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    margin-bottom: var(--space-3);
+
+    flex-wrap: wrap;
+
+    gap: var(--space-2);
+
+  }
+
+
+
+  .experience-company {
+
+    font-size: 1.125rem;
+
+    font-weight: 600;
+
+    color: var(--color-accent);
+
+  }
+
+
+
+  .experience-period {
+
+    font-family: var(--font-mono);
+
+    font-size: 0.875rem;
+
+    color: var(--color-text-secondary);
+
+    background: var(--color-accent-muted);
+
+    padding: 4px 12px;
+
+    border-radius: 100px;
+
+  }
+
+
+
+  .experience-position {
+
+    font-size: 1.25rem;
+
+    font-weight: 600;
+
+    color: var(--color-text-primary);
+
+    margin: 0 0 var(--space-2) 0;
+
+  }
+
+
+
+  .experience-location {
+
+    font-size: 0.875rem;
+
+    color: var(--color-text-secondary);
+
+    margin: 0 0 var(--space-4) 0;
+
+  }
+
+
+
+  .experience-description {
+
+    color: var(--color-text-secondary);
+
+    line-height: 1.6;
+
+    margin-bottom: var(--space-4);
+
+  }
+
+
+
+  .experience-achievements {
+
+    list-style: none;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: var(--space-2);
+
+    margin-bottom: var(--space-4);
+
+  }
+
+
+
+  .experience-achievements li {
+
+    position: relative;
+
+    padding-left: var(--space-4);
+
+    color: var(--color-text-secondary);
+
+    line-height: 1.5;
+
+  }
+
+
+
+  .experience-achievements li::before {
+
+    content: "→";
+
+    position: absolute;
+
+    left: 0;
+
+    color: var(--color-accent);
+
+  }
+
+
+
+  .experience-tech {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: var(--space-2);
+
+  }
+
+
+
+  @media (max-width: 640px) {
+
+    .experience-item {
+
+      padding: var(--space-4);
+
+    }
+
+
+
+    .experience-header {
+
+      flex-direction: column;
+
+    }
+
+
+
+    .experience-position {
+
+      font-size: 1.125rem;
+
+    }
+
+  }
+
+</style>
