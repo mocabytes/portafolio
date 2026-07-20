@@ -15,7 +15,7 @@ import { getTechIcon } from "@data/techIcons";
 
       <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
 
-      <span class="title-main" data-i18n="experience.title">Experiencia</span>
+      <span class="title-main">Experiencia</span>
 
       <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
 
@@ -35,19 +35,19 @@ import { getTechIcon } from "@data/techIcons";
 
         <div class="experience-company">{exp.company}</div>
 
-        <div class="experience-period" data-translate-present="data.present">{exp.period}</div>
+        <div class="experience-period">{exp.period}</div>
 
         </div>
 
 
 
-        <h3 class="experience-position" data-translate-position={exp.position.replace(" ", "%20")}>{exp.position}</h3>
+        <h3 class="experience-position">{exp.position}</h3>
 
         <p class="experience-location">{exp.location}</p>
 
 
 
-        <p class="experience-description" data-translate-description={exp.company.replace(/\s+/g, "%20")}>{exp.description}</p>
+        <p class="experience-description">{exp.description}</p>
 
 
 

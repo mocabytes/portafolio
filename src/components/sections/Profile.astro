@@ -24,7 +24,7 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
       <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
 
-      <span class="title-main" data-i18n="profile.title">Sobre mí</span>
+      <span class="title-main">Sobre mí</span>
 
       <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
 
@@ -98,7 +98,7 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
           <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
 
-          <span class="title-main" data-i18n="hero.role" data-translate="data.personal.jobTitle">{originalJobTitle}</span>
+          <span class="title-main">{originalJobTitle}</span>
 
           <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
 
@@ -106,7 +106,7 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
 
 
-        <p class="profile-subtitle stagger-2" data-translate="data.personal.bio">{originalBio}</p>
+        <p class="profile-subtitle stagger-2">{originalBio}</p>
 
 
 
@@ -137,8 +137,6 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
                     suffix={stat.suffix ?? ""}
 
                     label={stat.label}
-
-                    translateKey={`stats.${stat.label}`}
 
                     duration={stat.duration ?? 2500}
 
@@ -172,7 +170,7 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
         <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
 
-        <span class="title-main" data-i18n="profile.technologies">Tecnologías</span>
+        <span class="title-main">Tecnologías</span>
 
         <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
 
@@ -196,7 +194,7 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
         <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
 
-        <span class="title-main" data-i18n="profile.education">Educación</span>
+        <span class="title-main">Educación</span>
 
         <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
 

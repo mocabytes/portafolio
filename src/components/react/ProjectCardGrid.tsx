@@ -1,14 +1,12 @@
 import { useState, useEffect, useRef } from "react";
 import type { Project } from "@data/projects";
 import ProjectCard from "./projects/ProjectCard.tsx";
-import { useLanguage } from "@lib/LanguageContext";
 import "./ProjectCardGrid.css";
 
 export default function ProjectCardGrid({ projects }: { projects: Project[] }) {
   const [filteredProjects, setFilteredProjects] = useState<Project[]>(projects);
   const [isRevealed, setIsRevealed] = useState(false);
   const gridRef = useRef<HTMLDivElement>(null);
-  const { language } = useLanguage();
 
   useEffect(() => {
     const handleSearch = (e: Event) => {
@@ -50,7 +48,7 @@ export default function ProjectCardGrid({ projects }: { projects: Project[] }) {
   if (!filteredProjects?.length) {
     return (
       <div className="no-results">
-        <p>{language === 'es' ? "No se encontraron proyectos que coincidan con la búsqueda." : "No projects found matching your search."}</p>
+        <p>No se encontraron proyectos que coincidan con la búsqueda.</p>
       </div>
     );
   }

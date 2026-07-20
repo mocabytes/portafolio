@@ -1,7 +1,6 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import type { Project, ProjectStatus } from "@data/projects";
 import { getTechIcon } from "@data/techIcons";
-import { useLanguage } from "@lib/LanguageContext";
 import {
   ExternalLinkIcon,
   GalleryGridIcon,
@@ -36,30 +35,16 @@ function truncateAtLines(el: HTMLElement, text: string, lineHeight: number, maxL
   return lo > 0 ? text.slice(0, lo).trimEnd() : text.slice(0, 1);
 }
 
-const STATUS_CONFIG: Record<string, Record<ProjectStatus, { label: string; dot: string; glow: string }>> = {
-  es: {
-    deployed: {
-      label: "PRODUCCIÓN",
-      dot: "var(--color-success)",
-      glow: "var(--color-success-muted)",
-    },
-    development: {
-      label: "DESARROLLO",
-      dot: "var(--color-warning)",
-      glow: "var(--color-warning-muted)",
-    },
+const STATUS_CONFIG: Record<ProjectStatus, { label: string; dot: string; glow: string }> = {
+  deployed: {
+    label: "PRODUCCIÓN",
+    dot: "var(--color-success)",
+    glow: "var(--color-success-muted)",
   },
-  en: {
-    deployed: {
-      label: "PRODUCTION",
-      dot: "var(--color-success)",
-      glow: "var(--color-success-muted)",
-    },
-    development: {
-      label: "DEVELOPMENT",
-      dot: "var(--color-warning)",
-      glow: "var(--color-warning-muted)",
-    },
+  development: {
+    label: "DESARROLLO",
+    dot: "var(--color-warning)",
+    glow: "var(--color-warning-muted)",
   },
 };
 
@@ -88,13 +73,12 @@ export default function ProjectCard({ project, index }: { project: Project; inde
   const measureRef = useRef<HTMLParagraphElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [truncatedText, setTruncatedText] = useState<string | null>(null);
-  const { language } = useLanguage();
-  const status = STATUS_CONFIG[language][project.status];
-  const viewMore = language === 'es' ? "Ver más" : "View more";
-  const viewLess = language === 'es' ? "Ver menos" : "View less";
-  const code = language === 'es' ? "Código" : "Code";
-  const viewGallery = language === 'es' ? `Ver galería de ${project.title}` : `View gallery of ${project.title}`;
-  const demoLabel = language === 'es' ? "Demo" : "Demo";
+  const status = STATUS_CONFIG[project.status];
+  const viewMore = "Ver más";
+  const viewLess = "Ver menos";
+  const code = "Código";
+  const viewGallery = `Ver galería de ${project.title}`;
+  const demoLabel = "Demo";
 
   // Measure exact truncation point (hidden element, no flicker)
   useLayoutEffect(() => {

@@ -14,22 +14,22 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
 
         <span class="hero-badge-dot" aria-hidden="true"></span>
 
-        <span data-i18n="profile.availability">{PERSONAL.availability}</span>
+        <span>{PERSONAL.availability}</span>
 
       </div>
 
       <h1 class="hero-title">
 
-        {fullName}<br /><span class="hero-title-accent" data-i18n="hero.role">{jobTitle}</span>
+        {fullName}<br /><span class="hero-title-accent">{jobTitle}</span>
 
       </h1>
-      <p class="hero-description" data-i18n="hero.tagline">{tagline}</p>
+      <p class="hero-description">{tagline}</p>
 
       <div class="hero-actions">
 
         <a href="#proyectos" class="btn btn-primary">
 
-          <span data-i18n="hero.cta">Ver proyectos</span>
+          <span>Ver proyectos</span>
 
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 
@@ -38,7 +38,7 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
           </svg>
 
         </a>
-        <a href="#contacto" class="btn btn-secondary" data-i18n="hero.contact">Contactar</a>
+        <a href="#contacto" class="btn btn-secondary">Contactar</a>
         <a href={cvPath} class="btn btn-ghost" download>
 
           <svg
@@ -79,7 +79,7 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
 
           </svg>
 
-          <span data-i18n="hero.downloadCV">Descargar CV</span>
+          <span>Descargar CV</span>
 
         </a>
 
@@ -134,7 +134,7 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
 
     <div class="hero-bg-glow" aria-hidden="true"></div>
 
-    <span class="hero-scroll-text" data-i18n="hero.scroll">Scroll</span>
+    <span class="hero-scroll-text">Scroll</span>
 
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="animate-bounce-subtle">
 

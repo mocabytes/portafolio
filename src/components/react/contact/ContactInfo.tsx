@@ -1,7 +1,6 @@
 import { useState, useCallback } from "react";
 import { PERSONAL } from "@data/personal";
 import { CONTACT_TEXT } from "@data/contact";
-import { useLanguage } from "@lib/LanguageContext";
 import {
   MailIcon,
   MapPinIcon,
@@ -14,7 +13,6 @@ import {
 
 export default function ContactInfo({ className }: { className?: string }) {
   const [copied, setCopied] = useState(false);
-  const { language } = useLanguage();
 
   const handleCopyEmail = useCallback(async () => {
     try {
@@ -33,8 +31,8 @@ export default function ContactInfo({ className }: { className?: string }) {
     cvTitle: info.cvTitle,
     cvDownload: info.cvDownload,
     socialTitle: info.socialTitle,
-    copied: language === 'es' ? "Copiado" : "Copied",
-    copyEmail: language === 'es' ? "Copiar email al portapapeles" : "Copy email to clipboard",
+    copied: "Copiado",
+    copyEmail: "Copiar email al portapapeles",
   };
 
   return (

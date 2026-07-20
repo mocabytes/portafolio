@@ -1,7 +1,5 @@
 import { useState } from "react";
 import type { Project } from "@data/projects";
-import { useLanguage } from "@lib/LanguageContext";
-import { dataTranslations } from "@lib/dataTranslations";
 
 interface ProjectSearchProps {
   projects: Project[];
@@ -17,8 +15,6 @@ interface ProjectSearchProps {
  */
 export default function ProjectSearch({ projects }: ProjectSearchProps) {
   const [searchTerm, setSearchTerm] = useState("");
-  const { language } = useLanguage();
-  const t = dataTranslations[language];
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     const term = e.target.value.toLowerCase();
@@ -46,10 +42,10 @@ export default function ProjectSearch({ projects }: ProjectSearchProps) {
     }));
   };
 
-  const searchPlaceholder = t.projects.searchPlaceholder;
-  const searchAriaLabel = language === 'es' ? "Buscar proyectos" : "Search projects";
-  const clearAriaLabel = language === 'es' ? "Limpiar búsqueda" : "Clear search";
-  const resultsFound = language === 'es' ? "proyecto(s) encontrado(s)" : "project(s) found";
+  const searchPlaceholder = "Buscar proyectos...";
+  const searchAriaLabel = "Buscar proyectos";
+  const clearAriaLabel = "Limpiar búsqueda";
+  const resultsFound = "proyecto(s) encontrado(s)";
 
   return (
     <>

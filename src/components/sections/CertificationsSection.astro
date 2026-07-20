@@ -14,7 +14,7 @@ import { CERTIFICATIONS } from "@data/certifications";
 
       <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
 
-      <span class="title-main" data-i18n="certifications.title">Certificaciones</span>
+      <span class="title-main">Certificaciones</span>
 
       <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
 
@@ -76,19 +76,19 @@ import { CERTIFICATIONS } from "@data/certifications";
 
         <div class="cert-content">
 
-          <h3 class="cert-name" data-translate-cert={encodeURIComponent(cert.name)}>{cert.name}</h3>
+          <h3 class="cert-name">{cert.name}</h3>
 
           <p class="cert-issuer">{cert.issuer}</p>
 
-          <p class="cert-date" data-translate-present="data.present">{cert.date}</p>
+          <p class="cert-date">{cert.date}</p>
 
-          {cert.description && <p class="cert-description" data-translate-cert={encodeURIComponent(cert.name)}>{cert.description}</p>}
+          {cert.description && <p class="cert-description">{cert.description}</p>}
 
           {cert.url && (
 
             <a href={cert.url} class="cert-link" target="_blank" rel="noopener noreferrer">
 
-              <span data-i18n="certifications.viewCredential">Ver credencial</span>
+              <span>Ver credencial</span>
 
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 

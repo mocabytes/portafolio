@@ -1,8 +1,6 @@
 import { useRef, useEffect, useCallback, useState } from "react";
 import { TECH_DATA } from "@data/techData";
 import { getTechIcon } from "@data/techIcons";
-import { useLanguage } from "@lib/LanguageContext";
-import { translations, type Language } from "@lib/translations";
 import "./TechCardGrid.css";
 
 interface TechCardProps {
@@ -118,35 +116,16 @@ const CATEGORIES = [
   { id: "tools", label: "Herramientas & Sistemas" },
 ];
 
-const CATEGORY_TRANSLATIONS = {
-  es: {
-    frontend: "FRONTEND",
-    backend: "BACKEND",
-    database: "BASES DE DATOS",
-    tools: "HERRAMIENTAS Y SISTEMAS",
-  },
-  en: {
-    frontend: "FRONTEND",
-    backend: "BACKEND",
-    database: "DATABASES",
-    tools: "TOOLS & SYSTEMS",
-  },
+const CATEGORY_LABELS = {
+  frontend: "FRONTEND",
+  backend: "BACKEND",
+  database: "BASES DE DATOS",
+  tools: "HERRAMIENTAS Y SISTEMAS",
 };
 
 export default function TechCardGrid() {
   const [isRevealed, setIsRevealed] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-
-  // Safely get language context, fallback to 'es' during SSR
-  let language: Language = "es";
-  try {
-    const context = useLanguage();
-    language = context.language;
-  } catch (e) {
-    // Context not available during SSR, use default
-  }
-
-  const categoryLabels = CATEGORY_TRANSLATIONS[language];
 
   useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -186,7 +165,7 @@ export default function TechCardGrid() {
 
         return (
           <div key={cat.id} className="tech-category-section">
-            <h3 className="tech-category-title">{categoryLabels[cat.id as keyof typeof categoryLabels] || cat.label}</h3>
+            <h3 className="tech-category-title">{CATEGORY_LABELS[cat.id as keyof typeof CATEGORY_LABELS] || cat.label}</h3>
             <div className="tech-card-grid">
               {filteredAndSortedTech.map((tech) => (
                 <TechCard

@@ -2,7 +2,6 @@
 import { NAV_LINKS } from "@data/site";
 import { PERSONAL } from "@data/personal";
 import ThemeToggle from "@components/react/ThemeToggle";
-import LanguageToggle from "@components/react/LanguageToggle";
 
 const navLinks = NAV_LINKS;
 ---
@@ -19,7 +18,7 @@ const navLinks = NAV_LINKS;
     <div class="nav-track">
       {
         navLinks.map((link) => (
-          <a href={link.href} class="nav-link" data-section={link.id}>
+          <a href={link.href} class="nav-link">
             {link.label}
           </a>
         ))
@@ -30,7 +29,6 @@ const navLinks = NAV_LINKS;
   </div>
 
   <div class="nav-controls">
-    <LanguageToggle client:load />
     <ThemeToggle client:load />
   </div>
 
@@ -74,7 +72,7 @@ const navLinks = NAV_LINKS;
 
       {
         navLinks.map((link, i) => (
-          <a href={link.href} class="nav-menu-link" data-section={link.id} style={`--i: ${i}`}>
+          <a href={link.href} class="nav-menu-link" style={`--i: ${i}`}>
             <span class="menu-link-bar" aria-hidden="true" />
 
             <span class="menu-link-index" aria-hidden="true">
@@ -88,7 +86,6 @@ const navLinks = NAV_LINKS;
 
       <!-- Mobile controls -->
       <div class="nav-menu-controls">
-        <LanguageToggle client:load />
         <ThemeToggle client:load />
       </div>
 

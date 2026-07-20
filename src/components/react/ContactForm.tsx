@@ -2,7 +2,6 @@ import { useState, useRef, useEffect } from "react";
 import type { FormStatus } from "@data/contact";
 import ContactInfo from "./contact/ContactInfo.tsx";
 import { SendIcon, CheckIcon, ErrorIcon } from "./icons/StatusIcons.tsx";
-import { useLanguage } from "@lib/LanguageContext";
 import "./ContactForm.css";
 
 const MESSAGE_MAX = 1000;
@@ -47,7 +46,6 @@ function validate({
 }
 
 export default function ContactForm() {
-  const { language } = useLanguage();
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [charCount, setCharCount] = useState(0);
@@ -58,7 +56,7 @@ export default function ContactForm() {
   const sectionRef = useRef<HTMLElement>(null);
 
   const t = {
-    contact: language === "es" ? {
+    contact: {
       title: "Contacto",
       subtitle: "¡Trabajemos juntos!",
       description: "Escríbeme y me pondré en contacto contigo lo antes posible.",
@@ -78,30 +76,10 @@ export default function ContactForm() {
       emailPlaceholder: "tu@correo.com",
       messagePlaceholder: "¡Hola, Maria! Te escribo porque...",
       defaultError: "Error al enviar el mensaje. Por favor, inténtalo de nuevo más tarde.",
-    } : {
-      title: "Contact",
-      subtitle: "Let's work together!",
-      description: "Write to me and I'll get back to you as soon as possible.",
-      name: "Name",
-      email: "Email",
-      message: "Message",
-      send: "Send",
-      sending: "Sending...",
-      sent: "Message sent successfully!",
-      sendAnother: "Send another message",
-      error: "Error sending",
-      required: "All fields are required.",
-      invalidEmail: "Please enter a valid email.",
-      messageMin: "Message must be at least 10 characters.",
-      messageMax: `Message cannot exceed ${MESSAGE_MAX} characters.`,
-      namePlaceholder: "Full name",
-      emailPlaceholder: "your@email.com",
-      messagePlaceholder: "Hi, Maria! I'm writing because...",
-      defaultError: "Error sending message. Please try again later.",
     }
   };
 
-  const formTitle = language === 'es' ? "Contacto" : "Contact";
+  const formTitle = "Contacto";
 
   const validationText = {
     required: t.contact.required,

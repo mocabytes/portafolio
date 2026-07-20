@@ -1,13 +1,10 @@
 import { useState, useEffect, useRef } from "react";
-import { useLanguage } from "@lib/LanguageContext";
-import { translations, type Language } from "@lib/translations";
 
 export interface AnimatedCounterProps {
   target: number;
   prefix?: string;
   suffix?: string;
   label?: string;
-  translateKey?: string;
   duration?: number;
   once?: boolean;
 }
@@ -21,7 +18,6 @@ export default function AnimatedCounter({
   prefix = "",
   suffix = "",
   label = "",
-  translateKey,
   duration = 2000,
   once = true,
 }: AnimatedCounterProps) {
@@ -29,21 +25,6 @@ export default function AnimatedCounter({
   const ref = useRef<HTMLDivElement>(null);
   const startedRef = useRef(false);
   const rafRef = useRef<number | null>(null);
-
-  // Safely get language context, fallback to 'es' during SSR
-  let language: Language = "es";
-  try {
-    const context = useLanguage();
-    language = context.language;
-  } catch (e) {
-    // Context not available during SSR, use default
-  }
-
-  const t = translations[language];
-
-  const translatedLabel = translateKey && t[translateKey as keyof typeof t]
-    ? (t[translateKey as keyof typeof t] as unknown as string)
-    : label;
 
   useEffect(() => {
     const el = ref.current;
@@ -89,7 +70,7 @@ export default function AnimatedCounter({
         {count}
         {suffix}
       </span>
-      {translatedLabel && <span className="animated-counter__label">{translatedLabel}</span>}
+      {label && <span className="animated-counter__label">{label}</span>}
     </div>
   );
 }

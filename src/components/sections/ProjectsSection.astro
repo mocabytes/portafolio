@@ -9,7 +9,7 @@ import { PROJECTS } from "@data/projects";
   <div class="section-heading reveal-item">
     <h2 class="title-block">
       <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
-      <span class="title-main" data-i18n="projects.title">Proyectos</span>
+      <span class="title-main">Proyectos</span>
       <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
     </h2>
   </div>
@@ -17,9 +17,9 @@ import { PROJECTS } from "@data/projects";
   <ProjectSearch projects={PROJECTS} client:idle />
 
   <div class="projects-filters reveal-item">
-    <button class="filter-btn filter-btn--active" data-filter="all" data-i18n="projects.filter.all">Todos</button>
-    <button class="filter-btn" data-filter="development" data-i18n="projects.filter.development">En Desarrollo</button>
-    <button class="filter-btn" data-filter="deployed" data-i18n="projects.filter.deployed">Desplegados</button>
+    <button class="filter-btn filter-btn--active" data-filter="all">Todos</button>
+    <button class="filter-btn" data-filter="development">En Desarrollo</button>
+    <button class="filter-btn" data-filter="deployed">Desplegados</button>
   </div>
 
   <ProjectCardGrid projects={PROJECTS} client:visible />
