@@ -1,9 +1,9 @@
 export const NAV_LINKS = [
-  { id: "hero", label: "", href: "#hero" },
-  { id: "perfil", label: "", href: "#perfil" },
-  { id: "fortalezas", label: "", href: "#fortalezas" },
-  { id: "experiencia", label: "", href: "#experiencia" },
-  { id: "certificaciones", label: "", href: "#certificaciones" },
-  { id: "proyectos", label: "", href: "#proyectos" },
-  { id: "contacto", label: "", href: "#contacto" },
+  { id: "hero", label: "Inicio", href: "#hero" },
+  { id: "perfil", label: "Perfil", href: "#perfil" },
+  { id: "fortalezas", label: "Fortalezas", href: "#fortalezas" },
+  { id: "experiencia", label: "Experiencia", href: "#experiencia" },
+  { id: "certificaciones", label: "Certificaciones", href: "#certificaciones" },
+  { id: "proyectos", label: "Proyectos", href: "#proyectos" },
+  { id: "contacto", label: "Contacto", href: "#contacto" },
 ] as const;
