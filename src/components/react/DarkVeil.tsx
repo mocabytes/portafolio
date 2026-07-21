@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { Renderer, Program, Mesh, Triangle, Vec2 } from 'ogl';
+import { useEffect, useRef } from "react";
+import { Renderer, Program, Mesh, Triangle, Vec2 } from "ogl";
 
 export interface DarkVeilProps {
   hueShift?: number;
@@ -128,12 +128,12 @@ export default function DarkVeil({
       const w = container.clientWidth;
       const h = container.clientHeight;
       renderer.setSize(w * dpr, h * dpr);
-      gl.canvas.style.width = w + 'px';
-      gl.canvas.style.height = h + 'px';
+      gl.canvas.style.width = w + "px";
+      gl.canvas.style.height = h + "px";
       program.uniforms.uResolution.value.set(w, h);
     }
 
-    window.addEventListener('resize', resize);
+    window.addEventListener("resize", resize);
     resize();
 
     const start = performance.now();
@@ -158,11 +158,19 @@ export default function DarkVeil({
 
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener("resize", resize);
       container.removeChild(gl.canvas);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
-  }, [hueShift, noiseIntensity, scanlineIntensity, speed, scanlineFrequency, warpAmount, resolutionScale]);
+  }, [
+    hueShift,
+    noiseIntensity,
+    scanlineIntensity,
+    speed,
+    scanlineFrequency,
+    warpAmount,
+    resolutionScale,
+  ]);
 
-  return <div ref={ctnDom} style={{ width: '100%', height: '100%' }} />;
+  return <div ref={ctnDom} style={{ width: "100%", height: "100%" }} />;
 }

@@ -13,8 +13,7 @@ export interface EducationInfo {
 
 export const EDUCATION: EducationInfo = {
   degree: "Ingeniería en Informática",
-  institution:
-    "Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI)",
+  institution: "Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI)",
   address: "Caracas, Venezuela",
   yearRange: "2024 — Presente",
   status: "En curso",

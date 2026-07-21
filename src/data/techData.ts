@@ -117,7 +117,14 @@ export const TECH_DATA: TechItem[] = [
   },
 
   // --- BASES DE DATOS ---
-  { id: "mysql", name: "MySQL", color: "#4479A1", category: "database", proficiency: "advanced", yearsOfExperience: 4 },
+  {
+    id: "mysql",
+    name: "MySQL",
+    color: "#4479A1",
+    category: "database",
+    proficiency: "advanced",
+    yearsOfExperience: 4,
+  },
   {
     id: "postgresql",
     name: "PostgreSQL",
@@ -139,9 +146,44 @@ export const TECH_DATA: TechItem[] = [
   },
 
   // --- HERRAMIENTAS Y ENTORNO ---
-  { id: "git", name: "Git", color: "#F05032", category: "tools", proficiency: "expert", yearsOfExperience: 5 },
-  { id: "github", name: "GitHub", color: "#181717", category: "tools", proficiency: "expert", yearsOfExperience: 5 },
-  { id: "vite", name: "Vite", color: "#646CFF", category: "tools", proficiency: "intermediate", yearsOfExperience: 2 },
-  { id: "linux", name: "Linux", color: "#FCC624", category: "tools", proficiency: "intermediate", yearsOfExperience: 3 },
-  { id: "vercel", name: "Vercel", color: "#000000", category: "tools", proficiency: "advanced", yearsOfExperience: 2 },
+  {
+    id: "git",
+    name: "Git",
+    color: "#F05032",
+    category: "tools",
+    proficiency: "expert",
+    yearsOfExperience: 5,
+  },
+  {
+    id: "github",
+    name: "GitHub",
+    color: "#181717",
+    category: "tools",
+    proficiency: "expert",
+    yearsOfExperience: 5,
+  },
+  {
+    id: "vite",
+    name: "Vite",
+    color: "#646CFF",
+    category: "tools",
+    proficiency: "intermediate",
+    yearsOfExperience: 2,
+  },
+  {
+    id: "linux",
+    name: "Linux",
+    color: "#FCC624",
+    category: "tools",
+    proficiency: "intermediate",
+    yearsOfExperience: 3,
+  },
+  {
+    id: "vercel",
+    name: "Vercel",
+    color: "#000000",
+    category: "tools",
+    proficiency: "advanced",
+    yearsOfExperience: 2,
+  },
 ];

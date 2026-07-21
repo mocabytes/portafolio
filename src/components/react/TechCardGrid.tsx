@@ -98,10 +98,7 @@ function TechCard({ id, name, color }: TechCardProps) {
       >
         <div className="tech-card__spotlight" aria-hidden="true" />
         <div className="tech-card__icon-wrapper">
-          <div
-            className="tech-card__icon"
-            dangerouslySetInnerHTML={{ __html: svg }}
-          />
+          <div className="tech-card__icon" dangerouslySetInnerHTML={{ __html: svg }} />
         </div>
         <span className="tech-card__name">{name}</span>
       </div>
@@ -124,16 +121,16 @@ const CATEGORY_LABELS = {
 };
 
 export default function TechCardGrid() {
-  const [isRevealed, setIsRevealed] = useState(false);
+  const [isRevealed, setIsRevealed] = useState(() => {
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return true;
+    }
+    return false;
+  });
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    if (motionQuery.matches) {
-      setIsRevealed(true);
-      return;
-    }
+    if (isRevealed) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -152,28 +149,29 @@ export default function TechCardGrid() {
     }
 
     return () => observer.disconnect();
-  }, []);
+  }, [isRevealed]);
 
   return (
-    <div ref={containerRef} data-react-component className={`tech-container${isRevealed ? ' revealed' : ''}`}>
+    <div
+      ref={containerRef}
+      data-react-component
+      className={`tech-container${isRevealed ? " revealed" : ""}`}
+    >
       {CATEGORIES.map((cat) => {
-        const filteredAndSortedTech = TECH_DATA.filter(
-          (tech) => tech.category === cat.id,
-        ).sort((a, b) => a.name.localeCompare(b.name));
+        const filteredAndSortedTech = TECH_DATA.filter((tech) => tech.category === cat.id).sort(
+          (a, b) => a.name.localeCompare(b.name)
+        );
 
         if (filteredAndSortedTech.length === 0) return null;
 
         return (
           <div key={cat.id} className="tech-category-section">
-            <h3 className="tech-category-title">{CATEGORY_LABELS[cat.id as keyof typeof CATEGORY_LABELS] || cat.label}</h3>
+            <h3 className="tech-category-title">
+              {CATEGORY_LABELS[cat.id as keyof typeof CATEGORY_LABELS] || cat.label}
+            </h3>
             <div className="tech-card-grid">
               {filteredAndSortedTech.map((tech) => (
-                <TechCard
-                  key={tech.id}
-                  id={tech.id}
-                  name={tech.name}
-                  color={tech.color}
-                />
+                <TechCard key={tech.id} id={tech.id} name={tech.name} color={tech.color} />
               ))}
             </div>
           </div>

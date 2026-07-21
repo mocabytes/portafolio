@@ -23,11 +23,7 @@ function validate({
     messageMax: string;
   };
 }): string | null {
-  if (
-    !name?.toString().trim() ||
-    !email?.toString().trim() ||
-    !message?.toString().trim()
-  ) {
+  if (!name?.toString().trim() || !email?.toString().trim() || !message?.toString().trim()) {
     return validation.required;
   }
   const emailStr = email.toString().trim();
@@ -49,9 +45,22 @@ export default function ContactForm() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [charCount, setCharCount] = useState(0);
-  const [fieldErrors, setFieldErrors] = useState<{ name?: string; email?: string; message?: string }>({});
-  const [touchedFields, setTouchedFields] = useState<{ name?: boolean; email?: boolean; message?: boolean }>({});
-  const [isRevealed, setIsRevealed] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<{
+    name?: string;
+    email?: string;
+    message?: string;
+  }>({});
+  const [touchedFields, setTouchedFields] = useState<{
+    name?: boolean;
+    email?: boolean;
+    message?: boolean;
+  }>({});
+  const [isRevealed, setIsRevealed] = useState(() => {
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return true;
+    }
+    return false;
+  });
   const formRef = useRef<HTMLFormElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -70,13 +79,13 @@ export default function ContactForm() {
       error: "Error al enviar",
       required: "Todos los campos son obligatorios.",
       invalidEmail: "Ingresa un correo válido.",
-      messageMin: "El mensaje debe tener como mínimo 10 carácteres.",
+      messageMin: "El mensaje debe tener como mínimo 10 caracteres.",
       messageMax: `El mensaje no puede superar los ${MESSAGE_MAX} caracteres.`,
       namePlaceholder: "Nombre completo",
       emailPlaceholder: "tu@correo.com",
       messagePlaceholder: "¡Hola, Maria! Te escribo porque...",
       defaultError: "Error al enviar el mensaje. Por favor, inténtalo de nuevo más tarde.",
-    }
+    },
   };
 
   const formTitle = "Contacto";
@@ -92,13 +101,13 @@ export default function ContactForm() {
     if (!value.trim()) {
       return validationText.required;
     }
-    if (field === 'email') {
+    if (field === "email") {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(value.trim())) {
         return validationText.invalidEmail;
       }
     }
-    if (field === 'message') {
+    if (field === "message") {
       if (value.trim().length < MESSAGE_MIN) {
         return validationText.messageMin;
       }
@@ -110,19 +119,19 @@ export default function ContactForm() {
   }
 
   function handleFieldBlur(field: string, value: string) {
-    setTouchedFields(prev => ({ ...prev, [field]: true }));
+    setTouchedFields((prev) => ({ ...prev, [field]: true }));
     const error = validateField(field, value);
-    setFieldErrors(prev => ({ ...prev, [field]: error || undefined }));
+    setFieldErrors((prev) => ({ ...prev, [field]: error || undefined }));
   }
 
   function handleFieldChange(field: string, value: string) {
     if (touchedFields[field as keyof typeof touchedFields]) {
       const error = validateField(field, value);
-      setFieldErrors(prev => ({ ...prev, [field]: error || undefined }));
+      setFieldErrors((prev) => ({ ...prev, [field]: error || undefined }));
     }
   }
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = formRef.current;
     if (!form) return;
@@ -156,9 +165,7 @@ export default function ContactForm() {
       form.reset();
       setCharCount(0);
     } catch (err) {
-      setErrorMsg(
-        err instanceof Error ? err.message : t.contact.defaultError,
-      );
+      setErrorMsg(err instanceof Error ? err.message : t.contact.defaultError);
       setStatus("error");
     }
   }
@@ -172,12 +179,7 @@ export default function ContactForm() {
   const isDisabled = status === "loading";
 
   useEffect(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    if (motionQuery.matches) {
-      setIsRevealed(true);
-      return;
-    }
+    if (isRevealed) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -196,19 +198,28 @@ export default function ContactForm() {
     }
 
     return () => observer.disconnect();
-  }, []);
+  }, [isRevealed]);
 
   return (
-    <section ref={sectionRef} id="contacto" data-react-component className="section-wrapper contact-section">
-      <div className={`section-heading${isRevealed ? ' revealed' : ''}`}>
+    <section
+      ref={sectionRef}
+      id="contacto"
+      data-react-component
+      className="section-wrapper contact-section"
+    >
+      <div className={`section-heading${isRevealed ? " revealed" : ""}`}>
         <h2 className="title-block">
-          <span className="bracket bracket--open" aria-hidden="true">{'\u003C'}</span>
+          <span className="bracket bracket--open" aria-hidden="true">
+            {"\u003C"}
+          </span>
           <span className="title-main">{formTitle}</span>
-          <span className="bracket bracket--close" aria-hidden="true">{'/\u003E'}</span>
+          <span className="bracket bracket--close" aria-hidden="true">
+            {"/\u003E"}
+          </span>
         </h2>
       </div>
 
-      <div className={`contact-grid stagger-children${isRevealed ? ' revealed' : ''}`}>
+      <div className={`contact-grid stagger-children${isRevealed ? " revealed" : ""}`}>
         {/* ── Left: Form ── */}
         <div className="contact-card stagger-1">
           <div className="contact-card-header">
@@ -216,12 +227,7 @@ export default function ContactForm() {
             <p className="contact-card-desc">{t.contact.description}</p>
           </div>
 
-          <form
-            ref={formRef}
-            onSubmit={handleSubmit}
-            className="contact-form"
-            noValidate
-          >
+          <form ref={formRef} onSubmit={handleSubmit} className="contact-form" noValidate>
             <div className="form-field">
               <label htmlFor="contact-name" className="form-label">
                 {t.contact.name}
@@ -235,8 +241,8 @@ export default function ContactForm() {
                 required
                 disabled={isDisabled}
                 autoComplete="name"
-                onBlur={(e) => handleFieldBlur('name', e.target.value)}
-                onChange={(e) => handleFieldChange('name', e.target.value)}
+                onBlur={(e) => handleFieldBlur("name", e.target.value)}
+                onChange={(e) => handleFieldChange("name", e.target.value)}
               />
               {fieldErrors.name && touchedFields.name && (
                 <span className="form-field-error">{fieldErrors.name}</span>
@@ -256,8 +262,8 @@ export default function ContactForm() {
                 required
                 disabled={isDisabled}
                 autoComplete="email"
-                onBlur={(e) => handleFieldBlur('email', e.target.value)}
-                onChange={(e) => handleFieldChange('email', e.target.value)}
+                onBlur={(e) => handleFieldBlur("email", e.target.value)}
+                onChange={(e) => handleFieldChange("email", e.target.value)}
               />
               {fieldErrors.email && touchedFields.email && (
                 <span className="form-field-error">{fieldErrors.email}</span>
@@ -279,9 +285,9 @@ export default function ContactForm() {
                 disabled={isDisabled}
                 onChange={(e) => {
                   setCharCount(e.target.value.length);
-                  handleFieldChange('message', e.target.value);
+                  handleFieldChange("message", e.target.value);
                 }}
-                onBlur={(e) => handleFieldBlur('message', e.target.value)}
+                onBlur={(e) => handleFieldBlur("message", e.target.value)}
               />
               <span
                 className={`form-counter${charCount >= MESSAGE_MAX ? " form-counter--full" : ""}${charCount > MESSAGE_MAX * 0.8 ? " form-counter--warning" : ""}`}
@@ -305,20 +311,12 @@ export default function ContactForm() {
               <div className="form-success">
                 <CheckIcon size={48} className="form-success-icon" />
                 <span>{t.contact.sent}</span>
-                <button
-                  type="button"
-                  className="form-send-another"
-                  onClick={handleRetry}
-                >
+                <button type="button" className="form-send-another" onClick={handleRetry}>
                   {t.contact.sendAnother}
                 </button>
               </div>
             ) : (
-              <button
-                type="submit"
-                className="form-submit"
-                disabled={isDisabled}
-              >
+              <button type="submit" className="form-submit" disabled={isDisabled}>
                 {isDisabled ? (
                   <>
                     <span className="form-spinner" aria-hidden="true" />

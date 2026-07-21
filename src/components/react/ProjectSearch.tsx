@@ -23,23 +23,25 @@ export default function ProjectSearch({ projects }: ProjectSearchProps) {
     const filtered = projects.filter((project) => {
       const titleMatch = project.title.toLowerCase().includes(term);
       const descriptionMatch = project.description.toLowerCase().includes(term);
-      const techMatch = project.techStack.some((tech) =>
-        tech.toLowerCase().includes(term)
-      );
+      const techMatch = project.techStack.some((tech) => tech.toLowerCase().includes(term));
       return titleMatch || descriptionMatch || techMatch;
     });
 
     // Emit custom event for ProjectCardGrid to listen
-    window.dispatchEvent(new CustomEvent('project-search', {
-      detail: { filtered, searchTerm: term }
-    }));
+    window.dispatchEvent(
+      new CustomEvent("project-search", {
+        detail: { filtered, searchTerm: term },
+      })
+    );
   };
 
   const clearSearch = () => {
     setSearchTerm("");
-    window.dispatchEvent(new CustomEvent('project-search', {
-      detail: { filtered: projects, searchTerm: "" }
-    }));
+    window.dispatchEvent(
+      new CustomEvent("project-search", {
+        detail: { filtered: projects, searchTerm: "" },
+      })
+    );
   };
 
   const searchPlaceholder = "Buscar proyectos...";
@@ -74,12 +76,15 @@ export default function ProjectSearch({ projects }: ProjectSearchProps) {
             aria-label={searchAriaLabel}
           />
           {searchTerm && (
-            <button
-              onClick={clearSearch}
-              className="search-clear"
-              aria-label={clearAriaLabel}
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <button onClick={clearSearch} className="search-clear" aria-label={clearAriaLabel}>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M18 6L6 18M6 6l12 12" />
               </svg>
             </button>
@@ -88,14 +93,16 @@ export default function ProjectSearch({ projects }: ProjectSearchProps) {
         <div className="search-results">
           {searchTerm && (
             <span className="results-count">
-              {projects.filter((p) => {
-                const term = searchTerm.toLowerCase();
-                return (
-                  p.title.toLowerCase().includes(term) ||
-                  p.description.toLowerCase().includes(term) ||
-                  p.techStack.some((t) => t.toLowerCase().includes(term))
-                );
-              }).length}{" "}
+              {
+                projects.filter((p) => {
+                  const term = searchTerm.toLowerCase();
+                  return (
+                    p.title.toLowerCase().includes(term) ||
+                    p.description.toLowerCase().includes(term) ||
+                    p.techStack.some((t) => t.toLowerCase().includes(term))
+                  );
+                }).length
+              }{" "}
               {resultsFound}
             </span>
           )}

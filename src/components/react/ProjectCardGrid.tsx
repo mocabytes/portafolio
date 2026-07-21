@@ -5,7 +5,12 @@ import "./ProjectCardGrid.css";
 
 export default function ProjectCardGrid({ projects }: { projects: Project[] }) {
   const [filteredProjects, setFilteredProjects] = useState<Project[]>(projects);
-  const [isRevealed, setIsRevealed] = useState(false);
+  const [isRevealed, setIsRevealed] = useState(() => {
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return true;
+    }
+    return false;
+  });
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -14,17 +19,12 @@ export default function ProjectCardGrid({ projects }: { projects: Project[] }) {
       setFilteredProjects(customEvent.detail.filtered);
     };
 
-    window.addEventListener('project-search', handleSearch);
-    return () => window.removeEventListener('project-search', handleSearch);
+    window.addEventListener("project-search", handleSearch);
+    return () => window.removeEventListener("project-search", handleSearch);
   }, []);
 
   useEffect(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    if (motionQuery.matches) {
-      setIsRevealed(true);
-      return;
-    }
+    if (isRevealed) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -43,7 +43,7 @@ export default function ProjectCardGrid({ projects }: { projects: Project[] }) {
     }
 
     return () => observer.disconnect();
-  }, []);
+  }, [isRevealed]);
 
   if (!filteredProjects?.length) {
     return (
@@ -57,7 +57,7 @@ export default function ProjectCardGrid({ projects }: { projects: Project[] }) {
     <div
       ref={gridRef}
       data-react-component
-      className={`gallery-grid stagger-children${isRevealed ? ' revealed' : ''}`}
+      className={`gallery-grid stagger-children${isRevealed ? " revealed" : ""}`}
     >
       {filteredProjects.map((project, i) => (
         <ProjectCard key={project.id} project={project} index={i} />

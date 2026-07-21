@@ -1,14 +1,17 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import type { Project, ProjectStatus } from "@data/projects";
 import { getTechIcon } from "@data/techIcons";
-import {
-  ExternalLinkIcon,
-  GalleryGridIcon,
-} from "../icons/StatusIcons.tsx";
+import { ExternalLinkIcon, GalleryGridIcon } from "../icons/StatusIcons.tsx";
 
 const MAX_LINES = 3;
 
-function truncateAtLines(el: HTMLElement, text: string, lineHeight: number, maxLines: number, suffix: string): string | null {
+function truncateAtLines(
+  el: HTMLElement,
+  text: string,
+  lineHeight: number,
+  maxLines: number,
+  suffix: string
+): string | null {
   const maxH = lineHeight * maxLines;
 
   el.textContent = text + suffix;
@@ -50,13 +53,7 @@ const STATUS_CONFIG: Record<ProjectStatus, { label: string; dot: string; glow: s
 
 function GitHubProjectIcon({ size = 14 }: { size?: number }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
         d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"
         stroke="currentColor"
@@ -87,13 +84,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
 
     const compute = () => {
       const lh = parseFloat(getComputedStyle(el).lineHeight);
-      const result = truncateAtLines(
-        el,
-        project.description,
-        lh,
-        MAX_LINES,
-        `\u2026${viewMore}`,
-      );
+      const result = truncateAtLines(el, project.description, lh, MAX_LINES, `\u2026${viewMore}`);
       setTruncatedText(result);
     };
 
@@ -109,7 +100,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
     window.dispatchEvent(
       new CustomEvent("open-lightbox", {
         detail: { projectId: project.id, imageIndex: 0 },
-      }),
+      })
     );
   }, [project.id, project.images.length]);
 
@@ -122,11 +113,13 @@ export default function ProjectCard({ project, index }: { project: Project; inde
       ref={cardRef}
       className="gallery-card project-card"
       data-status={project.status}
-      style={{
-        "--card-accent": accent,
-        "--card-accent-muted": `${accent}1a`,
-        "--card-index": index,
-      } as React.CSSProperties}
+      style={
+        {
+          "--card-accent": accent,
+          "--card-accent-muted": `${accent}1a`,
+          "--card-index": index,
+        } as React.CSSProperties
+      }
     >
       {/* ── Image 16:9 ── */}
       <div
@@ -156,7 +149,9 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         {/* Status badge */}
         <span
           className="gallery-card__status"
-          style={{ "--status-dot": status.dot, "--status-glow": status.glow } as React.CSSProperties}
+          style={
+            { "--status-dot": status.dot, "--status-glow": status.glow } as React.CSSProperties
+          }
         >
           <span className="gallery-card__status-dot" aria-hidden="true" />
           {status.label}
@@ -186,36 +181,32 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         />
 
         <p className="gallery-card__desc">
-          {expanded
-            ? (
-              <>
-                {project.description}{" "}
-                <button
-                  type="button"
-                  className="gallery-card__inline-expand"
-                  onClick={() => setExpanded(false)}
-                >
-                  {viewLess}
-                </button>
-              </>
-            )
-            : truncatedText !== null
-            ? (
-              <>
-                {truncatedText}
-                {"\u2026 "}
-                <button
-                  type="button"
-                  className="gallery-card__inline-expand"
-                  onClick={() => setExpanded(true)}
-                >
-                  {viewMore}
-                </button>
-              </>
-            )
-            : (
-              project.description
-            )}
+          {expanded ? (
+            <>
+              {project.description}{" "}
+              <button
+                type="button"
+                className="gallery-card__inline-expand"
+                onClick={() => setExpanded(false)}
+              >
+                {viewLess}
+              </button>
+            </>
+          ) : truncatedText !== null ? (
+            <>
+              {truncatedText}
+              {"\u2026 "}
+              <button
+                type="button"
+                className="gallery-card__inline-expand"
+                onClick={() => setExpanded(true)}
+              >
+                {viewMore}
+              </button>
+            </>
+          ) : (
+            project.description
+          )}
         </p>
 
         {/* Tech pills */}
@@ -247,8 +238,8 @@ export default function ProjectCard({ project, index }: { project: Project; inde
               rel="noopener noreferrer"
               style={{ "--btn-accent": accent } as React.CSSProperties}
             >
-               <ExternalLinkIcon />
-               {demoLabel}
+              <ExternalLinkIcon />
+              {demoLabel}
             </a>
           )}
           {project.codeUrl && (

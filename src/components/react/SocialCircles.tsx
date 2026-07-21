@@ -116,11 +116,7 @@ export default function SocialCircles() {
                   onClick={() => setTimeout(close, 120)}
                   {...extraProps}
                 >
-                  {Icon ? (
-                    <Icon size={20} />
-                  ) : (
-                    <span className="circle-text">CV</span>
-                  )}
+                  {Icon ? <Icon size={20} /> : <span className="circle-text">CV</span>}
                 </motion.a>
               );
             })}
@@ -146,13 +142,7 @@ export default function SocialCircles() {
               }
         }
       >
-        <img
-          src="/favicon.svg"
-          alt=""
-          aria-hidden="true"
-          width="26"
-          height="26"
-        />
+        <img src="/favicon.svg" alt="" aria-hidden="true" width="26" height="26" />
       </motion.button>
 
       <style>{`

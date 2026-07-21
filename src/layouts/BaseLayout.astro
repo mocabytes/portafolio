@@ -82,10 +82,10 @@ const schemaOrgData = {
     <meta property="linkedin:owner" content="macastillejo" />
 
     <!-- Schema.org Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify(schemaOrgData)} />
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrgData)} is:inline />
 
     <!-- Plausible Analytics -->
-    <script defer data-domain="mariaserrano.tech" src="https://plausible.io/js/script.js"></script>
+    <script defer data-domain="mariaserrano.tech" src="https://plausible.io/js/script.js" is:inline></script>
 
     <title>{title ?? "Maria — Desarrolladora Full Stack"}</title>
   </head>

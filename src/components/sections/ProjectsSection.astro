@@ -32,22 +32,27 @@ import { PROJECTS } from "@data/projects";
     const projectCards = document.querySelectorAll('.project-card');
 
     filterButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        const filter = button.dataset.filter;
+      const buttonEl = button as HTMLElement;
+      buttonEl.addEventListener('click', () => {
+        const filter = buttonEl.dataset.filter;
 
         // Update active button
-        filterButtons.forEach(btn => btn.classList.remove('filter-btn--active'));
-        button.classList.add('filter-btn--active');
+        filterButtons.forEach(btn => {
+          const btnEl = btn as HTMLElement;
+          btnEl.classList.remove('filter-btn--active');
+        });
+        buttonEl.classList.add('filter-btn--active');
 
         // Filter projects
         projectCards.forEach(card => {
-          const status = card.dataset.status;
+          const cardEl = card as HTMLElement;
+          const status = cardEl.dataset.status;
           if (filter === 'all' || status === filter) {
-            card.style.display = '';
-            card.classList.add('reveal-item');
+            cardEl.style.display = '';
+            cardEl.classList.add('reveal-item');
           } else {
-            card.style.display = 'none';
-            card.classList.remove('reveal-item');
+            cardEl.style.display = 'none';
+            cardEl.classList.remove('reveal-item');
           }
         });
       });

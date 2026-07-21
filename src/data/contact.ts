@@ -63,13 +63,11 @@ export const CONTACT_TEXT: ContactText = {
   validation: {
     required: "Todos los campos son obligatorios.",
     invalidEmail: "Ingresa un correo válido.",
-    messageMin: "El mensaje debe tener como mínimo 10 carácteres.",
-    messageMax: (max: number) =>
-      `El mensaje no puede superar los ${max} caracteres.`,
+    messageMin: "El mensaje debe tener como mínimo 10 caracteres.",
+    messageMax: (max: number) => `El mensaje no puede superar los ${max} caracteres.`,
   },
   success: "¡Mensaje enviado! Te responderé lo antes posible.",
-  errorDefault:
-    "Error al enviar el mensaje. Por favor, inténtalo de nuevo más tarde.",
+  errorDefault: "Error al enviar el mensaje. Por favor, inténtalo de nuevo más tarde.",
 };
 
 export const FORM_STATUS = ["idle", "loading", "success", "error"] as const;

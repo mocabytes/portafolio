@@ -4,8 +4,7 @@ import { Resend } from "resend";
 export const prerender = false;
 
 const resend = new Resend(import.meta.env.RESEND_API_KEY);
-const CONTACT_EMAIL =
-  import.meta.env.CONTACT_EMAIL || "maserrano.dev@gmail.com";
+const CONTACT_EMAIL = import.meta.env.CONTACT_EMAIL || "maserrano.dev@gmail.com";
 
 export const POST: APIRoute = async ({ request }) => {
   try {
@@ -16,13 +15,14 @@ export const POST: APIRoute = async ({ request }) => {
 
     // Validación básica
     if (!name || !email || !message) {
-      return new Response(
-        JSON.stringify({ error: "Todos los campos son obligatorios." }),
-        { status: 400, headers: { "Content-Type": "application/json" } },
-      );
+      return new Response(JSON.stringify({ error: "Todos los campos son obligatorios." }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      });
     }
 
-    if (!email.includes("@") || !email.includes(".")) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
       return new Response(JSON.stringify({ error: "Email inválido." }), {
         status: 400,
         headers: { "Content-Type": "application/json" },
@@ -49,7 +49,7 @@ export const POST: APIRoute = async ({ request }) => {
             <tr>
               <td align="center">
                 <table width="560" cellpadding="0" cellspacing="0" role="presentation" style="max-width:560px;width:100%;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(139,92,246,0.10);">
-    
+
                   <!-- Header -->
                   <tr>
                     <td style="background:linear-gradient(135deg,#7c3aed 0%,#a78bfa 100%);padding:36px 40px 32px;">
@@ -62,18 +62,18 @@ export const POST: APIRoute = async ({ request }) => {
                       </p>
                     </td>
                   </tr>
-    
+
                   <!-- Divider accent -->
                   <tr>
                     <td style="padding:0;">
                       <div style="height:3px;background:linear-gradient(90deg,#7c3aed,#c4b5fd,transparent);"></div>
                     </td>
                   </tr>
-    
+
                   <!-- Body -->
                   <tr>
                     <td style="padding:36px 40px 28px;">
-    
+
                       <!-- Sender info -->
                       <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-bottom:28px;">
                         <tr>
@@ -89,13 +89,13 @@ export const POST: APIRoute = async ({ request }) => {
                           </td>
                         </tr>
                       </table>
-    
+
                       <!-- Message block -->
                       <p style="margin:0 0 10px;font-size:10px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:0.1em;">Mensaje</p>
                       <div style="border-left:3px solid #a78bfa;background:#faf5ff;border-radius:0 8px 8px 0;padding:18px 20px;">
                         <p style="margin:0;font-size:14px;color:#374151;line-height:1.7;white-space:pre-wrap;">${message}</p>
                       </div>
-    
+
                       <!-- CTA -->
                       <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:32px;">
                         <tr>
@@ -107,10 +107,10 @@ export const POST: APIRoute = async ({ request }) => {
                           </td>
                         </tr>
                       </table>
-    
+
                     </td>
                   </tr>
-    
+
                   <!-- Footer -->
                   <tr>
                     <td style="background:#faf5ff;border-top:1px solid #ede9fe;padding:20px 40px;">
@@ -120,7 +120,7 @@ export const POST: APIRoute = async ({ request }) => {
                       </p>
                     </td>
                   </tr>
-    
+
                 </table>
               </td>
             </tr>
@@ -136,7 +136,7 @@ export const POST: APIRoute = async ({ request }) => {
         JSON.stringify({
           error: "Error al enviar el mensaje. Intenta de nuevo.",
         }),
-        { status: 500, headers: { "Content-Type": "application/json" } },
+        { status: 500, headers: { "Content-Type": "application/json" } }
       );
     }
 
@@ -145,7 +145,7 @@ export const POST: APIRoute = async ({ request }) => {
         success: true,
         message: "¡Mensaje enviado! Te respondo tan pronto pueda.",
       }),
-      { status: 200, headers: { "Content-Type": "application/json" } },
+      { status: 200, headers: { "Content-Type": "application/json" } }
     );
   } catch (err) {
     console.error("Contact API error:", err);
@@ -153,7 +153,7 @@ export const POST: APIRoute = async ({ request }) => {
       JSON.stringify({
         error: "Error inesperado. Intenta de nuevo más tarde.",
       }),
-      { status: 500, headers: { "Content-Type": "application/json" } },
+      { status: 500, headers: { "Content-Type": "application/json" } }
     );
   }
 };
