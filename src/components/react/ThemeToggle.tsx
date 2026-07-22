@@ -111,6 +111,7 @@ export default function ThemeToggle() {
           border-color: var(--color-accent);
           color: var(--color-text-primary);
           background: var(--color-bg-glass-elevated);
+          transform: translateY(2px);
         }
 
         .theme-toggle:active {
