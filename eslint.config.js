@@ -2,7 +2,6 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
-// Mantenemos prettierConfig para apagar reglas de formato en ESLint
 import prettierConfig from 'eslint-config-prettier';
 
 export default [
@@ -57,7 +56,6 @@ export default [
       '@typescript-eslint': tseslint.plugin,
       react,
       'react-hooks': reactHooks,
-      // ❌ Eliminamos el plugin de prettier de aquí
     },
     settings: {
       react: {
@@ -67,9 +65,8 @@ export default [
     rules: {
       ...react.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
-      ...prettierConfig.rules, // ✅ Mantenemos esto para evitar conflictos
+      ...prettierConfig.rules,
 
-      // ❌ Eliminamos la regla 'prettier/prettier': 'error'
 
       'react/react-in-jsx-scope': 'off',
       'react/prop-types': 'off',

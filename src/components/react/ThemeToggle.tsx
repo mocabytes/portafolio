@@ -54,42 +54,54 @@ export default function ThemeToggle() {
 
   return (
     <>
-      <button
-        onClick={toggleTheme}
-        className="theme-toggle"
-        aria-label={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-        title={theme === "dark" ? "Modo claro" : "Modo oscuro"}
-      >
-        {theme === "dark" ? (
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <circle cx="12" cy="12" r="5" />
-            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-          </svg>
-        ) : (
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-        )}
-      </button>
+      <div className="theme-toggle-wrapper">
+        <button
+          onClick={toggleTheme}
+          className="theme-toggle"
+          aria-label={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+          title={theme === "dark" ? "Modo claro" : "Modo oscuro"}
+        >
+          {theme === "dark" ? (
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="12" cy="12" r="5" />
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            </svg>
+          ) : (
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          )}
+        </button>
+      </div>
       <style>{`
+        .theme-toggle-wrapper {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+          width: 36px;
+          height: 36px;
+          pointer-events: none;
+        }
+
         .theme-toggle {
           display: flex;
           align-items: center;
@@ -105,13 +117,16 @@ export default function ThemeToggle() {
           cursor: pointer;
           transition: all 0.3s var(--ease-out-quint);
           box-shadow: var(--shadow-md);
+          padding: 0;
+          position: relative;
+          pointer-events: auto;
         }
 
         .theme-toggle:hover {
           border-color: var(--color-accent);
           color: var(--color-text-primary);
           background: var(--color-bg-glass-elevated);
-          transform: translateY(2px);
+          box-shadow: none;
         }
 
         .theme-toggle:active {
@@ -120,6 +135,37 @@ export default function ThemeToggle() {
 
         .theme-toggle svg {
           display: block;
+        }
+
+        @media (max-width: 640px) {
+          .theme-toggle-wrapper {
+            width: 28px;
+            height: 28px;
+            margin-top: 8px;
+          }
+
+          .theme-toggle {
+            width: 28px;
+            height: 28px;
+            box-shadow: none;
+            transition: none;
+            border-radius: 8px;
+          }
+
+          .theme-toggle:hover,
+          .theme-toggle:active,
+          .theme-toggle:focus {
+            border-color: var(--color-border-default);
+            color: var(--color-text-secondary);
+            background: var(--color-bg-glass-nav);
+            transform: none;
+            box-shadow: none;
+          }
+
+          .theme-toggle svg {
+            width: 14px;
+            height: 14px;
+          }
         }
       `}</style>
     </>

@@ -210,6 +210,7 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
     border: 1px solid rgb(74 222 128 / 0.15);
     border-radius: 100px;
     letter-spacing: 0.01em;
+    box-shadow: none;
   }
 
   .hero-badge-dot {
@@ -386,10 +387,10 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
   }
 
   @media (max-width: 640px) {
-    .hero-section { height: 100vh; }
+    .hero-section { height: 100vh; padding-top: 10rem; }
     .hero-grid { place-items: center; }
     .hero-description { max-width: 30ch; }
-    .hero-content { gap: var(--space-4); justify-content: center; }
+    .hero-content { gap: var(--space-4); justify-content: center; padding-top: 2rem; }
     .hero-description { font-size: clamp(0.875rem, 3.5vw, 1rem); }
     .btn { justify-content: center; }
     .hero-metrics { flex-wrap: wrap; gap: var(--space-3); }
