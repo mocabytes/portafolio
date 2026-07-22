@@ -387,13 +387,19 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
   }
 
   @media (max-width: 640px) {
-    .hero-section { height: 100vh; padding-top: 10rem; }
-    .hero-grid { place-items: center; }
+    .hero-section { height: 100vh; padding-top: 4rem; }
+    .hero-grid { place-items: center; gap: var(--space-5); }
     .hero-description { max-width: 30ch; }
-    .hero-content { gap: var(--space-4); justify-content: center; padding-top: 2rem; }
+    .hero-content { gap: var(--space-4); justify-content: center; padding-top: 0; }
     .hero-description { font-size: clamp(0.875rem, 3.5vw, 1rem); }
     .btn { justify-content: center; }
     .hero-metrics { flex-wrap: wrap; gap: var(--space-3); }
+    .hero-badge { padding: 4px 10px; font-size: 0.6875rem; gap: 6px; }
+    .hero-badge-dot { width: 5px; height: 5px; }
+    .hero-avatar { width: 160px; height: 160px; }
+    .hero-avatar-ring { width: 180px; height: 180px; }
+    .hero-avatar-ring-inner { inset: 8px; }
+    .hero-avatar-image { width: 140px; height: 140px; }
   }
 
   @media (max-width: 480px) {
