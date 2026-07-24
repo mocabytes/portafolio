@@ -64,8 +64,8 @@ export const PROJECTS: Project[] = [
         alt: "Panel de control de usuario y perfil administrativo",
       },
     ],
-    demoUrl: "https://medu.vercel.app/",
-    codeUrl: "https://github.com/mocabyte/medu",
+    demoUrl: "https://github.com/mocabytes/medu",
+    codeUrl: "https://github.com/mocabytes/medu",
     featured: true,
   },
   {
@@ -84,7 +84,7 @@ export const PROJECTS: Project[] = [
         alt: "Página principal de Manos Creativas - Próximamente",
       },
     ],
-    demoUrl: "https://manoscreativas.vercel.app/",
+    demoUrl: "https://github.com/mocabytes/Manos-Creativas",
     codeUrl: "https://github.com/mocabytes/Manos-Creativas",
   },
   {
