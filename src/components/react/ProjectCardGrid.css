@@ -1,8 +1,4 @@
-/* =============================================
-   PROJECT CARD GRID — Archival Gallery
-   ============================================= */
 
-/* ── Grid ── */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
@@ -16,7 +12,6 @@
   animation-play-state: running;
 }
 
-/* ── Card ── */
 .gallery-card {
   --card-index: 0;
 
@@ -30,12 +25,10 @@
   opacity: 0;
   transform: translateY(30px) scale(0.97);
 
-  /* Entrance stagger — animation-based with delay */
   animation: card-entrance 0.6s var(--ease-out-expo) forwards;
   animation-delay: calc(var(--card-index) * 120ms + 100ms);
   animation-play-state: paused;
 
-  /* Hover — transition-based, no delay */
   transition:
     border-color 0.22s var(--ease-out-quint),
     box-shadow 0.22s var(--ease-out-quint),
@@ -58,7 +51,6 @@
   }
 }
 
-/* ── Media (16:9 image container) ── */
 .gallery-card__media {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -97,7 +89,6 @@
   );
 }
 
-/* ── Media overlay (hover gradient) ── */
 .gallery-card__media-overlay {
   position: absolute;
   inset: 0;
@@ -116,7 +107,6 @@
   opacity: 1;
 }
 
-/* ── Status badge ── */
 .gallery-card__status {
   position: absolute;
   top: 12px;
@@ -149,7 +139,6 @@
   flex-shrink: 0;
 }
 
-/* ── Gallery badge (image count) ── */
 .gallery-card__gallery-badge {
   position: absolute;
   bottom: 12px;
@@ -175,7 +164,6 @@
   opacity: 0.6;
 }
 
-/* ── Body ── */
 .gallery-card__body {
   position: relative;
   display: flex;
@@ -201,7 +189,6 @@
   margin: 0;
 }
 
-/* Offscreen clone used for measuring truncation */
 .gallery-card__desc--measure {
   position: absolute;
   visibility: hidden;
@@ -211,7 +198,6 @@
   width: 100%;
 }
 
-/* Inline "Ver más / Ver menos" button inside the paragraph */
 .gallery-card__inline-expand {
   display: inline;
   border: none;
@@ -231,7 +217,6 @@
   color: color-mix(in srgb, var(--card-accent) 85%, white);
 }
 
-/* ── Tech pills ── */
 .gallery-card__tech {
   display: flex;
   flex-wrap: wrap;
@@ -282,7 +267,6 @@
   opacity: 1;
 }
 
-/* ── Actions ── */
 .gallery-card__actions {
   display: flex;
   gap: var(--space-2);
@@ -334,9 +318,7 @@
   border-color: rgba(255, 255, 255, 0.2);
 }
 
-/* =============================================
-   RESPONSIVE
-   ============================================= */
+/* Responsive */
 
 @media (max-width: 640px) {
   .gallery-grid {

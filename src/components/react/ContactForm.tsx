@@ -220,7 +220,6 @@ export default function ContactForm() {
       </div>
 
       <div className={`contact-grid stagger-children${isRevealed ? " revealed" : ""}`}>
-        {/* ── Left: Form ── */}
         <div className="contact-card stagger-1">
           <div className="contact-card-header">
             <h3 className="contact-card-title">{t.contact.subtitle}</h3>
@@ -333,7 +332,6 @@ export default function ContactForm() {
           </form>
         </div>
 
-        {/* ── Right: Info ── */}
         <ContactInfo className="stagger-2" />
       </div>
     </section>

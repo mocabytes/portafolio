@@ -13,7 +13,6 @@ export const POST: APIRoute = async ({ request }) => {
     const email = String(formData.get("email") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
 
-    // Validación básica
     if (!name || !email || !message) {
       return new Response(JSON.stringify({ error: "Todos los campos son obligatorios." }), {
         status: 400,
@@ -29,7 +28,6 @@ export const POST: APIRoute = async ({ request }) => {
       });
     }
 
-    // Enviar email vía Resend
     const { error } = await resend.emails.send({
       from: "Portafolio <web@mariaserrano.tech>",
       to: CONTACT_EMAIL,

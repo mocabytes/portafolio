@@ -1,4 +1,3 @@
-/* === FONTS — Self-hosted via Fontsource === */
 
 @import "@fontsource/inter/400.css";
 
@@ -28,7 +27,6 @@
 
 
 
-/* === RESET === */
 
 *,
 
@@ -94,7 +92,6 @@ body {
 
 
 
-/* === TYPOGRAPHY BASE === */
 
 h1,
 
@@ -198,7 +195,6 @@ ol {
 
 
 
-/* === FOCUS VISIBLE (A11y) === */
 
 :focus-visible {
 
@@ -218,7 +214,6 @@ ol {
 
 
 
-/* === SKIP LINK (A11y) === */
 
 .skip-link {
 
@@ -260,7 +255,6 @@ ol {
 
 
 
-/* === SELECTION === */
 
 ::selection {
 
@@ -272,7 +266,6 @@ ol {
 
 
 
-/* === REDUCED MOTION (A11y) === */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -296,7 +289,6 @@ ol {
 
 
 
-/* === SCROLLBAR === */
 
 ::-webkit-scrollbar {
 
@@ -332,7 +324,6 @@ ol {
 
 
 
-/* === BUTTONS === */
 
 
 
@@ -470,11 +461,6 @@ ol {
 
 
 
-/* =============================================
-
-   SECTION TITLES — < Title />
-
-   ============================================= */
 
 
 
@@ -620,7 +606,6 @@ ol {
 
 
 
-/* === SHARED TECH TAG === */
 
 .tech-tag {
   display: inline-flex;
@@ -664,11 +649,6 @@ ol {
   opacity: 1;
 }
 
-/* =============================================
-
-   PAGE LOADER — WebGL background readiness
-
-   ============================================= */
 
 
 

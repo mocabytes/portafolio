@@ -1,12 +1,6 @@
-/* =============================================
-
-   CONTACT FORM — Premium glass card + two-column
-
-   ============================================= */
 
 
 
-/* ── Section wrapper ── */
 
 .contact-section {
 
@@ -26,7 +20,6 @@
 
 
 
-/* ── Grid ── */
 
 .contact-grid {
 
@@ -42,11 +35,6 @@
 
 
 
-/* =============================================
-
-   LEFT CARD — Form
-
-   ============================================= */
 
 
 
@@ -138,7 +126,6 @@
 
 
 
-/* ── Header ── */
 
 .contact-card-header {
 
@@ -184,7 +171,6 @@
 
 
 
-/* ── Form ── */
 
 .contact-form {
 
@@ -350,7 +336,6 @@
 
 
 
-/* Fix: override browser focus outline (handled by box-shadow) */
 
 .form-input:focus-visible,
 
@@ -374,7 +359,6 @@
 
 
 
-/* ── Character counter ── */
 
 .form-counter {
 
@@ -414,7 +398,6 @@
 
 
 
-/* ── Alert (error) ── */
 
 .form-alert {
 
@@ -460,7 +443,6 @@
 
 
 
-/* ── Submit button ── */
 
 .form-submit {
 
@@ -546,7 +528,6 @@
 
 
 
-/* ── Spinner ── */
 
 .form-spinner {
 
@@ -568,11 +549,9 @@
 
 
 
-/* spin keyframe in global.css */
 
 
 
-/* ── Success state ── */
 
 .form-success {
 
@@ -684,11 +663,6 @@
 
 
 
-/* =============================================
-
-   RIGHT COLUMN — Info cards
-
-   ============================================= */
 
 
 
@@ -804,7 +778,6 @@
 
 
 
-/* ── Email row with copy button ── */
 
 .email-row {
 
@@ -866,7 +839,6 @@
 
 
 
-/* ── Availability ── */
 
 .info-availability {
 
@@ -906,7 +878,6 @@
 
 
 
-/* ── Social links ── */
 
 .info-social {
 
@@ -966,7 +937,6 @@
 
 
 
-/* ── CV download link ── */
 
 .cv-download-link {
 
@@ -1022,11 +992,7 @@
 
 
 
-/* =============================================
-
-   RESPONSIVE
-
-   ============================================= */
+/* Responsive */
 
 
 
@@ -1110,11 +1076,7 @@
 
 
 
-/* =============================================
-
-   REDUCED MOTION
-
-   ============================================= */
+/* Reduced motion */
 
 
 

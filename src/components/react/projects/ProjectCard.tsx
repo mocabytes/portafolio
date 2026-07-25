@@ -121,7 +121,6 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         } as React.CSSProperties
       }
     >
-      {/* ── Image 16:9 ── */}
       <div
         className="gallery-card__media"
         onClick={handleImageClick}
@@ -146,7 +145,6 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           <div className="gallery-card__img--placeholder" aria-hidden="true" />
         )}
 
-        {/* Status badge */}
         <span
           className="gallery-card__status"
           style={
@@ -157,7 +155,6 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           {status.label}
         </span>
 
-        {/* Gallery indicator */}
         {hasGallery && (
           <span className="gallery-card__gallery-badge" aria-hidden="true">
             <GalleryGridIcon />
@@ -165,15 +162,12 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           </span>
         )}
 
-        {/* Hover gradient */}
         <div className="gallery-card__media-overlay" aria-hidden="true" />
       </div>
 
-      {/* ── Body ── */}
       <div className="gallery-card__body">
         <h3 className="gallery-card__title">{project.title}</h3>
 
-        {/* Offscreen measure clone (same width, invisible) */}
         <p
           ref={measureRef}
           className="gallery-card__desc gallery-card__desc--measure"
@@ -209,7 +203,6 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           )}
         </p>
 
-        {/* Tech pills */}
         <div className="gallery-card__tech">
           {project.techStack.map((tech) => {
             const svg = getTechIcon(tech);
@@ -228,7 +221,6 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           })}
         </div>
 
-        {/* Actions */}
         <div className="gallery-card__actions">
           {project.demoUrl && (
             <a

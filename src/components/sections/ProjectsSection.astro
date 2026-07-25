@@ -36,14 +36,12 @@ import { PROJECTS } from "@data/projects";
       buttonEl.addEventListener('click', () => {
         const filter = buttonEl.dataset.filter;
 
-        // Update active button
         filterButtons.forEach(btn => {
           const btnEl = btn as HTMLElement;
           btnEl.classList.remove('filter-btn--active');
         });
         buttonEl.classList.add('filter-btn--active');
 
-        // Filter projects
         projectCards.forEach(card => {
           const cardEl = card as HTMLElement;
           const status = cardEl.dataset.status;

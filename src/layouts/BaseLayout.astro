@@ -47,18 +47,14 @@ const schemaOrgData = {
 
     <link rel="icon" type="image/svg" href="/favicon.svg" />
 
-    <!-- Preconnect to Google Fonts -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
 
-    <!-- Preload critical fonts -->
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" />
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" as="style" />
 
-    <!-- Load fonts -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
 
-    <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -70,7 +66,6 @@ const schemaOrgData = {
     <meta property="og:image:alt" content="Maria Serrano - Desarrolladora Full Stack" />
     <meta property="og:locale" content="es_ES" />
 
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@mariaserrano" />
     <meta name="twitter:creator" content="@mariaserrano" />
@@ -78,13 +73,10 @@ const schemaOrgData = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://mariaserrano.tech/avatar-profile-img.svg" />
 
-    <!-- LinkedIn Card -->
     <meta property="linkedin:owner" content="macastillejo" />
 
-    <!-- Schema.org Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(schemaOrgData)} is:inline />
 
-    <!-- Plausible Analytics -->
     <script defer data-domain="mariaserrano.tech" src="https://plausible.io/js/script.js" is:inline></script>
 
     <title>{title ?? "Maria — Desarrolladora Full Stack"}</title>

@@ -17,9 +17,6 @@ export const STRENGTH_COLUMNS = [
 ] as const;
 
 export const STRENGTHS: StrengthCard[] = [
-  // =============================================
-  // ¿POR QUÉ CONTRATARME?
-  // =============================================
   {
     column: "hire",
     title: "Sinergía en sistemas y desarrollo",
@@ -42,9 +39,6 @@ export const STRENGTHS: StrengthCard[] = [
     icon: "comfort",
   },
 
-  // =============================================
-  // ¿QUÉ ME DIFERENCIA?
-  // =============================================
   {
     column: "differentiate",
     title: "Autonomía técnica global",

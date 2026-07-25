@@ -569,10 +569,8 @@ const PixelBlast = ({
           renderer.render(scene, camera);
         }
 
-        // Dispatch ready after first frame is actually rendered
         if (!readyDispatchedRef.current && framesRendered === 0) {
           framesRendered++;
-          // Wait one more frame to ensure the GPU has rendered
           raf = requestAnimationFrame(() => {
             if (!readyDispatchedRef.current) {
               readyDispatchedRef.current = true;

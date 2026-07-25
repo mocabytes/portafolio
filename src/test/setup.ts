@@ -36,7 +36,6 @@ Object.defineProperty(globalThis, "localStorage", {
   configurable: true,
 });
 
-// Mock matchMedia if not available
 if (typeof globalThis.matchMedia === "undefined") {
   Object.defineProperty(globalThis, "matchMedia", {
     writable: true,
