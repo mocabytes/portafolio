@@ -5,7 +5,11 @@ import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
   output: "static",
-  adapter: vercel(),
+  adapter: vercel({
+    webAnalytics: {
+      enabled: true,
+    },
+  }),
   integrations: [react()],
   devToolbar: { enabled: false },
   compressHTML: true,
