@@ -4,6 +4,7 @@ import "@styles/global.css";
 import "@styles/animations.css";
 import Particles from "@components/react/Particles.jsx";
 import { PERSONAL } from "@data/personal";
+import Analytics from "@vercel/analytics/astro";
 
 export interface Props {
   title?: string;
@@ -44,6 +45,7 @@ const schemaOrgData = {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#09090b" />
     <meta name="color-scheme" content="dark" />
+    <Analytics />
 
     <link rel="icon" type="image/svg" href="/favicon.svg" />
 
