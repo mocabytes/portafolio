@@ -4,7 +4,27 @@ import { Resend } from "resend";
 export const prerender = false;
 
 const resend = new Resend(import.meta.env.RESEND_API_KEY);
-const CONTACT_EMAIL = import.meta.env.CONTACT_EMAIL || "maserrano.dev@gmail.com";
+const CONTACT_EMAIL = import.meta.env.CONTACT_EMAIL || "hola@mariaserrano.tech";
+
+// Simple in-memory rate limiting (per Vercel instance).
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX_REQUESTS = 5;
+const rateBuckets = new Map<string, number[]>();
+
+function isRateLimited(key: string): boolean {
+  const now = Date.now();
+  const windowStart = now - RATE_WINDOW_MS;
+  const timestamps = (rateBuckets.get(key) ?? []).filter((t) => t > windowStart);
+
+  if (timestamps.length >= RATE_MAX_REQUESTS) {
+    rateBuckets.set(key, timestamps);
+    return true;
+  }
+
+  timestamps.push(now);
+  rateBuckets.set(key, timestamps);
+  return false;
+}
 
 export const POST: APIRoute = async ({ request }) => {
   try {
@@ -12,12 +32,44 @@ export const POST: APIRoute = async ({ request }) => {
     const name = String(formData.get("name") ?? "").trim();
     const email = String(formData.get("email") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
+    const website = String(formData.get("website") ?? "").trim();
+
+    // Honeypot: bots fill the hidden field. Pretend success without sending.
+    if (website) {
+      return new Response(
+        JSON.stringify({
+          success: true,
+          message: "¡Mensaje enviado! Te respondo tan pronto pueda.",
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    // Rate limit by client IP (Vercel sets x-forwarded-for).
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      request.headers.get("x-real-ip") ||
+      "unknown";
+
+    if (isRateLimited(ip)) {
+      return new Response(
+        JSON.stringify({ error: "Demasiados intentos. Espera un momento." }),
+        { status: 429, headers: { "Content-Type": "application/json" } }
+      );
+    }
 
     if (!name || !email || !message) {
       return new Response(JSON.stringify({ error: "Todos los campos son obligatorios." }), {
         status: 400,
         headers: { "Content-Type": "application/json" },
       });
+    }
+
+    if (name.length > 100 || message.length > 5000) {
+      return new Response(
+        JSON.stringify({ error: "Algunos campos superan la longitud permitida." }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -32,7 +84,7 @@ export const POST: APIRoute = async ({ request }) => {
       from: "Portafolio <web@mariaserrano.tech>",
       to: CONTACT_EMAIL,
       replyTo: email,
-      subject: `Nuevo mensaje de ${name} — maserrano.dev`,
+      subject: `Nuevo mensaje de ${name} — mariaserrano.tech`,
       text: `Nombre: ${name}\nEmail: ${email}\n\nMensaje:\n${message}`,
       html: `
         <!DOCTYPE html>
@@ -40,7 +92,7 @@ export const POST: APIRoute = async ({ request }) => {
         <head>
           <meta charset="UTF-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-          <title>Nuevo mensaje — maserrano.dev</title>
+          <title>Nuevo mensaje — mariaserrano.tech</title>
         </head>
         <body style="margin:0;padding:0;background-color:#f5f3ff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
           <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#f5f3ff;padding:40px 16px;">
@@ -51,7 +103,7 @@ export const POST: APIRoute = async ({ request }) => {
                   <!-- Header -->
                   <tr>
                     <td style="background:linear-gradient(135deg,#7c3aed 0%,#a78bfa 100%);padding:36px 40px 32px;">
-                      <p style="margin:0 0 4px;font-size:12px;font-weight:600;color:#ddd6fe;text-transform:uppercase;letter-spacing:0.12em;">maserrano.dev</p>
+                      <p style="margin:0 0 4px;font-size:12px;font-weight:600;color:#ddd6fe;text-transform:uppercase;letter-spacing:0.12em;">mariaserrano.tech</p>
                       <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#ffffff;line-height:1.2;letter-spacing:-0.02em;">
                         Hola, Maria 👋
                       </h1>
@@ -98,7 +150,7 @@ export const POST: APIRoute = async ({ request }) => {
                       <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:32px;">
                         <tr>
                           <td align="center">
-                            <a href="mailto:${email}?subject=Re: Tu mensaje en maserrano.dev"
+                            <a href="mailto:${email}?subject=Re: Tu mensaje en mariaserrano.tech"
                                style="display:inline-block;background:#7c3aed;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;padding:13px 32px;border-radius:8px;letter-spacing:0.01em;">
                               Responder a ${name}
                             </a>
@@ -114,7 +166,7 @@ export const POST: APIRoute = async ({ request }) => {
                     <td style="background:#faf5ff;border-top:1px solid #ede9fe;padding:20px 40px;">
                       <p style="margin:0;font-size:12px;color:#a78bfa;text-align:center;line-height:1.5;">
                         Enviado desde el formulario de contacto de
-                        <a href="https://maserrano.dev" style="color:#7c3aed;text-decoration:none;font-weight:600;">maserrano.dev</a>
+                        <a href="https://mariaserrano.tech" style="color:#7c3aed;text-decoration:none;font-weight:600;">mariaserrano.tech</a>
                       </p>
                     </td>
                   </tr>

@@ -106,6 +106,11 @@
   }
 }
 
+@keyframes terminal-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
 
 .animate-fade-in-up {
   animation: fade-in-up 0.6s var(--ease-out-expo) forwards;
@@ -142,10 +147,10 @@
 
 .stagger-children > * {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(12px);
   transition:
-    opacity 0.5s var(--ease-out-expo),
-    transform 0.5s var(--ease-out-expo);
+    opacity 0.4s var(--ease-out-expo),
+    transform 0.4s var(--ease-out-expo);
 }
 
 .stagger-children.revealed > * {
@@ -155,10 +160,10 @@
 
 .reveal-item {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(14px);
   transition:
-    opacity 0.6s var(--ease-out-expo),
-    transform 0.6s var(--ease-out-expo);
+    opacity 0.45s var(--ease-out-expo),
+    transform 0.45s var(--ease-out-expo);
 }
 
 .reveal-item.revealed {
@@ -170,25 +175,25 @@
   transition-delay: 0ms;
 }
 .revealed > .stagger-2 {
-  transition-delay: 80ms;
+  transition-delay: 50ms;
 }
 .revealed > .stagger-3 {
-  transition-delay: 160ms;
+  transition-delay: 100ms;
 }
 .revealed > .stagger-4 {
-  transition-delay: 240ms;
+  transition-delay: 150ms;
 }
 .revealed > .stagger-5 {
-  transition-delay: 320ms;
+  transition-delay: 200ms;
 }
 .revealed > .stagger-6 {
-  transition-delay: 400ms;
+  transition-delay: 250ms;
 }
 .revealed > .stagger-7 {
-  transition-delay: 480ms;
+  transition-delay: 300ms;
 }
 .revealed > .stagger-8 {
-  transition-delay: 560ms;
+  transition-delay: 350ms;
 }
 
 .glow-text {
@@ -196,7 +201,7 @@
 }
 
 .glass-card {
-  background: rgb(19 19 23 / 0.45);
+  background: var(--color-bg-glass-card);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--color-border-default);
@@ -214,5 +219,5 @@
   box-shadow:
     0 8px 30px rgb(0 0 0 / 0.35),
     0 0 40px rgb(139 92 246 / 0.04);
-  background: rgb(19 19 23 / 0.6);
+  background: var(--color-bg-glass-strong);
 }

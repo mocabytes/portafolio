@@ -65,6 +65,23 @@ function GitHubProjectIcon({ size = 14 }: { size?: number }) {
   );
 }
 
+function PlayTourIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle
+        cx="12"
+        cy="12"
+        r="9"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M10 9l5 3-5 3V9z" fill="currentColor" />
+    </svg>
+  );
+}
+
 export default function ProjectCard({ project, index }: { project: Project; index: number }) {
   const cardRef = useRef<HTMLElement>(null);
   const measureRef = useRef<HTMLParagraphElement>(null);
@@ -76,6 +93,8 @@ export default function ProjectCard({ project, index }: { project: Project; inde
   const code = "Código";
   const viewGallery = `Ver galería de ${project.title}`;
   const demoLabel = "Demo";
+  const tourLabel = "Ver tour";
+  const hasTour = Boolean(project.tourSteps?.length);
 
   // Measure exact truncation point (hidden element, no flicker)
   useLayoutEffect(() => {
@@ -96,13 +115,19 @@ export default function ProjectCard({ project, index }: { project: Project; inde
   }, [project.description]);
 
   const handleImageClick = useCallback(() => {
-    if (project.images.length === 0) return;
+    if (project.images.length === 0 || project.screenshotPending) return;
     window.dispatchEvent(
       new CustomEvent("open-lightbox", {
         detail: { projectId: project.id, imageIndex: 0 },
       })
     );
-  }, [project.id, project.images.length]);
+  }, [project.id, project.images.length, project.screenshotPending]);
+
+  const handleTourClick = useCallback(() => {
+    window.dispatchEvent(
+      new CustomEvent("open-tour", { detail: { projectId: project.id } })
+    );
+  }, [project.id]);
 
   const accent = project.accentColor || "#8B5CF6";
   const mainImage = project.images[0];
@@ -134,15 +159,23 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           }
         }}
       >
-        {mainImage ? (
+        {mainImage && !project.screenshotPending ? (
           <img
             src={mainImage.src}
             alt={mainImage.alt}
             className="gallery-card__img"
+            width="2000"
+            height="1125"
             loading={index === 0 ? "eager" : "lazy"}
           />
         ) : (
-          <div className="gallery-card__img--placeholder" aria-hidden="true" />
+          <div className="gallery-card__img--placeholder" aria-hidden="true">
+            <div className="gallery-card__placeholder-grid" aria-hidden="true" />
+            <div className="gallery-card__placeholder-monogram" aria-hidden="true">
+              {project.title.charAt(0)}
+            </div>
+            <span className="gallery-card__placeholder-label">Demo visual pronta</span>
+          </div>
         )}
 
         <span
@@ -222,6 +255,17 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         </div>
 
         <div className="gallery-card__actions">
+          {hasTour && (
+            <button
+              type="button"
+              className="gallery-card__btn gallery-card__btn--tour"
+              onClick={handleTourClick}
+              style={{ "--btn-accent": accent } as React.CSSProperties}
+            >
+              <PlayTourIcon />
+              {tourLabel}
+            </button>
+          )}
           {project.demoUrl && (
             <a
               href={project.demoUrl}

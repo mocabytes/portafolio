@@ -9,7 +9,7 @@ const navLinks = NAV_LINKS;
 <nav class="nav" aria-label="Navegación principal">
   <!-- Logo/Brand -->
   <a href="#hero" class="nav-brand" aria-label="Maria Serrano - Inicio">
-    <img src="/favicon.svg" alt="" class="brand-logo" />
+    <span class="brand-logo-wrap"><img src="/favicon.svg" alt="" class="brand-logo" /></span>
   </a>
 
   <!-- Desktop pill nav -->
@@ -195,29 +195,29 @@ const navLinks = NAV_LINKS;
 
     // IntersectionObserver for scroll-spy
 
-    var observer = new IntersectionObserver(
-      function (entries) {
-        var topEntry = null;
+    const observer = new IntersectionObserver(
+    function (entries) {
+      let topEntry = null;
 
-        var minTop = Infinity;
+      let minTop = Infinity;
 
-        for (var i = 0; i < entries.length; i++) {
-          var entry = entries[i];
+      for (let i = 0; i < entries.length; i++) {
+        const entry = entries[i];
 
-          if (entry.isIntersecting && entry.boundingClientRect.top < minTop) {
-            minTop = entry.boundingClientRect.top;
+        if (entry.isIntersecting && entry.boundingClientRect.top < minTop) {
+          minTop = entry.boundingClientRect.top;
 
-            topEntry = entry;
-          }
+          topEntry = entry;
         }
+      }
 
-        if (topEntry) setActive(topEntry.target.id);
-      },
+      if (topEntry) setActive(topEntry.target.id);
+    },
 
-      { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
-    );
+    { rootMargin: "-80px 0px -60% 0px", threshold: 0 }
+  );
 
-    for (var i = 0; i < sections.length; i++) observer.observe(sections[i]);
+    for (let i = 0; i < sections.length; i++) observer.observe(sections[i]);
 
     // Desktop link clicks
 
@@ -226,7 +226,7 @@ const navLinks = NAV_LINKS;
       linkEl.addEventListener("click", function (e) {
         e.preventDefault();
 
-        var id = linkEl.dataset.section;
+        const id = linkEl.dataset.section;
 
         if (!id) return;
 
@@ -262,7 +262,7 @@ const navLinks = NAV_LINKS;
 
     if (!hamburger || !menu) return;
 
-    var menuOpen = false;
+    let menuOpen = false;
 
     function openMenu() {
       if (!hamburger || !menu) return;
@@ -281,7 +281,7 @@ const navLinks = NAV_LINKS;
 
       document.body.style.overflow = "hidden";
 
-      var menuLinks = menu.querySelectorAll(".nav-menu-link");
+      const menuLinks = menu.querySelectorAll(".nav-menu-link");
 
       menuLinks.forEach(function (link) {
         const linkEl = link as HTMLElement;
@@ -293,7 +293,7 @@ const navLinks = NAV_LINKS;
       });
 
       setTimeout(function () {
-        var first = menu.querySelector(".nav-menu-link") as HTMLElement;
+        const first = menu.querySelector(".nav-menu-link") as HTMLElement;
 
         if (first) first.focus();
       }, 400);
@@ -320,7 +320,8 @@ const navLinks = NAV_LINKS;
     }
 
     hamburger.addEventListener("click", function () {
-      menuOpen ? closeMenu() : openMenu();
+      if (menuOpen) closeMenu();
+      else openMenu();
     });
 
     // Click outside to close menu
@@ -339,7 +340,7 @@ const navLinks = NAV_LINKS;
       linkEl.addEventListener("click", function (e) {
         e.preventDefault();
 
-        var id = linkEl.dataset.section;
+        const id = linkEl.dataset.section;
 
         if (!id) return;
 
@@ -355,7 +356,7 @@ const navLinks = NAV_LINKS;
 
     // Initial state
 
-    var hash = window.location.hash.replace("#", "");
+    const hash = window.location.hash.replace("#", "");
 
     if (
       hash &&
@@ -366,7 +367,7 @@ const navLinks = NAV_LINKS;
       setActive(hash);
 
       requestAnimationFrame(function () {
-        var el = document.getElementById(hash);
+        const el = document.getElementById(hash);
 
         if (el) el.scrollIntoView();
       });
@@ -444,14 +445,22 @@ const navLinks = NAV_LINKS;
   }
 
   .nav-brand:hover {
-    transform: translateY(-2px) rotate(360deg);
+    transform: translateY(-2px);
+  }
+
+  .brand-logo-wrap {
+    display: block;
+    animation: spinIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: 0.2s;
   }
 
   .brand-logo {
     width: 28px;
     height: 28px;
-    animation: spinIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-    animation-delay: 0.2s;
+  }
+
+  .nav-brand:hover .brand-logo {
+    animation: spin 1.2s linear infinite;
   }
 
   @keyframes spinIn {
@@ -462,6 +471,15 @@ const navLinks = NAV_LINKS;
     to {
       opacity: 1;
       transform: rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
     }
   }
 
@@ -880,6 +898,8 @@ const navLinks = NAV_LINKS;
   .nav-menu-brand .brand-logo {
     width: 40px;
     height: 40px;
+    animation: spinIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: 0.2s;
   }
 
   .brand-name {
@@ -1015,7 +1035,7 @@ const navLinks = NAV_LINKS;
     gap: var(--space-3);
     margin-top: var(--space-6);
     padding-top: var(--space-6);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid var(--color-border-default);
     opacity: 0;
     transform: translateX(-30px);
     animation: linkEnter 0.5s var(--ease-spring) both;
@@ -1222,6 +1242,10 @@ const navLinks = NAV_LINKS;
     .nav-link,
     .nav-indicator {
       transition: none;
+    }
+
+    .nav-brand:hover .brand-logo {
+      animation: none;
     }
   }
 </style>

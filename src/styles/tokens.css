@@ -82,6 +82,8 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
+
   --color-bg-primary: #f5f5f0;
   --color-bg-surface: #ffffff;
   --color-bg-elevated: #eaeae5;

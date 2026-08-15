@@ -54,11 +54,29 @@ const idleFloat = {
   },
 };
 
+const HINT_SCROLL_THRESHOLD = 200;
+
 export default function SocialCircles() {
   const [isOpen, setIsOpen] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
 
-  const toggle = useCallback(() => setIsOpen((prev) => !prev), []);
+  const toggle = useCallback(() => {
+    setDismissed(true);
+    setIsOpen((prev) => !prev);
+  }, []);
   const close = useCallback(() => setIsOpen(false), []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (window.scrollY > HINT_SCROLL_THRESHOLD) {
+        setShowHint(true);
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -120,6 +138,25 @@ export default function SocialCircles() {
                 </motion.a>
               );
             })}
+        </AnimatePresence>
+      </div>
+
+      <div className="social-hint">
+        <AnimatePresence>
+          {showHint && !dismissed && (
+            <motion.div
+              className="social-hint-pill"
+              initial={{ opacity: 0, x: 16, scale: 0.9 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, x: 16, scale: 0.9 }}
+              transition={{ type: "spring", stiffness: 300, damping: 24 }}
+            >
+              <span className="social-hint-text">Mis enlaces</span>
+              <span className="social-hint-arrow" aria-hidden="true">
+                →
+              </span>
+            </motion.div>
+          )}
         </AnimatePresence>
       </div>
 
@@ -194,6 +231,46 @@ export default function SocialCircles() {
           color: inherit;
         }
 
+        .social-hint {
+          position: absolute;
+          right: calc(3rem + 1.25rem);
+          top: 50%;
+          transform: translateY(-50%);
+          pointer-events: none;
+          z-index: 62;
+        }
+
+        .social-hint-pill {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.5rem 0.875rem;
+          border-radius: 100px;
+          background: var(--color-bg-glass);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          border: 1px solid var(--color-border-default);
+          box-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+          white-space: nowrap;
+        }
+
+        .social-hint-text {
+          font-family: var(--font-mono);
+          font-size: 0.6875rem;
+          font-weight: 500;
+          letter-spacing: 0.04em;
+          color: var(--color-text-secondary);
+          text-transform: uppercase;
+        }
+
+        .social-hint-arrow {
+          font-family: var(--font-mono);
+          font-size: 0.8125rem;
+          font-weight: 600;
+          color: var(--color-accent);
+          animation: bounce-subtle 2s var(--ease-in-out-circ) infinite;
+        }
+
         .social-trigger {
           display: flex;
           align-items: center;
@@ -201,8 +278,8 @@ export default function SocialCircles() {
           width: 3rem;
           height: 3rem;
           border-radius: 50%;
-          background: #ffffff;
-          border: none;
+          background: var(--color-bg-elevated);
+          border: 1px solid var(--color-border-default);
           cursor: pointer;
           box-shadow: 0 2px 12px rgb(0 0 0 / 0.35);
           z-index: 62;
@@ -211,6 +288,12 @@ export default function SocialCircles() {
 
         .social-trigger img {
           display: block;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .social-hint {
+            display: none;
+          }
         }
       `}</style>
     </div>

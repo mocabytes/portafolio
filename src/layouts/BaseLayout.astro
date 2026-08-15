@@ -4,6 +4,7 @@ import "@styles/global.css";
 import "@styles/animations.css";
 import Particles from "@components/react/Particles.jsx";
 import { PERSONAL } from "@data/personal";
+import { pwaInfo } from "virtual:pwa-info";
 
 export interface Props {
   title?: string;
@@ -17,8 +18,8 @@ const schemaOrgData = {
   "@type": "Person",
   "name": PERSONAL.fullName,
   "jobTitle": PERSONAL.jobTitle,
-  "email": PERSONAL.email,
   "url": "https://mariaserrano.tech/",
+  "image": "https://mariaserrano.tech/og-image.png",
   "sameAs": [
     PERSONAL.social.github,
     PERSONAL.social.linkedin
@@ -34,6 +35,15 @@ const schemaOrgData = {
   ],
   "description": PERSONAL.bio
 };
+
+const webSiteSchemaData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Maria Serrano - Desarrolladora Full Stack",
+  "url": "https://mariaserrano.tech/",
+  "inLanguage": "es",
+  "description": "Portafolio de Maria Serrano, Desarrolladora Full Stack en Venezuela. Laravel, React, Python, TypeScript."
+};
 ---
 
 <!doctype html>
@@ -43,43 +53,69 @@ const schemaOrgData = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#09090b" />
-    <meta name="color-scheme" content="dark" />
 
-    <link rel="icon" type="image/svg" href="/favicon.svg" />
+    <script is:inline>
+      (function () {
+        let theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch {
+          theme = null;
+        }
+        if (!theme) {
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        const root = document.documentElement;
+        if (theme === "light") {
+          root.classList.remove("dark");
+          root.setAttribute("data-theme", "light");
+        } else {
+          root.classList.add("dark");
+          root.removeAttribute("data-theme");
+        }
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute("content", theme === "light" ? "#f5f5f0" : "#09090b");
+        }
+        root.style.colorScheme = theme === "light" ? "light" : "dark";
+      })();
+    </script>
 
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href="https://mariaserrano.tech/" />
 
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" />
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" as="style" />
-
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" />
+    {pwaInfo?.webManifest?.linkTag && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mariaserrano.tech/" />
     <meta property="og:site_name" content="Maria Serrano — Full Stack Developer" />
-    <meta property="og:image" content="https://mariaserrano.tech/avatar-profile-img.svg" />
-    <meta property="og:image:width" content="400" />
-    <meta property="og:image:height" content="400" />
+    <meta property="og:image" content="https://mariaserrano.tech/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Maria Serrano - Desarrolladora Full Stack" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content="es_VE" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@mariaserrano" />
     <meta name="twitter:creator" content="@mariaserrano" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://mariaserrano.tech/avatar-profile-img.svg" />
+    <meta name="twitter:image" content="https://mariaserrano.tech/og-image.png" />
 
     <meta property="linkedin:owner" content="macastillejo" />
 
+    <script src="../pwa.ts"></script>
+
     <script type="application/ld+json" set:html={JSON.stringify(schemaOrgData)} is:inline />
+    <script type="application/ld+json" set:html={JSON.stringify(webSiteSchemaData)} is:inline />
 
     <script defer data-domain="mariaserrano.tech" src="https://plausible.io/js/script.js" is:inline></script>
 
     <title>{title ?? "Maria — Desarrolladora Full Stack"}</title>
+    <slot name="head" />
   </head>
   <body class="loading">
     <a href="#main-content" class="skip-link" id="skip-link">Saltar al contenido principal</a>
@@ -103,8 +139,8 @@ const schemaOrgData = {
 
     <script>
       (function () {
-        var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-        var pageLoaded = false;
+        const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let pageLoaded = false;
 
         function finishLoading() {
           if (pageLoaded) return;
@@ -112,13 +148,13 @@ const schemaOrgData = {
           document.body.classList.remove("loading");
         }
 
-        window.addEventListener("darkveil-ready", finishLoading, { once: true });
+        window.addEventListener("particles-ready", finishLoading, { once: true });
 
         window.addEventListener("load", function () {
           window.setTimeout(finishLoading, 300);
         }, { once: true });
 
-        var observer = new IntersectionObserver(
+        const observer = new IntersectionObserver(
           function (entries) {
             entries.forEach(function (entry) {
               if (entry.isIntersecting) {

@@ -9,17 +9,8 @@ import { useState, useEffect } from "react";
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     if (typeof window !== "undefined") {
-      const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
-      const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const initialTheme = savedTheme || (systemPrefersDark ? "dark" : "light");
-      if (initialTheme === "dark") {
-        document.documentElement.classList.add("dark");
-        document.documentElement.removeAttribute("data-theme");
-      } else {
-        document.documentElement.classList.remove("dark");
-        document.documentElement.setAttribute("data-theme", "light");
-      }
-      return initialTheme;
+      const isDark = document.documentElement.classList.contains("dark");
+      return isDark ? "dark" : "light";
     }
     return "dark";
   });

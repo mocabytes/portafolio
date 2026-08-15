@@ -1,7 +1,7 @@
 # 👩‍💻 Maria Serrano | Full Stack Developer Portfolio
 
 <div align="center">
-  <img src="public/avatar-profile-img.svg" alt="Maria Serrano Avatar" width="120" />
+  <img src="public/avatar-img.svg" alt="Maria Serrano Avatar" width="120" />
 </div>
 
 <p align="center">

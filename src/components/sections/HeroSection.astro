@@ -1,10 +1,13 @@
 ---
+import ConstellationField from "@components/react/ConstellationField.jsx";
 import { PERSONAL, STATS } from "@data/personal";
 
-const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
+const { fullName, jobTitle, tagline, cvPath } = PERSONAL;
 ---
 
 <section id="hero" class="section-wrapper hero-section">
+
+  <ConstellationField client:visible dotCount={70} linkDistance={150} />
 
   <div class="hero-grid">
 
@@ -113,18 +116,39 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
 
     </div>
 
-    <div class="hero-avatar">
+    <div class="hero-terminal" aria-hidden="true">
 
-      <div class="hero-avatar-ring" aria-hidden="true">
+      <div class="hero-terminal-header">
 
-        <div class="hero-avatar-ring-inner"></div>
+        <span class="hero-terminal-dot"></span>
+
+        <span class="hero-terminal-dot"></span>
+
+        <span class="hero-terminal-dot"></span>
+
+        <span class="hero-terminal-title">{PERSONAL.terminalTitle}</span>
 
       </div>
-      <div class="hero-avatar-image">
 
-        <img src={avatar.hero} alt={`${fullName} - ${jobTitle}`} width="400" height="400" />
+      <div class="hero-terminal-body">
+
+        <p class="hero-terminal-line"><span class="hero-terminal-prompt">$</span> whoami</p>
+
+        <p class="hero-terminal-output">→ maria.serrano · full-stack</p>
+
+        <p class="hero-terminal-line"><span class="hero-terminal-prompt">$</span> ls ./stack</p>
+
+        <p class="hero-terminal-output">laravel react python typescript mysql</p>
+
+        <p class="hero-terminal-line"><span class="hero-terminal-prompt">$</span> git status</p>
+
+        <p class="hero-terminal-output">✓ building the future</p>
+
+        <p class="hero-terminal-line"><span class="hero-terminal-prompt">$</span> <span class="hero-terminal-cursor">▊</span></p>
 
       </div>
+
+      <div class="hero-terminal-glow" aria-hidden="true"></div>
 
     </div>
 
@@ -195,7 +219,7 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
     max-width: 1200px;
     width: 100%;
     padding: var(--content-padding);
-    animation: fade-in-up 0.8s var(--ease-out-expo) forwards;
+    animation: fade-in-up 0.55s var(--ease-out-expo) forwards;
   }
 
   .hero-content {
@@ -215,9 +239,9 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
     font-size: 0.75rem;
     font-weight: 500;
     font-family: var(--font-mono);
-    color: #4ade80;
-    background: rgb(74 222 128 / 0.08);
-    border: 1px solid rgb(74 222 128 / 0.15);
+    color: var(--color-success);
+    background: var(--color-success-muted);
+    border: 1px solid var(--color-success-muted);
     border-radius: 100px;
     letter-spacing: 0.01em;
     box-shadow: none;
@@ -244,10 +268,6 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
   .hero-title-accent {
     font-size: clamp(1.5rem, 4vw + 0.3rem, 3rem);
     color: var(--color-accent);
-    background: linear-gradient(135deg, var(--color-accent-hover), var(--color-accent), var(--color-border-active));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
   }
 
   .hero-description {
@@ -304,49 +324,113 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
     flex-shrink: 0;
   }
 
-  .hero-avatar {
+  .hero-terminal {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     position: relative;
     z-index: 0;
     overflow: visible;
+    width: min(440px, 100%);
   }
 
-  .hero-avatar-ring {
+  .hero-terminal::before {
+    content: "";
     position: absolute;
-    width: 340px;
-    height: 340px;
-    border-radius: 50%;
-    border: 1px solid var(--color-border-hover);
-    animation: float-slow 6s ease-in-out infinite;
-    z-index: 1;
+    inset: -40px;
+    border-radius: 24px;
+    background: radial-gradient(circle, rgb(124 58 237 / 0.22) 0%, transparent 70%);
+    filter: blur(30px);
+    pointer-events: none;
+    z-index: -1;
   }
 
-  .hero-avatar-ring-inner {
-    position: absolute;
-    inset: 12px;
-    border-radius: 50%;
-    border: 1px solid var(--color-accent-muted);
-    z-index: 1;
-  }
-
-  .hero-avatar-image {
-    width: 280px;
-    height: 280px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 2px solid var(--color-accent-hover-2);
-    box-shadow: 0 0 60px var(--color-accent-muted);
+  .hero-terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border-default);
+    border-bottom: none;
+    border-radius: 14px 14px 0 0;
     position: relative;
     z-index: 2;
   }
 
-  .hero-avatar-image img {
-    display: block;
+  .hero-terminal-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #8a7e7d;
+    box-shadow: 0 0 6px rgb(255 255 255 / 0.12);
+    flex-shrink: 0;
+  }
+
+  .hero-terminal-dot:nth-child(1) { background: #f87171; box-shadow: 0 0 6px rgb(248 113 113 / 0.4); }
+  .hero-terminal-dot:nth-child(2) { background: #fbbf24; box-shadow: 0 0 6px rgb(251 191 36 / 0.4); }
+  .hero-terminal-dot:nth-child(3) { background: #34d399; box-shadow: 0 0 6px rgb(52 211 153 / 0.4); }
+
+  .hero-terminal-title {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-text-tertiary);
+    margin-left: 10px;
+    letter-spacing: 0.03em;
+    user-select: none;
+  }
+
+  .hero-terminal-body {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    padding: 18px 16px 20px;
+    background: var(--color-bg-terminal);
+    border: 1px solid var(--color-border-default);
+    border-radius: 0 0 14px 14px;
+    position: relative;
+    z-index: 1;
+    font-family: var(--font-mono);
+  }
+
+  .hero-terminal-line {
+    color: var(--color-text-primary);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .hero-terminal-prompt {
+    color: var(--color-accent);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+
+  .hero-terminal-output {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+    margin: 0 0 6px 14px;
+    opacity: 0.85;
+  }
+
+  .hero-terminal-cursor {
+    display: inline-block;
+    color: var(--color-accent);
+    animation: terminal-blink 1.1s steps(2, start) infinite;
+  }
+
+  .hero-terminal-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgb(124 58 237 / 0.1) 0%, transparent 45%, transparent 65%, rgb(139 92 246 / 0.08) 100%);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out-quint);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .hero-terminal:hover .hero-terminal-glow {
+    opacity: 1;
   }
 
   .hero-scroll-indicator {
@@ -360,7 +444,7 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
     gap: 6px;
     opacity: 0.3;
     transition: opacity 0.3s var(--ease-out-quint), transform 0.3s var(--ease-out-quint);
-    animation: fade-in-up 0.8s var(--ease-out-expo) 1s both;
+    animation: fade-in-up 0.55s var(--ease-out-expo) 0.7s both;
   }
 
   .hero-scroll-indicator.hidden {
@@ -382,10 +466,7 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
   }
 
   @media (max-width: 1024px) {
-    .hero-avatar { display: flex; width: 200px; height: 200px; }
-    .hero-avatar-ring { width: 220px; height: 220px; }
-    .hero-avatar-ring-inner { inset: 8px; }
-    .hero-avatar-image { width: 180px; height: 180px; }
+    .hero-terminal { width: min(400px, 90%); }
     .hero-grid { grid-template-columns: 1fr; justify-items: center; }
     .hero-content { align-items: center; text-align: center; }
     .hero-title { font-size: clamp(2.8rem, 8vw + 0.5rem, 5.5rem); }
@@ -410,10 +491,8 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
     .hero-metrics { flex-wrap: wrap; gap: var(--space-3); }
     .hero-badge { padding: 4px 10px; font-size: 0.6875rem; gap: 6px; }
     .hero-badge-dot { width: 5px; height: 5px; }
-    .hero-avatar { width: 160px; height: 160px; }
-    .hero-avatar-ring { width: 180px; height: 180px; }
-    .hero-avatar-ring-inner { inset: 8px; }
-    .hero-avatar-image { width: 140px; height: 140px; }
+    .hero-terminal { width: min(340px, 100%); }
+    .hero-terminal-body { padding: 14px 12px 16px; }
   }
 
   @media (max-width: 480px) {
@@ -424,6 +503,6 @@ const { fullName, jobTitle, tagline, avatar, cvPath } = PERSONAL;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-bg-glow, .hero-avatar-ring, .hero-avatar-ring-inner { animation: none; }
+    .hero-bg-glow, .hero-terminal-cursor { animation: none; }
   }
 </style>

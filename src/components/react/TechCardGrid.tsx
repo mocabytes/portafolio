@@ -30,7 +30,6 @@ function TechCard({ id, name, color }: TechCardProps) {
       card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
       card.style.setProperty("--my", `${e.clientY - rect.top}px`);
 
-      // Aumentamos el rango de rotación para un efecto 3D más pronunciado
       const rotateX = ((yPct - 50) / 50) * -8;
       const rotateY = ((xPct - 50) / 50) * 8;
       inner.style.setProperty("--rx", `${rotateX}deg`);
@@ -60,7 +59,6 @@ function TechCard({ id, name, color }: TechCardProps) {
     card.addEventListener("mousemove", handleMouseMove, { passive: true });
     card.addEventListener("mouseleave", handleMouseLeave);
     card.addEventListener("mouseenter", () => {
-      // Efecto de entrada suave
       if (innerRef.current) {
         innerRef.current.style.transition = "transform 0.1s ease-out";
       }
@@ -76,7 +74,6 @@ function TechCard({ id, name, color }: TechCardProps) {
     };
   }, [handleMouseMove, handleMouseLeave]);
 
-  // Consumimos directamente tu SVG local de techIcons.ts
   const svg = getTechIcon(id) || "";
 
   return (
@@ -110,6 +107,7 @@ const CATEGORIES = [
   { id: "frontend", label: "Frontend" },
   { id: "backend", label: "Backend & Runtimes" },
   { id: "database", label: "Bases de Datos" },
+  { id: "testing", label: "Testing" },
   { id: "tools", label: "Herramientas & Sistemas" },
 ];
 
@@ -117,6 +115,7 @@ const CATEGORY_LABELS = {
   frontend: "FRONTEND",
   backend: "BACKEND",
   database: "BASES DE DATOS",
+  testing: "TESTING",
   tools: "HERRAMIENTAS Y SISTEMAS",
 };
 

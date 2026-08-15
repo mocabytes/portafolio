@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://mariaserrano.tech/sitemap.xml
+Sitemap: https://mariaserrano.tech/sitemap-index.xml

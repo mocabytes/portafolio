@@ -5,6 +5,12 @@ export interface ProjectImage {
 
 export type ProjectStatus = "deployed" | "development";
 
+export interface ProjectTourStep {
+  imageIndex: number;
+  title: string;
+  description: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -14,9 +20,11 @@ export interface Project {
   accentColor?: string;
   techStack: string[];
   images: ProjectImage[];
+  tourSteps?: ProjectTourStep[];
   demoUrl?: string;
   codeUrl?: string;
   featured?: boolean;
+  screenshotPending?: boolean;
 }
 
 export const PROJECTS: Project[] = [
@@ -49,7 +57,7 @@ export const PROJECTS: Project[] = [
       },
       {
         src: "/images/medu/modal-registrar-movimiento.webp",
-        alt: "Dashboard de administración con métricas de stock",
+        alt: "Modal de registro de movimiento de inventario",
       },
       {
         src: "/images/medu/proveedores-fullscreen.webp",
@@ -67,6 +75,40 @@ export const PROJECTS: Project[] = [
     demoUrl: "https://github.com/mocabytes/medu",
     codeUrl: "https://github.com/mocabytes/medu",
     featured: true,
+    tourSteps: [
+      {
+        imageIndex: 1,
+        title: "Acceso seguro",
+        description:
+          "Login con autenticación y control de acceso basado en roles (RBAC).",
+      },
+      {
+        imageIndex: 0,
+        title: "Dashboard",
+        description:
+          "Panel principal con métricas del inventario y alertas en tiempo real.",
+      },
+      {
+        imageIndex: 2,
+        title: "Gestión de inventario",
+        description: "Control de medicamentos, lotes y vencimientos.",
+      },
+      {
+        imageIndex: 4,
+        title: "Movimientos",
+        description: "Registro de entradas y salidas de inventario.",
+      },
+      {
+        imageIndex: 3,
+        title: "Alta de medicamentos",
+        description: "Registro de nuevos medicamentos e insumos.",
+      },
+      {
+        imageIndex: 5,
+        title: "Proveedores",
+        description: "Administración de proveedores.",
+      },
+    ],
   },
   {
     id: "manoscreativas",
@@ -80,10 +122,11 @@ export const PROJECTS: Project[] = [
     techStack: ["python", "flask", "bootstrap", "reflow"],
     images: [
       {
-        src: "coming-soon.webp",
+        src: "/coming-soon.webp",
         alt: "Página principal de Manos Creativas - Próximamente",
       },
     ],
+    screenshotPending: true,
     demoUrl: "https://github.com/mocabytes/Manos-Creativas",
     codeUrl: "https://github.com/mocabytes/Manos-Creativas",
   },
@@ -99,11 +142,12 @@ export const PROJECTS: Project[] = [
     techStack: ["astro", "react", "typescript", "tailwindcss", "motion"],
     images: [
       {
-        src: "coming-soon.webp",
+        src: "/coming-soon.webp",
         alt: "Portafolio de Maria Serrano",
       },
     ],
+    screenshotPending: true,
     demoUrl: "https://mariaserrano.tech/",
-    codeUrl: "https://github.com/mocabytes/portfolio",
+    codeUrl: "https://github.com/mocabytes/portafolio",
   },
 ];

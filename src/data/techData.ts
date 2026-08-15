@@ -134,17 +134,6 @@ export const TECH_DATA: TechItem[] = [
     yearsOfExperience: 3,
   },
 
-  // --- TESTING ---
-  {
-    id: "jest",
-    name: "Jest",
-    color: "#C21325",
-    category: "testing",
-    proficiency: "advanced",
-    yearsOfExperience: 2,
-    description: "Testing unitario y de integración",
-  },
-
   // --- HERRAMIENTAS Y ENTORNO ---
   {
     id: "git",

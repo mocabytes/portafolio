@@ -131,6 +131,10 @@ export default function ContactForm() {
     }
   }
 
+  function handleNoop() {
+    // Intentionally empty: honeypot field, visually hidden from humans.
+  }
+
   async function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = formRef.current;
@@ -227,6 +231,20 @@ export default function ContactForm() {
           </div>
 
           <form ref={formRef} onSubmit={handleSubmit} className="contact-form" noValidate>
+            <div className="form-honeypot" aria-hidden="true">
+              <label htmlFor="contact-website">Website</label>
+              <input
+                id="contact-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                autoCapitalize="off"
+                autoCorrect="off"
+                onChange={handleNoop}
+              />
+            </div>
+
             <div className="form-field">
               <label htmlFor="contact-name" className="form-label">
                 {t.contact.name}

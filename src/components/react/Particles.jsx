@@ -3,7 +3,7 @@ import { Renderer, Camera, Geometry, Program, Mesh } from "ogl";
 
 import "./Particles.css";
 
-const defaultColors = ["#ffffff", "#ffffff", "#ffffff"];
+const defaultColors = ["#7C3AED", "#8B5CF6", "#A78BFA"];
 
 const hexToRgb = (hex) => {
   hex = hex.replace(/^#/, "");
@@ -108,6 +108,15 @@ const Particles = ({
     const container = containerRef.current;
     if (!container) return;
 
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      container.dataset.reducedMotion = "true";
+      return;
+    }
+
+    const isMobile = window.innerWidth < 768;
+    const effectiveCount = isMobile ? Math.min(particleCount, 80) : particleCount;
+
     const renderer = new Renderer({
       dpr: pixelRatio,
       depth: false,
@@ -140,7 +149,7 @@ const Particles = ({
       container.addEventListener("mousemove", handleMouseMove);
     }
 
-    const count = particleCount;
+    const count = effectiveCount;
     const positions = new Float32Array(count * 3);
     const randoms = new Float32Array(count * 4);
     const colors = new Float32Array(count * 3);
@@ -189,6 +198,7 @@ const Particles = ({
 
     const update = (t) => {
       animationFrameId = requestAnimationFrame(update);
+      if (pausedRef.current) return;
       const delta = t - lastTime;
       lastTime = t;
       elapsed += delta * speed;
@@ -213,13 +223,26 @@ const Particles = ({
 
       if (!readyRef.current) {
         readyRef.current = true;
-        window.dispatchEvent(new CustomEvent("darkveil-ready"));
+        window.dispatchEvent(new CustomEvent("particles-ready"));
       }
     };
 
     animationFrameId = requestAnimationFrame(update);
 
+    const pausedRef = { current: false };
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        pausedRef.current = !entry.isIntersecting;
+        if (entry.isIntersecting) {
+          lastTime = performance.now();
+        }
+      },
+      { threshold: 0 },
+    );
+    io.observe(container);
+
     return () => {
+      io.disconnect();
       window.removeEventListener("resize", resize);
       if (moveParticlesOnHover) {
         container.removeEventListener("mousemove", handleMouseMove);

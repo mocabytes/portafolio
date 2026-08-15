@@ -2,10 +2,13 @@
 import ProjectCardGrid from "@components/react/ProjectCardGrid.tsx";
 import ProjectLightbox from "@components/react/ProjectLightbox.tsx";
 import ProjectSearch from "@components/react/ProjectSearch.tsx";
+import ProjectTour from "@components/react/ProjectTour.tsx";
 import { PROJECTS } from "@data/projects";
 ---
 
 <section id="proyectos" class="section-wrapper projects-section">
+  <div class="code-snippet code-snippet--top" aria-hidden="true">{`npm install portfolio@latest\n→ ✓ installed 128 packages\n$ ls -la src/\ndrwxr-xr-x  components\n-rw-r--r--  data.ts\n$ git push --set-upstream origin main`}</div>
+  <div class="code-snippet code-snippet--bottom" aria-hidden="true">{`const stack = {\n  laravel: "api",\n  react: "spa",\n  python: "etl",\n  mysql: "persist",\n};\nmodule.exports = stack;`}</div>
   <div class="section-heading reveal-item">
     <h2 class="title-block">
       <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
@@ -24,6 +27,7 @@ import { PROJECTS } from "@data/projects";
 
   <ProjectCardGrid projects={PROJECTS} client:visible />
   <ProjectLightbox projects={PROJECTS} client:idle />
+  <ProjectTour projects={PROJECTS} client:idle />
 </section>
 
 <script>

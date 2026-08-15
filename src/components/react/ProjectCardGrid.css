@@ -80,6 +80,11 @@
 }
 
 .gallery-card__img--placeholder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: 100%;
   background: linear-gradient(
@@ -87,6 +92,45 @@
     var(--color-bg-surface),
     var(--color-bg-elevated)
   );
+}
+
+.gallery-card__placeholder-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--color-border-default) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-border-default) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.5;
+}
+
+.gallery-card__placeholder-monogram {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  background: var(--color-bg-glass);
+  border: 1px solid var(--color-border-default);
+  box-shadow: 0 4px 20px rgb(0 0 0 / 0.2);
+}
+
+.gallery-card__placeholder-label {
+  position: relative;
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  opacity: 0.8;
 }
 
 .gallery-card__media-overlay {
@@ -234,8 +278,8 @@
   font-weight: 500;
   font-family: var(--font-mono);
   color: var(--color-text-secondary);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-default);
   border-radius: 6px;
   transition:
     color 0.25s var(--ease-out-quint),
@@ -246,8 +290,8 @@
 
 .gallery-card__pill:hover {
   color: var(--color-text-primary);
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.12);
+  background: var(--color-bg-elevated);
+  border-color: var(--color-border-hover);
 }
 
 .gallery-card__pill-icon {
@@ -309,13 +353,26 @@
 .gallery-card__btn--code {
   color: var(--color-text-secondary);
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--color-border-default);
 }
 
 .gallery-card__btn--code:hover {
   color: var(--color-text-primary);
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: var(--color-bg-elevated);
+  border-color: var(--color-border-hover);
+}
+
+.gallery-card__btn--tour {
+  color: var(--card-accent);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 45%, transparent);
+}
+
+.gallery-card__btn--tour:hover {
+  color: var(--color-text-primary);
+  background: var(--card-accent);
+  border-color: var(--card-accent);
+  box-shadow: 0 0 20px var(--card-accent-muted);
 }
 
 /* Responsive */

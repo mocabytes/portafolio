@@ -14,7 +14,6 @@ export interface PersonalInfo {
   location: string;
   cvPath: string;
   avatar: {
-    hero: string;
     profile: string;
   };
   social: {
@@ -35,8 +34,7 @@ export const PERSONAL: PersonalInfo = {
   location: "Venezuela",
   cvPath: "/Maria_Desarrolladora_FullStack.pdf",
   avatar: {
-    hero: "/avatar-img.svg",
-    profile: "/avatar-profile-img.svg",
+    profile: "/avatar-img.svg",
   },
   social: {
     github: "https://github.com/mocabytes",
