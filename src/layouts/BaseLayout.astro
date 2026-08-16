@@ -5,6 +5,7 @@ import "@styles/animations.css";
 import Particles from "@components/react/Particles.jsx";
 import { PERSONAL } from "@data/personal";
 import { pwaInfo } from "virtual:pwa-info";
+import SpeedInsights from "@vercel/speed-insights/astro";
 
 export interface Props {
   title?: string;
@@ -136,6 +137,7 @@ const webSiteSchemaData = {
     <div id="main-content">
       <slot />
     </div>
+    <SpeedInsights />
 
     <script>
       (function () {
