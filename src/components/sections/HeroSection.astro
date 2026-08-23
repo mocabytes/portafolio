@@ -1,8 +1,18 @@
 ---
 import ConstellationField from "@components/react/ConstellationField.jsx";
 import { PERSONAL, STATS } from "@data/personal";
+import { UI } from "@/i18n/ui";
+import type { Lang } from "@/i18n/lang";
 
-const { fullName, jobTitle, tagline, cvPath } = PERSONAL;
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const personal = PERSONAL[lang];
+const stats = STATS[lang];
+const ui = UI[lang];
+const { fullName, jobTitle, tagline, cvPath, availability, terminalTitle } = personal;
 ---
 
 <section id="hero" class="section-wrapper hero-section">
@@ -17,7 +27,7 @@ const { fullName, jobTitle, tagline, cvPath } = PERSONAL;
 
         <span class="hero-badge-dot" aria-hidden="true"></span>
 
-        <span>{PERSONAL.availability}</span>
+        <span>{availability}</span>
 
       </div>
 
@@ -32,7 +42,7 @@ const { fullName, jobTitle, tagline, cvPath } = PERSONAL;
 
         <a href="#proyectos" class="btn btn-primary">
 
-          <span>Ver proyectos</span>
+          <span>{ui.hero.viewProjects}</span>
 
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
 
@@ -41,7 +51,7 @@ const { fullName, jobTitle, tagline, cvPath } = PERSONAL;
           </svg>
 
         </a>
-        <a href="#contacto" class="btn btn-secondary">Contactar</a>
+        <a href="#contacto" class="btn btn-secondary">{ui.hero.contact}</a>
         <a href={cvPath} class="btn btn-ghost" download>
 
           <svg
@@ -82,7 +92,7 @@ const { fullName, jobTitle, tagline, cvPath } = PERSONAL;
 
           </svg>
 
-          <span>Descargar CV</span>
+          <span>{ui.hero.downloadCV}</span>
 
         </a>
 
@@ -90,7 +100,7 @@ const { fullName, jobTitle, tagline, cvPath } = PERSONAL;
 
       <div class="hero-metrics">
 
-        {STATS.slice(0, 3).map((stat) => (
+        {stats.slice(0, 3).map((stat) => (
 
           <>
 
@@ -102,7 +112,7 @@ const { fullName, jobTitle, tagline, cvPath } = PERSONAL;
 
             </div>
 
-            {STATS.slice(0, 3).indexOf(stat) < 2 && (
+            {stats.slice(0, 3).indexOf(stat) < 2 && (
 
               <div class="hero-metric-divider" aria-hidden="true"></div>
 
@@ -126,7 +136,7 @@ const { fullName, jobTitle, tagline, cvPath } = PERSONAL;
 
         <span class="hero-terminal-dot"></span>
 
-        <span class="hero-terminal-title">{PERSONAL.terminalTitle}</span>
+        <span class="hero-terminal-title">{terminalTitle}</span>
 
       </div>
 
@@ -134,7 +144,7 @@ const { fullName, jobTitle, tagline, cvPath } = PERSONAL;
 
         <p class="hero-terminal-line"><span class="hero-terminal-prompt">$</span> whoami</p>
 
-        <p class="hero-terminal-output">→ maria.serrano · full-stack</p>
+        <p class="hero-terminal-output">→ maria.serrano · developer</p>
 
         <p class="hero-terminal-line"><span class="hero-terminal-prompt">$</span> ls ./stack</p>
 
@@ -160,7 +170,7 @@ const { fullName, jobTitle, tagline, cvPath } = PERSONAL;
 
       <div class="hero-avatar-glow" aria-hidden="true"></div>
 
-      <span class="hero-scroll-text">Scroll</span>
+      <span class="hero-scroll-text">{ui.hero.scroll}</span>
 
     </div>
 

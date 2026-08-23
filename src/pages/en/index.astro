@@ -1,0 +1,20 @@
+---
+export const prerender = true;
+
+import BaseLayout from "@layouts/BaseLayout.astro";
+import PortfolioPage from "@components/PortfolioPage.astro";
+import { PERSONAL } from "@data/personal";
+import { UI } from "@/i18n/ui";
+import type { Lang } from "@/i18n/lang";
+
+const lang: Lang = "en";
+const personal = PERSONAL[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${personal.name} — ${personal.jobTitle}`}
+  description={UI[lang].baseLayout.defaultDescription}
+>
+  <PortfolioPage lang={lang} />
+</BaseLayout>

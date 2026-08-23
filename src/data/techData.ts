@@ -1,3 +1,5 @@
+import type { Lang } from "@/i18n/lang";
+
 export type ProficiencyLevel = "expert" | "advanced" | "intermediate";
 
 export interface TechItem {
@@ -12,8 +14,7 @@ export interface TechItem {
   website?: string;
 }
 
-export const TECH_DATA: TechItem[] = [
-  // --- FRONTEND ---
+const BASE_TECH: Omit<TechItem, "description">[] = [
   {
     id: "javascript",
     name: "JavaScript",
@@ -21,7 +22,6 @@ export const TECH_DATA: TechItem[] = [
     category: "frontend",
     proficiency: "expert",
     yearsOfExperience: 5,
-    description: "Desarrollo full-stack con vanilla JS y frameworks modernos",
   },
   {
     id: "typescript",
@@ -30,7 +30,6 @@ export const TECH_DATA: TechItem[] = [
     category: "frontend",
     proficiency: "advanced",
     yearsOfExperience: 3,
-    description: "Tipado estático para aplicaciones escalables",
   },
   {
     id: "react",
@@ -39,7 +38,6 @@ export const TECH_DATA: TechItem[] = [
     category: "frontend",
     proficiency: "expert",
     yearsOfExperience: 4,
-    description: "SPAs, hooks, y arquitectura de componentes",
   },
   {
     id: "nextjs",
@@ -48,7 +46,6 @@ export const TECH_DATA: TechItem[] = [
     category: "frontend",
     proficiency: "advanced",
     yearsOfExperience: 2,
-    description: "SSR, SSG, y App Router",
   },
   {
     id: "astro",
@@ -57,7 +54,6 @@ export const TECH_DATA: TechItem[] = [
     category: "frontend",
     proficiency: "advanced",
     yearsOfExperience: 1,
-    description: "Sitios estáticos con Islands Architecture",
   },
   {
     id: "tailwindcss",
@@ -66,7 +62,6 @@ export const TECH_DATA: TechItem[] = [
     category: "frontend",
     proficiency: "advanced",
     yearsOfExperience: 3,
-    description: "Utility-first CSS para diseño rápido",
   },
   {
     id: "bootstrap",
@@ -75,10 +70,7 @@ export const TECH_DATA: TechItem[] = [
     category: "frontend",
     proficiency: "advanced",
     yearsOfExperience: 4,
-    description: "Prototipado rápido con componentes responsive",
   },
-
-  // --- BACKEND ---
   {
     id: "php",
     name: "PHP",
@@ -86,7 +78,6 @@ export const TECH_DATA: TechItem[] = [
     category: "backend",
     proficiency: "advanced",
     yearsOfExperience: 4,
-    description: "Desarrollo de APIs REST y aplicaciones web",
   },
   {
     id: "laravel",
@@ -95,7 +86,6 @@ export const TECH_DATA: TechItem[] = [
     category: "backend",
     proficiency: "advanced",
     yearsOfExperience: 3,
-    description: "Framework PHP con Eloquent ORM",
   },
   {
     id: "nodejs",
@@ -104,7 +94,6 @@ export const TECH_DATA: TechItem[] = [
     category: "backend",
     proficiency: "expert",
     yearsOfExperience: 4,
-    description: "APIs REST/GraphQL con Express/Fastify",
   },
   {
     id: "python",
@@ -113,10 +102,7 @@ export const TECH_DATA: TechItem[] = [
     category: "backend",
     proficiency: "intermediate",
     yearsOfExperience: 2,
-    description: "Backend automation y data processing",
   },
-
-  // --- BASES DE DATOS ---
   {
     id: "mysql",
     name: "MySQL",
@@ -133,8 +119,6 @@ export const TECH_DATA: TechItem[] = [
     proficiency: "advanced",
     yearsOfExperience: 3,
   },
-
-  // --- HERRAMIENTAS Y ENTORNO ---
   {
     id: "git",
     name: "Git",
@@ -176,3 +160,40 @@ export const TECH_DATA: TechItem[] = [
     yearsOfExperience: 2,
   },
 ];
+
+const DESCRIPTIONS_ES: Partial<Record<string, string>> = {
+  javascript: "Desarrollo con vanilla JS y frameworks modernos",
+  typescript: "Tipado estático para aplicaciones escalables",
+  react: "SPAs, hooks, y arquitectura de componentes",
+  nextjs: "SSR, SSG, y App Router",
+  astro: "Sitios estáticos con Islands Architecture",
+  tailwindcss: "Utility-first CSS para diseño rápido",
+  bootstrap: "Prototipado rápido con componentes responsive",
+  php: "Desarrollo de APIs REST y aplicaciones web",
+  laravel: "Framework PHP con Eloquent ORM",
+  nodejs: "APIs REST/GraphQL con Express/Fastify",
+  python: "Backend automation y data processing",
+};
+
+const DESCRIPTIONS_EN: Partial<Record<string, string>> = {
+  javascript: "Development with vanilla JS and modern frameworks",
+  typescript: "Static typing for scalable applications",
+  react: "SPAs, hooks, and component architecture",
+  nextjs: "SSR, SSG, and App Router",
+  astro: "Static sites with Islands Architecture",
+  tailwindcss: "Utility-first CSS for fast design",
+  bootstrap: "Rapid prototyping with responsive components",
+  php: "REST APIs and web application development",
+  laravel: "PHP framework with Eloquent ORM",
+  nodejs: "REST/GraphQL APIs with Express/Fastify",
+  python: "Backend automation and data processing",
+};
+
+export const TECH_DATA: Record<Lang, TechItem[]> = {
+  es: BASE_TECH.map((tech) =>
+    DESCRIPTIONS_ES[tech.id] ? { ...tech, description: DESCRIPTIONS_ES[tech.id] } : tech
+  ),
+  en: BASE_TECH.map((tech) =>
+    DESCRIPTIONS_EN[tech.id] ? { ...tech, description: DESCRIPTIONS_EN[tech.id] } : tech
+  ),
+};

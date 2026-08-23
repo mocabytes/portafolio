@@ -1,8 +1,15 @@
 ---
 import { EDUCATION, getProgressRingDash } from "@data/education";
+import type { Lang } from "@/i18n/lang";
 
-const { degree: originalDegree, institution: originalInstitution, address: originalAddress, yearRange: originalYearRange, status: originalStatus, progress } = EDUCATION;
-const ringDash = getProgressRingDash();
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const education = EDUCATION[lang];
+const { degree: originalDegree, institution: originalInstitution, address: originalAddress, yearRange: originalYearRange, status: originalStatus, progress } = education;
+const ringDash = getProgressRingDash(education);
 ---
 
 <div class="edu-card reveal-item">

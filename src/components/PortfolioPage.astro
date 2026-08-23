@@ -1,0 +1,66 @@
+---
+import type { Lang } from "@/i18n/lang";
+import Navbar from "@components/sections/Navbar.astro";
+import HeroSection from "@components/sections/HeroSection.astro";
+import Profile from "@components/sections/Profile.astro";
+import StrengthsSection from "@components/sections/StrengthsSection.astro";
+import ExperienceSection from "@components/sections/ExperienceSection.astro";
+import CertificationsSection from "@components/sections/CertificationsSection.astro";
+import ProjectsSection from "@components/sections/ProjectsSection.astro";
+import ContactForm from "@components/react/ContactForm.tsx";
+import SocialCircles from "@components/react/SocialCircles.tsx";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<main class="page-container">
+  <Navbar lang={lang} />
+  <SocialCircles lang={lang} client:visible />
+  <HeroSection lang={lang} />
+  <Profile lang={lang} />
+  <StrengthsSection lang={lang} />
+  <ExperienceSection lang={lang} />
+  <CertificationsSection lang={lang} />
+  <ProjectsSection lang={lang} />
+  <ContactForm lang={lang} client:visible />
+</main>
+
+<style is:global>
+  .page-container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-wrapper {
+    position: relative;
+    max-width: 1200px;
+    gap: var(--space-16);
+    margin-inline: auto;
+    margin-bottom: 100px;
+    padding: var(--content-padding);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    scroll-margin-top: 0.5rem;
+  }
+
+  .hero-section {
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-width: none;
+    margin-inline: 0;
+    padding-block: 0;
+  }
+
+  @media (max-width: 640px) {
+    .section-wrapper {
+      min-height: auto;
+      max-width: 100%;
+      padding-block: var(--space-10);
+    }
+  }
+</style>

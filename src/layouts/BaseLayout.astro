@@ -4,25 +4,32 @@ import "@styles/global.css";
 import "@styles/animations.css";
 import Particles from "@components/react/Particles.jsx";
 import { PERSONAL } from "@data/personal";
+import { UI } from "@/i18n/ui";
+import { LANG_HTML_LOCALES, LANG_LOCALES, LANG_PATHS, type Lang } from "@/i18n/lang";
 import { pwaInfo } from "virtual:pwa-info";
 
 export interface Props {
+  lang: Lang;
   title?: string;
   description?: string;
 }
 
-const { title, description = "Maria Serrano - Desarrolladora Full Stack en Venezuela. Especialista en Laravel, React, Python, y desarrollo de software full stack. Inglés C1 certificado." } = Astro.props;
+const { lang, title, description = UI[lang].baseLayout.defaultDescription } = Astro.props;
+
+const siteUrl = `https://mariaserrano.tech${LANG_PATHS[lang]}`;
+const personal = PERSONAL[lang];
+const ui = UI[lang];
 
 const schemaOrgData = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": PERSONAL.fullName,
-  "jobTitle": PERSONAL.jobTitle,
-  "url": "https://mariaserrano.tech/",
+  "name": personal.fullName,
+  "jobTitle": personal.jobTitle,
+  "url": siteUrl,
   "image": "https://mariaserrano.tech/og-image.png",
   "sameAs": [
-    PERSONAL.social.github,
-    PERSONAL.social.linkedin
+    personal.social.github,
+    personal.social.linkedin
   ],
   "knowsAbout": [
     "Laravel",
@@ -30,24 +37,24 @@ const schemaOrgData = {
     "Python",
     "TypeScript",
     "PHP",
-    "Full Stack Development",
+    "Development",
     "Web Development"
   ],
-  "description": PERSONAL.bio
+  "description": personal.bio
 };
 
 const webSiteSchemaData = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "Maria Serrano - Desarrolladora Full Stack",
-  "url": "https://mariaserrano.tech/",
-  "inLanguage": "es",
-  "description": "Portafolio de Maria Serrano, Desarrolladora Full Stack en Venezuela. Laravel, React, Python, TypeScript."
+  "name": "Maria Serrano - Developer",
+  "url": siteUrl,
+  "inLanguage": lang,
+  "description": ui.baseLayout.defaultDescription
 };
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={LANG_HTML_LOCALES[lang]}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -83,20 +90,20 @@ const webSiteSchemaData = {
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="canonical" href="https://mariaserrano.tech/" />
+    <link rel="canonical" href={siteUrl} />
 
     {pwaInfo?.webManifest?.linkTag && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://mariaserrano.tech/" />
-    <meta property="og:site_name" content="Maria Serrano — Full Stack Developer" />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:site_name" content="Maria Serrano — Developer" />
     <meta property="og:image" content="https://mariaserrano.tech/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Maria Serrano - Desarrolladora Full Stack" />
-    <meta property="og:locale" content="es_VE" />
+    <meta property="og:image:alt" content={ui.baseLayout.ogImageAlt} />
+    <meta property="og:locale" content={LANG_LOCALES[lang]} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@mariaserrano" />
@@ -114,11 +121,11 @@ const webSiteSchemaData = {
 
     <script defer data-domain="mariaserrano.tech" src="https://plausible.io/js/script.js" is:inline></script>
 
-    <title>{title ?? "Maria — Desarrolladora Full Stack"}</title>
+    <title>{title ?? ui.baseLayout.titleFallback}</title>
     <slot name="head" />
   </head>
   <body class="loading">
-    <a href="#main-content" class="skip-link" id="skip-link">Saltar al contenido principal</a>
+    <a href="#main-content" class="skip-link" id="skip-link">{ui.baseLayout.skipLink}</a>
     <div class="page-loader" aria-hidden="true">
       <div class="page-loader__spinner"></div>
     </div>

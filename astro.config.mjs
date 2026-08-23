@@ -16,12 +16,26 @@ adapter: vercel({
       enabled: true,
     },
   }),
+  i18n: {
+    defaultLocale: "es",
+    locales: ["es", "en"],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   integrations: [
     react(),
     sitemap({
       changefreq: "weekly",
       priority: 1,
       lastmod: new Date(),
+      i18n: {
+        defaultLocale: "es",
+        locales: {
+          es: "es",
+          en: "en",
+        },
+      },
     }),
     AstroPWA({
       registerType: "autoUpdate",
@@ -29,9 +43,9 @@ adapter: vercel({
       includeAssets: ["favicon.svg", "og-image.png", "apple-touch-icon.png"],
       manifest: {
         lang: "es",
-        name: "Maria Serrano - Full Stack Developer",
+        name: "Maria Serrano - Developer",
         short_name: "Maria Serrano",
-        description: "Portafolio de Maria Serrano, Desarrolladora Full Stack en Venezuela",
+        description: "Portafolio de Maria Serrano, Desarrolladora en Venezuela",
         theme_color: "#09090b",
         background_color: "#09090b",
         display: "standalone",

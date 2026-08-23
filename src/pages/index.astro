@@ -2,68 +2,19 @@
 export const prerender = true;
 
 import BaseLayout from "@layouts/BaseLayout.astro";
-import Navbar from "@components/sections/Navbar.astro";
-import HeroSection from "@components/sections/HeroSection.astro";
-import Profile from "@components/sections/Profile.astro";
-import StrengthsSection from "@components/sections/StrengthsSection.astro";
-import ExperienceSection from "@components/sections/ExperienceSection.astro";
-import CertificationsSection from "@components/sections/CertificationsSection.astro";
-import ProjectsSection from "@components/sections/ProjectsSection.astro";
-import ContactForm from "@components/react/ContactForm.tsx";
-import SocialCircles from "@components/react/SocialCircles.tsx";
-
+import PortfolioPage from "@components/PortfolioPage.astro";
 import { PERSONAL } from "@data/personal";
+import { UI } from "@/i18n/ui";
+import type { Lang } from "@/i18n/lang";
+
+const lang: Lang = "es";
+const personal = PERSONAL[lang];
 ---
 
 <BaseLayout
-  title={`${PERSONAL.name} — ${PERSONAL.jobTitle}`}
-  description="Maria Serrano - Desarrolladora Full Stack en Venezuela. Especialista en Laravel, React, Python, y desarrollo de software full stack. Inglés C1 certificado."
+  lang={lang}
+  title={`${personal.name} — ${personal.jobTitle}`}
+  description={UI[lang].baseLayout.defaultDescription}
 >
-  <main class="page-container">
-    <Navbar />
-    <SocialCircles client:visible />
-    <HeroSection />
-    <Profile />
-    <StrengthsSection />
-    <ExperienceSection />
-    <CertificationsSection />
-    <ProjectsSection />
-    <ContactForm client:visible />
-  </main>
+  <PortfolioPage lang={lang} />
 </BaseLayout>
-
-<style is:global>
-  .page-container {
-    position: relative;
-    z-index: 1;
-  }
-
-  .section-wrapper {
-    position: relative;
-    max-width: 1200px;
-    gap: var(--space-16);
-    margin-inline: auto;
-    margin-bottom: 100px;
-    padding: var(--content-padding);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    scroll-margin-top: 0.5rem;
-  }
-
-  .hero-section {
-    min-height: 100vh;
-    min-height: 100dvh;
-    max-width: none;
-    margin-inline: 0;
-    padding-block: 0;
-  }
-
-  @media (max-width: 640px) {
-    .section-wrapper {
-      min-height: auto;
-      max-width: 100%;
-      padding-block: var(--space-10);
-    }
-  }
-</style>

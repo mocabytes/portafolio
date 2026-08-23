@@ -2,13 +2,26 @@
 import { NAV_LINKS } from "@data/site";
 import { PERSONAL } from "@data/personal";
 import ThemeToggle from "@components/react/ThemeToggle";
+import { UI } from "@/i18n/ui";
+import { LANG_PATHS, type Lang } from "@/i18n/lang";
 
-const navLinks = NAV_LINKS;
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const navLinks = NAV_LINKS[lang];
+const personal = PERSONAL[lang];
+const ui = UI[lang];
+const otherLang: Lang = lang === "es" ? "en" : "es";
+const otherLabel = otherLang === "en" ? "EN" : "ES";
+const otherAria = lang === "es" ? "Switch to English" : "Cambiar a español";
+const otherHref = LANG_PATHS[otherLang];
 ---
 
-<nav class="nav" aria-label="Navegación principal">
+<nav class="nav" aria-label={ui.nav.ariaLabel}>
   <!-- Logo/Brand -->
-  <a href="#hero" class="nav-brand" aria-label="Maria Serrano - Inicio">
+  <a href="#hero" class="nav-brand" aria-label={ui.nav.brandAria}>
     <span class="brand-logo-wrap"><img src="/favicon.svg" alt="" class="brand-logo" /></span>
   </a>
 
@@ -37,9 +50,11 @@ const navLinks = NAV_LINKS;
   <button
     class="nav-hamburger"
     id="nav-hamburger"
-    aria-label="Abrir menú"
+    aria-label={ui.nav.openMenu}
     aria-expanded="false"
     aria-controls="nav-menu"
+    data-label-open={ui.nav.openMenu}
+    data-label-close={ui.nav.closeMenu}
   >
     <span class="hamburger-line line-1"></span>
 
@@ -47,7 +62,17 @@ const navLinks = NAV_LINKS;
 
     <span class="hamburger-line line-3"></span>
   </button>
-  <ThemeToggle client:load />
+  <a
+    class="lang-toggle"
+    href={otherHref}
+    lang={otherLang}
+    hreflang={otherLang}
+    aria-label={otherAria}
+    title={otherAria}
+  >
+    <span class="lang-toggle__code">{otherLabel}</span>
+  </a>
+  <ThemeToggle lang={lang} client:load />
 </div>
 
 <!-- Mobile menu overlay (outside nav to avoid pointer-events: none interference) -->
@@ -57,7 +82,7 @@ const navLinks = NAV_LINKS;
   id="nav-menu"
   aria-hidden="true"
   role="dialog"
-  aria-label="Menú de navegación"
+  aria-label={ui.nav.menuAria}
 >
   <div class="menu-orb orb-1" aria-hidden="true"></div>
 
@@ -67,9 +92,9 @@ const navLinks = NAV_LINKS;
 
   <nav class="nav-menu-content">
     <!-- Mobile brand -->
-    <a href="#hero" class="nav-menu-brand" aria-label="Maria Serrano - Inicio">
+    <a href="#hero" class="nav-menu-brand" aria-label={ui.nav.brandAria}>
       <img src="/favicon.svg" alt="" class="brand-logo" />
-      <span class="brand-name">Maria Serrano</span>
+      <span class="brand-name">{ui.nav.brandName}</span>
     </a>
 
     {
@@ -91,7 +116,7 @@ const navLinks = NAV_LINKS;
     <!-- Mobile social links -->
     <div class="nav-menu-social">
       <a
-        href={PERSONAL.social.github}
+        href={personal.social.github}
         class="social-link"
         target="_blank"
         rel="noopener noreferrer"
@@ -102,7 +127,7 @@ const navLinks = NAV_LINKS;
         </svg>
       </a>
       <a
-        href={PERSONAL.social.linkedin}
+        href={personal.social.linkedin}
         class="social-link"
         target="_blank"
         rel="noopener noreferrer"
@@ -271,7 +296,9 @@ const navLinks = NAV_LINKS;
 
       hamburger.setAttribute("aria-expanded", "true");
 
-      hamburger.setAttribute("aria-label", "Cerrar menú");
+      const closeLabel = hamburger.dataset.labelClose;
+
+      if (closeLabel) hamburger.setAttribute("aria-label", closeLabel);
 
       hamburger.classList.add("open");
 
@@ -306,7 +333,9 @@ const navLinks = NAV_LINKS;
 
       hamburger.setAttribute("aria-expanded", "false");
 
-      hamburger.setAttribute("aria-label", "Abrir menú");
+      const openLabel = hamburger.dataset.labelOpen;
+
+      if (openLabel) hamburger.setAttribute("aria-label", openLabel);
 
       hamburger.classList.remove("open");
 
@@ -579,6 +608,58 @@ const navLinks = NAV_LINKS;
     align-items: center;
     gap: 12px;
     pointer-events: auto;
+  }
+
+  /* ═══ LANGUAGE TOGGLE ═══ */
+
+  .lang-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--color-bg-glass-nav);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--color-border-default);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s var(--ease-out-quint);
+    box-shadow: var(--shadow-md);
+    position: relative;
+  }
+
+  .lang-toggle__code {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .lang-toggle:hover {
+    border-color: var(--color-accent);
+    color: var(--color-text-primary);
+    background: var(--color-bg-glass-elevated);
+    box-shadow: none;
+  }
+
+  .lang-toggle:active {
+    transform: scale(0.95);
+  }
+
+  @media (max-width: 640px) {
+    .lang-toggle {
+      width: 28px;
+      height: 28px;
+      box-shadow: none;
+      border-radius: 8px;
+    }
+
+    .lang-toggle__code {
+      font-size: 0.625rem;
+    }
   }
 
   /* ═══ HAMBURGER ═══ */

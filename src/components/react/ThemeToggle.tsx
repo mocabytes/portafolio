@@ -1,4 +1,10 @@
 import { useState, useEffect } from "react";
+import { UI } from "@/i18n/ui";
+import type { Lang } from "@/i18n/lang";
+
+interface ThemeToggleProps {
+  lang: Lang;
+}
 
 /**
  * ThemeToggle component that allows users to switch between dark and light modes.
@@ -6,7 +12,8 @@ import { useState, useEffect } from "react";
  *
  * @returns {JSX.Element} A button component with sun/moon icons for theme switching
  */
-export default function ThemeToggle() {
+export default function ThemeToggle({ lang }: ThemeToggleProps) {
+  const ui = UI[lang].themeToggle;
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     if (typeof window !== "undefined") {
       const isDark = document.documentElement.classList.contains("dark");
@@ -49,8 +56,8 @@ export default function ThemeToggle() {
         <button
           onClick={toggleTheme}
           className="theme-toggle"
-          aria-label={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-          title={theme === "dark" ? "Modo claro" : "Modo oscuro"}
+          aria-label={theme === "dark" ? ui.toLight : ui.toDark}
+          title={theme === "dark" ? ui.lightTitle : ui.darkTitle}
         >
           {theme === "dark" ? (
             <svg

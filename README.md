@@ -1,4 +1,4 @@
-# 👩‍💻 Maria Serrano | Full Stack Developer Portfolio
+# 👩‍💻 Maria Serrano | Developer Portfolio
 
 <div align="center">
   <img src="public/avatar-img.svg" alt="Maria Serrano Avatar" width="120" />
@@ -47,7 +47,7 @@ A quick overview of the file structure:
 /
 ├── public/                 # Static assets (images, icons, resume PDF)
 │   ├── images/medu/        # Screenshots for Project Medu
-│   └── Maria_Desarrolladora_FullStack.pdf
+│   └── Maria_Serrano_Developer.pdf
 ├── src/
 │   ├── components/         # Reusable UI components
 │   │   ├── react/          # React-specific components (Forms, Lightbox, Grids)
@@ -66,4 +66,4 @@ A quick overview of the file structure:
 
 I am actively open to professional opportunities in IT Helpdesk, Customer Support Engineering, or Junior Web Development roles. If you're looking for a dedicated developer with a C1 EF SET English certification and a solid foundation in both software and systems, let's talk!
 
-* **Resume:** [Available in the portfolio](public/Maria_Desarrolladora_FullStack.pdf)
+* **Resume:** [Available in the portfolio](public/Maria_Serrano_Developer.pdf)

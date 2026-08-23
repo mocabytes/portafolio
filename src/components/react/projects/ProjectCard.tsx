@@ -1,6 +1,8 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import type { Project, ProjectStatus } from "@data/projects";
 import { getTechIcon } from "@data/techIcons";
+import { UI } from "@/i18n/ui";
+import type { Lang } from "@/i18n/lang";
 import { ExternalLinkIcon, GalleryGridIcon } from "../icons/StatusIcons.tsx";
 
 const MAX_LINES = 3;
@@ -38,14 +40,12 @@ function truncateAtLines(
   return lo > 0 ? text.slice(0, lo).trimEnd() : text.slice(0, 1);
 }
 
-const STATUS_CONFIG: Record<ProjectStatus, { label: string; dot: string; glow: string }> = {
+const STATUS_CONFIG: Record<ProjectStatus, { dot: string; glow: string }> = {
   deployed: {
-    label: "PRODUCCIÓN",
     dot: "var(--color-success)",
     glow: "var(--color-success-muted)",
   },
   development: {
-    label: "DESARROLLO",
     dot: "var(--color-warning)",
     glow: "var(--color-warning-muted)",
   },
@@ -82,18 +82,28 @@ function PlayTourIcon() {
   );
 }
 
-export default function ProjectCard({ project, index }: { project: Project; index: number }) {
+export default function ProjectCard({
+  project,
+  index,
+  lang,
+}: {
+  project: Project;
+  index: number;
+  lang: Lang;
+}) {
+  const ui = UI[lang].projectCard;
   const cardRef = useRef<HTMLElement>(null);
   const measureRef = useRef<HTMLParagraphElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [truncatedText, setTruncatedText] = useState<string | null>(null);
   const status = STATUS_CONFIG[project.status];
-  const viewMore = "Ver más";
-  const viewLess = "Ver menos";
-  const code = "Código";
-  const viewGallery = `Ver galería de ${project.title}`;
-  const demoLabel = "Demo";
-  const tourLabel = "Ver tour";
+  const statusLabel = ui.status[project.status];
+  const viewMore = ui.viewMore;
+  const viewLess = ui.viewLess;
+  const code = ui.code;
+  const viewGallery = ui.viewGallery(project.title);
+  const demoLabel = ui.demo;
+  const tourLabel = ui.tour;
   const hasTour = Boolean(project.tourSteps?.length);
 
   // Measure exact truncation point (hidden element, no flicker)
@@ -112,7 +122,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
     const ro = new ResizeObserver(compute);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [project.description]);
+  }, [project.description, viewMore]);
 
   const handleImageClick = useCallback(() => {
     if (project.images.length === 0 || project.screenshotPending) return;
@@ -174,7 +184,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
             <div className="gallery-card__placeholder-monogram" aria-hidden="true">
               {project.title.charAt(0)}
             </div>
-            <span className="gallery-card__placeholder-label">Demo visual pronta</span>
+            <span className="gallery-card__placeholder-label">{ui.placeholder}</span>
           </div>
         )}
 
@@ -185,7 +195,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           }
         >
           <span className="gallery-card__status-dot" aria-hidden="true" />
-          {status.label}
+          {statusLabel}
         </span>
 
         {hasGallery && (

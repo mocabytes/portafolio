@@ -59,3 +59,39 @@ test("navigation works", async ({ page }) => {
   const projectsSection = page.locator("#proyectos");
   await expect(projectsSection).toBeInViewport();
 });
+
+test("english page loads correctly", async ({ page }) => {
+  await page.goto("/en/");
+
+  // Check that the page loads
+  await expect(page).toHaveTitle(/Maria/);
+
+  // Check that the hero section is visible
+  const heroSection = page.locator("#hero");
+  await expect(heroSection).toBeVisible();
+
+  // Check that navigation links are present
+  const navLinks = page.locator(".nav-link");
+  await expect(navLinks.first()).toBeVisible();
+
+  // Check the language toggle points back to Spanish
+  const langToggle = page.locator(".lang-toggle");
+  await expect(langToggle).toBeVisible();
+  await expect(langToggle).toHaveAttribute("href", "/");
+});
+
+test("language toggle switches to english", async ({ page }) => {
+  await page.goto("/");
+
+  // Click the language toggle (ES -> EN)
+  const langToggle = page.locator(".lang-toggle");
+  await expect(langToggle).toBeVisible();
+
+  await Promise.all([
+    page.waitForURL("**/en/"),
+    langToggle.click(),
+  ]);
+
+  await expect(page).toHaveURL(/\/en\/$/);
+  await expect(page.locator("#hero")).toBeVisible();
+});

@@ -4,6 +4,16 @@ import ProjectLightbox from "@components/react/ProjectLightbox.tsx";
 import ProjectSearch from "@components/react/ProjectSearch.tsx";
 import ProjectTour from "@components/react/ProjectTour.tsx";
 import { PROJECTS } from "@data/projects";
+import { UI } from "@/i18n/ui";
+import type { Lang } from "@/i18n/lang";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const projects = PROJECTS[lang];
+const ui = UI[lang];
 ---
 
 <section id="proyectos" class="section-wrapper projects-section">
@@ -12,22 +22,22 @@ import { PROJECTS } from "@data/projects";
   <div class="section-heading reveal-item">
     <h2 class="title-block">
       <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
-      <span class="title-main">Proyectos</span>
+      <span class="title-main">{ui.sections.projects}</span>
       <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
     </h2>
   </div>
 
-  <ProjectSearch projects={PROJECTS} client:idle />
+  <ProjectSearch projects={projects} lang={lang} client:idle />
 
   <div class="projects-filters reveal-item">
-    <button class="filter-btn filter-btn--active" data-filter="all">Todos</button>
-    <button class="filter-btn" data-filter="development">En Desarrollo</button>
-    <button class="filter-btn" data-filter="deployed">Desplegados</button>
+    <button class="filter-btn filter-btn--active" data-filter="all">{ui.projectsFilters.all}</button>
+    <button class="filter-btn" data-filter="development">{ui.projectsFilters.development}</button>
+    <button class="filter-btn" data-filter="deployed">{ui.projectsFilters.deployed}</button>
   </div>
 
-  <ProjectCardGrid projects={PROJECTS} client:visible />
-  <ProjectLightbox projects={PROJECTS} client:idle />
-  <ProjectTour projects={PROJECTS} client:idle />
+  <ProjectCardGrid projects={projects} lang={lang} client:visible />
+  <ProjectLightbox projects={projects} lang={lang} client:idle />
+  <ProjectTour projects={projects} lang={lang} client:idle />
 </section>
 
 <script>

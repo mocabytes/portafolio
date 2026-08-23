@@ -1,11 +1,10 @@
 import { useState, useRef, useEffect } from "react";
 import type { FormStatus } from "@data/contact";
+import { CONTACT_TEXT, MESSAGE_MAX, MESSAGE_MIN } from "@data/contact";
+import type { Lang } from "@/i18n/lang";
 import ContactInfo from "./contact/ContactInfo.tsx";
 import { SendIcon, CheckIcon, ErrorIcon } from "./icons/StatusIcons.tsx";
 import "./ContactForm.css";
-
-const MESSAGE_MAX = 1000;
-const MESSAGE_MIN = 10;
 
 function validate({
   name,
@@ -41,7 +40,11 @@ function validate({
   return null;
 }
 
-export default function ContactForm() {
+export default function ContactForm({ lang }: { lang: Lang }) {
+  const text = CONTACT_TEXT[lang];
+  const formText = text.form;
+  const validation = text.validation;
+
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [charCount, setCharCount] = useState(0);
@@ -66,29 +69,29 @@ export default function ContactForm() {
 
   const t = {
     contact: {
-      title: "Contacto",
-      subtitle: "¡Trabajemos juntos!",
-      description: "Escríbeme y me pondré en contacto contigo lo antes posible.",
-      name: "Nombre",
-      email: "Email",
-      message: "Mensaje",
-      send: "Enviar",
-      sending: "Enviando...",
-      sent: "¡Mensaje enviado con éxito!",
-      sendAnother: "Enviar otro mensaje",
-      error: "Error al enviar",
-      required: "Todos los campos son obligatorios.",
-      invalidEmail: "Ingresa un correo válido.",
-      messageMin: "El mensaje debe tener como mínimo 10 caracteres.",
-      messageMax: `El mensaje no puede superar los ${MESSAGE_MAX} caracteres.`,
-      namePlaceholder: "Nombre completo",
-      emailPlaceholder: "tu@correo.com",
-      messagePlaceholder: "¡Hola, Maria! Te escribo porque...",
-      defaultError: "Error al enviar el mensaje. Por favor, inténtalo de nuevo más tarde.",
+      title: formText.title,
+      subtitle: formText.subtitle,
+      description: formText.description,
+      name: formText.fields.name.label,
+      email: formText.fields.email.label,
+      message: formText.fields.message.label,
+      send: formText.submit,
+      sending: formText.submitting,
+      sent: formText.sent,
+      sendAnother: formText.sendAnother,
+      error: formText.error,
+      required: validation.required,
+      invalidEmail: validation.invalidEmail,
+      messageMin: validation.messageMin,
+      messageMax: validation.messageMax(MESSAGE_MAX),
+      namePlaceholder: formText.fields.name.placeholder,
+      emailPlaceholder: formText.fields.email.placeholder,
+      messagePlaceholder: formText.fields.message.placeholder,
+      defaultError: text.errorDefault,
     },
   };
 
-  const formTitle = "Contacto";
+  const formTitle = formText.title;
 
   const validationText = {
     required: t.contact.required,
@@ -140,6 +143,7 @@ export default function ContactForm() {
     const form = formRef.current;
     if (!form) return;
     const data = new FormData(form);
+    data.append("lang", lang);
     const fields = {
       name: data.get("name"),
       email: data.get("email"),
@@ -350,7 +354,7 @@ export default function ContactForm() {
           </form>
         </div>
 
-        <ContactInfo className="stagger-2" />
+        <ContactInfo lang={lang} className="stagger-2" />
       </div>
     </section>
   );

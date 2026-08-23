@@ -4,13 +4,13 @@ import ThemeToggle from "../ThemeToggle";
 
 describe("ThemeToggle", () => {
   it("renders the theme toggle button", () => {
-    render(<ThemeToggle />);
+    render(<ThemeToggle lang="es" />);
     const button = screen.getByRole("button");
     expect(button).toBeInTheDocument();
   });
 
   it("toggles theme on click", async () => {
-    render(<ThemeToggle />);
+    render(<ThemeToggle lang="es" />);
     const button = screen.getByRole("button");
 
     const setItemSpy = vi.spyOn(globalThis.localStorage, "setItem");
@@ -26,7 +26,7 @@ describe("ThemeToggle", () => {
   });
 
   it("has correct aria-label", () => {
-    render(<ThemeToggle />);
+    render(<ThemeToggle lang="es" />);
     const button = screen.getByRole("button");
     expect(button).toHaveAttribute("aria-label");
   });

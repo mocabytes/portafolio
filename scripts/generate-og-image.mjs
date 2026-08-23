@@ -26,7 +26,7 @@ const svg = `
   <circle cx="245" cy="315" r="120" fill="none" stroke="#7C3AED" stroke-opacity="0.5" stroke-width="3"/>
   <text x="245" y="335" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="110" font-weight="800" fill="#fafafa">MS</text>
   <text x="420" y="290" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="700" fill="#fafafa">Maria Serrano</text>
-  <text x="422" y="360" font-family="JetBrains Mono, monospace" font-size="34" font-weight="500" fill="#a78bfa">&lt;Desarrolladora Full Stack /&gt;</text>
+  <text x="422" y="360" font-family="JetBrains Mono, monospace" font-size="34" font-weight="500" fill="#a78bfa">&lt;Desarrolladora /&gt;</text>
   <text x="422" y="420" font-family="Inter, Arial, sans-serif" font-size="24" fill="#c1c1c1">Laravel · React · Python · TypeScript · Inglés C1</text>
   <rect x="422" y="470" width="180" height="4" rx="2" fill="#7C3AED"/>
 </svg>`;

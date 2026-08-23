@@ -6,6 +6,39 @@ export const prerender = false;
 const resend = new Resend(import.meta.env.RESEND_API_KEY);
 const CONTACT_EMAIL = import.meta.env.CONTACT_EMAIL || "hola@mariaserrano.tech";
 
+type ApiLang = "es" | "en";
+
+const MESSAGES: Record<ApiLang, { [key: string]: string }> = {
+  es: {
+    honeypotSuccess: "¡Mensaje enviado! Te respondo tan pronto pueda.",
+    rateLimited: "Demasiados intentos. Espera un momento.",
+    missingFields: "Todos los campos son obligatorios.",
+    tooLong: "Algunos campos superan la longitud permitida.",
+    invalidEmail: "Email inválido.",
+    sendError: "Error al enviar el mensaje. Intenta de nuevo.",
+    unexpected: "Error inesperado. Intenta de nuevo más tarde.",
+    success: "¡Mensaje enviado! Te respondo tan pronto pueda.",
+    subject: `Nuevo mensaje de {name} — mariaserrano.tech`,
+    emailText: `Nombre: {name}\nEmail: {email}\n\nMensaje:\n{message}`,
+  },
+  en: {
+    honeypotSuccess: "Message sent! I will get back to you as soon as possible.",
+    rateLimited: "Too many attempts. Please wait a moment.",
+    missingFields: "All fields are required.",
+    tooLong: "Some fields exceed the allowed length.",
+    invalidEmail: "Invalid email.",
+    sendError: "Error sending the message. Please try again.",
+    unexpected: "Unexpected error. Please try again later.",
+    success: "Message sent! I will get back to you as soon as possible.",
+    subject: `New message from {name} — mariaserrano.tech`,
+    emailText: `Name: {name}\nEmail: {email}\n\nMessage:\n{message}`,
+  },
+};
+
+function parseLang(value: string | null): ApiLang {
+  return value === "en" ? "en" : "es";
+}
+
 // Simple in-memory rate limiting (per Vercel instance).
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_REQUESTS = 5;
@@ -27,8 +60,10 @@ function isRateLimited(key: string): boolean {
 }
 
 export const POST: APIRoute = async ({ request }) => {
+  let msgs = MESSAGES.es;
   try {
     const formData = await request.formData();
+    msgs = MESSAGES[parseLang(String(formData.get("lang") ?? ""))];
     const name = String(formData.get("name") ?? "").trim();
     const email = String(formData.get("email") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
@@ -39,7 +74,7 @@ export const POST: APIRoute = async ({ request }) => {
       return new Response(
         JSON.stringify({
           success: true,
-          message: "¡Mensaje enviado! Te respondo tan pronto pueda.",
+          message: msgs.honeypotSuccess,
         }),
         { status: 200, headers: { "Content-Type": "application/json" } }
       );
@@ -53,13 +88,13 @@ export const POST: APIRoute = async ({ request }) => {
 
     if (isRateLimited(ip)) {
       return new Response(
-        JSON.stringify({ error: "Demasiados intentos. Espera un momento." }),
+        JSON.stringify({ error: msgs.rateLimited }),
         { status: 429, headers: { "Content-Type": "application/json" } }
       );
     }
 
     if (!name || !email || !message) {
-      return new Response(JSON.stringify({ error: "Todos los campos son obligatorios." }), {
+      return new Response(JSON.stringify({ error: msgs.missingFields }), {
         status: 400,
         headers: { "Content-Type": "application/json" },
       });
@@ -67,25 +102,31 @@ export const POST: APIRoute = async ({ request }) => {
 
     if (name.length > 100 || message.length > 5000) {
       return new Response(
-        JSON.stringify({ error: "Algunos campos superan la longitud permitida." }),
+        JSON.stringify({ error: msgs.tooLong }),
         { status: 400, headers: { "Content-Type": "application/json" } }
       );
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      return new Response(JSON.stringify({ error: "Email inválido." }), {
+      return new Response(JSON.stringify({ error: msgs.invalidEmail }), {
         status: 400,
         headers: { "Content-Type": "application/json" },
       });
     }
 
+    const subject = msgs.subject.replace("{name}", name);
+    const text = msgs.emailText
+      .replace("{name}", name)
+      .replace("{email}", email)
+      .replace("{message}", message);
+
     const { error } = await resend.emails.send({
       from: "Portafolio <web@mariaserrano.tech>",
       to: CONTACT_EMAIL,
       replyTo: email,
-      subject: `Nuevo mensaje de ${name} — mariaserrano.tech`,
-      text: `Nombre: ${name}\nEmail: ${email}\n\nMensaje:\n${message}`,
+      subject,
+      text,
       html: `
         <!DOCTYPE html>
         <html lang="es">
@@ -183,26 +224,19 @@ export const POST: APIRoute = async ({ request }) => {
     if (error) {
       console.error("Resend error:", error);
       return new Response(
-        JSON.stringify({
-          error: "Error al enviar el mensaje. Intenta de nuevo.",
-        }),
+        JSON.stringify({ error: msgs.sendError }),
         { status: 500, headers: { "Content-Type": "application/json" } }
       );
     }
 
     return new Response(
-      JSON.stringify({
-        success: true,
-        message: "¡Mensaje enviado! Te respondo tan pronto pueda.",
-      }),
+      JSON.stringify({ success: true, message: msgs.success }),
       { status: 200, headers: { "Content-Type": "application/json" } }
     );
   } catch (err) {
     console.error("Contact API error:", err);
     return new Response(
-      JSON.stringify({
-        error: "Error inesperado. Intenta de nuevo más tarde.",
-      }),
+      JSON.stringify({ error: msgs.unexpected }),
       { status: 500, headers: { "Content-Type": "application/json" } }
     );
   }

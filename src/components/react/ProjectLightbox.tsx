@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { createPortal } from "react-dom";
 import type { Project, ProjectImage } from "@data/projects";
+import { UI } from "@/i18n/ui";
+import type { Lang } from "@/i18n/lang";
 import "./ProjectLightbox.css";
 
 type LightboxPhase = "idle" | "entering" | "open" | "exiting";
@@ -11,7 +13,8 @@ type LightboxPhase = "idle" | "entering" | "open" | "exiting";
  * Escucha eventos `open-lightbox` en window:
  *   detail: { projectId: string, imageIndex: number }
  */
-export default function ProjectLightbox({ projects }: { projects: Project[] }) {
+export default function ProjectLightbox({ projects, lang }: { projects: Project[]; lang: Lang }) {
+  const ui = UI[lang].projectLightbox;
   const [open, setOpen] = useState(false);
   const [images, setImages] = useState<ProjectImage[]>([]);
   const [index, setIndex] = useState(0);
@@ -101,9 +104,9 @@ export default function ProjectLightbox({ projects }: { projects: Project[] }) {
       onClick={handleOverlayClick}
       role="dialog"
       aria-modal="true"
-      aria-label="Galería de imágenes"
+      aria-label={ui.galleryAria}
     >
-      <button className="lightbox-close" onClick={handleClose} aria-label="Cerrar galería">
+      <button className="lightbox-close" onClick={handleClose} aria-label={ui.closeAria}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path
             d="M18 6L6 18M6 6l12 12"
@@ -123,7 +126,7 @@ export default function ProjectLightbox({ projects }: { projects: Project[] }) {
         <button
           className="lightbox-arrow lightbox-arrow--prev"
           onClick={prev}
-          aria-label="Anterior"
+          aria-label={ui.prevAria}
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
@@ -140,7 +143,7 @@ export default function ProjectLightbox({ projects }: { projects: Project[] }) {
         <button
           className="lightbox-arrow lightbox-arrow--next"
           onClick={next}
-          aria-label="Siguiente"
+          aria-label={ui.nextAria}
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path
@@ -172,7 +175,7 @@ export default function ProjectLightbox({ projects }: { projects: Project[] }) {
               key={i}
               className={`lightbox-thumb ${i === index ? "active" : ""}`}
               onClick={() => goTo(i)}
-              aria-label={`Imagen ${i + 1}`}
+              aria-label={ui.imageAria(i + 1)}
             >
               <img src={img.src} alt="" loading="lazy" />
             </button>

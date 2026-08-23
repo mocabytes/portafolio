@@ -1,6 +1,7 @@
 import { useState, useCallback } from "react";
 import { PERSONAL } from "@data/personal";
 import { CONTACT_TEXT } from "@data/contact";
+import type { Lang } from "@/i18n/lang";
 import {
   MailIcon,
   MapPinIcon,
@@ -11,28 +12,29 @@ import {
   CheckmarkIcon,
 } from "../icons/StatusIcons.tsx";
 
-export default function ContactInfo({ className }: { className?: string }) {
+export default function ContactInfo({ lang, className }: { lang: Lang; className?: string }) {
   const [copied, setCopied] = useState(false);
+  const personal = PERSONAL[lang];
+  const { info } = CONTACT_TEXT[lang];
 
   const handleCopyEmail = useCallback(async () => {
     try {
-      await navigator.clipboard.writeText(PERSONAL.email);
+      await navigator.clipboard.writeText(personal.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
       // fallback silently
     }
-  }, []);
+  }, [personal.email]);
 
-  const { info } = CONTACT_TEXT;
   const t = {
     contactTitle: info.contactTitle,
     availabilityTitle: info.availabilityTitle,
     cvTitle: info.cvTitle,
     cvDownload: info.cvDownload,
     socialTitle: info.socialTitle,
-    copied: "Copiado",
-    copyEmail: "Copiar email al portapapeles",
+    copied: info.copied,
+    copyEmail: info.copyEmail,
   };
 
   return (
@@ -43,7 +45,7 @@ export default function ContactInfo({ className }: { className?: string }) {
           <li className="info-item">
             <MailIcon />
             <span className="email-row">
-              <span>{PERSONAL.email}</span>
+              <span>{personal.email}</span>
               <button
                 type="button"
                 className="copy-btn"
@@ -56,7 +58,7 @@ export default function ContactInfo({ className }: { className?: string }) {
           </li>
           <li className="info-item">
             <MapPinIcon />
-            <span>{PERSONAL.location}</span>
+            <span>{personal.location}</span>
           </li>
         </ul>
       </div>
@@ -65,13 +67,13 @@ export default function ContactInfo({ className }: { className?: string }) {
         <h4 className="info-card-title">{t.availabilityTitle}</h4>
         <p className="info-availability">
           <span className="availability-dot" aria-hidden="true" />
-          {PERSONAL.availability}
+          {personal.availability}
         </p>
       </div>
 
       <div className="info-card">
         <h4 className="info-card-title">{t.cvTitle}</h4>
-        <a href={PERSONAL.cvPath} className="cv-download-link" download>
+        <a href={personal.cvPath} className="cv-download-link" download>
           <DownloadIcon />
           {t.cvDownload}
         </a>
@@ -81,7 +83,7 @@ export default function ContactInfo({ className }: { className?: string }) {
         <h4 className="info-card-title">{t.socialTitle}</h4>
         <div className="info-social">
           <a
-            href={PERSONAL.social.github}
+            href={personal.social.github}
             target="_blank"
             rel="noopener noreferrer"
             className="social-link"
@@ -90,7 +92,7 @@ export default function ContactInfo({ className }: { className?: string }) {
             <GitHubIcon />
           </a>
           <a
-            href={PERSONAL.social.linkedin}
+            href={personal.social.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             className="social-link"

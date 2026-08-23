@@ -2,6 +2,24 @@
 
 import { STRENGTHS, STRENGTH_COLUMNS } from "@data/strengths";
 
+import { UI } from "@/i18n/ui";
+
+import type { Lang } from "@/i18n/lang";
+
+
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const strengthsColumns = STRENGTH_COLUMNS[lang];
+
+const strengths = STRENGTHS[lang];
+
+const ui = UI[lang];
+
 ---
 
 
@@ -14,7 +32,7 @@ import { STRENGTHS, STRENGTH_COLUMNS } from "@data/strengths";
 
       <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
 
-      <span class="title-main">Competencias</span>
+      <span class="title-main">{ui.sections.strengths}</span>
 
       <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
 
@@ -28,9 +46,9 @@ import { STRENGTHS, STRENGTH_COLUMNS } from "@data/strengths";
 
     {
 
-      STRENGTH_COLUMNS.map((col) => {
+      strengthsColumns.map((col) => {
 
-        const cards = STRENGTHS.filter((s) => s.column === col.id);
+        const cards = strengths.filter((s) => s.column === col.id);
 
         return (
 

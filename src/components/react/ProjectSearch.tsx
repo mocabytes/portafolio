@@ -1,8 +1,11 @@
 import { useState } from "react";
 import type { Project } from "@data/projects";
+import { UI } from "@/i18n/ui";
+import type { Lang } from "@/i18n/lang";
 
 interface ProjectSearchProps {
   projects: Project[];
+  lang: Lang;
 }
 
 /**
@@ -13,7 +16,8 @@ interface ProjectSearchProps {
  * @param {Project[]} props.projects - Array of projects to search through
  * @returns {JSX.Element} A search input component with filtering capabilities
  */
-export default function ProjectSearch({ projects }: ProjectSearchProps) {
+export default function ProjectSearch({ projects, lang }: ProjectSearchProps) {
+  const ui = UI[lang].projectSearch;
   const [searchTerm, setSearchTerm] = useState("");
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -44,10 +48,10 @@ export default function ProjectSearch({ projects }: ProjectSearchProps) {
     );
   };
 
-  const searchPlaceholder = "Buscar proyectos...";
-  const searchAriaLabel = "Buscar proyectos";
-  const clearAriaLabel = "Limpiar búsqueda";
-  const resultsFound = "proyecto(s) encontrado(s)";
+  const searchPlaceholder = ui.placeholder;
+  const searchAriaLabel = ui.ariaLabel;
+  const clearAriaLabel = ui.clearAriaLabel;
+  const resultsFound = ui.resultsFound;
 
   return (
     <>

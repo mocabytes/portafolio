@@ -4,6 +4,22 @@
 
 import { CERTIFICATIONS } from "@data/certifications";
 
+import { UI } from "@/i18n/ui";
+
+import type { Lang } from "@/i18n/lang";
+
+
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const certifications = CERTIFICATIONS[lang];
+
+const ui = UI[lang];
+
 ---
 
 
@@ -24,7 +40,7 @@ import { CERTIFICATIONS } from "@data/certifications";
 
 
 
-      <span class="title-main">Certificaciones</span>
+      <span class="title-main">{ui.sections.certifications}</span>
 
 
 
@@ -44,7 +60,7 @@ import { CERTIFICATIONS } from "@data/certifications";
 
 
 
-    {CERTIFICATIONS.map((cert, index) => (
+    {certifications.map((cert, index) => (
 
 
 
@@ -164,7 +180,7 @@ import { CERTIFICATIONS } from "@data/certifications";
 
 
 
-              <span>Ver credencial</span>
+              <span>{ui.sections.viewCredential}</span>
 
 
 

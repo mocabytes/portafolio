@@ -1,6 +1,8 @@
 import { useRef, useEffect, useCallback, useState } from "react";
 import { TECH_DATA } from "@data/techData";
 import { getTechIcon } from "@data/techIcons";
+import { UI } from "@/i18n/ui";
+import type { Lang } from "@/i18n/lang";
 import "./TechCardGrid.css";
 
 interface TechCardProps {
@@ -106,20 +108,14 @@ function TechCard({ id, name, color }: TechCardProps) {
 const CATEGORIES = [
   { id: "frontend", label: "Frontend" },
   { id: "backend", label: "Backend & Runtimes" },
-  { id: "database", label: "Bases de Datos" },
+  { id: "database", label: "Databases" },
   { id: "testing", label: "Testing" },
-  { id: "tools", label: "Herramientas & Sistemas" },
+  { id: "tools", label: "Tools & Systems" },
 ];
 
-const CATEGORY_LABELS = {
-  frontend: "FRONTEND",
-  backend: "BACKEND",
-  database: "BASES DE DATOS",
-  testing: "TESTING",
-  tools: "HERRAMIENTAS Y SISTEMAS",
-};
-
-export default function TechCardGrid() {
+export default function TechCardGrid({ lang }: { lang: Lang }) {
+  const techData = TECH_DATA[lang];
+  const categoryLabels = UI[lang].techCardGrid.categories;
   const [isRevealed, setIsRevealed] = useState(() => {
     if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return true;
@@ -157,7 +153,7 @@ export default function TechCardGrid() {
       className={`tech-container${isRevealed ? " revealed" : ""}`}
     >
       {CATEGORIES.map((cat) => {
-        const filteredAndSortedTech = TECH_DATA.filter((tech) => tech.category === cat.id).sort(
+        const filteredAndSortedTech = techData.filter((tech) => tech.category === cat.id).sort(
           (a, b) => a.name.localeCompare(b.name)
         );
 
@@ -166,7 +162,7 @@ export default function TechCardGrid() {
         return (
           <div key={cat.id} className="tech-category-section">
             <h3 className="tech-category-title">
-              {CATEGORY_LABELS[cat.id as keyof typeof CATEGORY_LABELS] || cat.label}
+              {categoryLabels[cat.id as keyof typeof categoryLabels] || cat.label}
             </h3>
             <div className="tech-card-grid">
               {filteredAndSortedTech.map((tech) => (

@@ -1,39 +1,9 @@
 import { useState, useCallback, useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { PERSONAL } from "@data/personal";
+import { UI } from "@/i18n/ui";
+import type { Lang } from "@/i18n/lang";
 import { MailIcon, GitHubIcon, LinkedInIcon } from "./icons/StatusIcons.tsx";
-
-const socialLinks: {
-  href: string;
-  label: string;
-  icon: React.ComponentType<{ size?: number }> | null;
-  external: boolean;
-}[] = [
-  {
-    href: PERSONAL.social.linkedin,
-    label: "LinkedIn",
-    icon: LinkedInIcon,
-    external: true,
-  },
-  {
-    href: `mailto:${PERSONAL.email}`,
-    label: "Email",
-    icon: MailIcon,
-    external: false,
-  },
-  {
-    href: PERSONAL.social.github,
-    label: "GitHub",
-    icon: GitHubIcon,
-    external: true,
-  },
-  {
-    href: PERSONAL.cvPath,
-    label: "CV",
-    icon: null,
-    external: false,
-  },
-];
 
 const enterSpring = {
   type: "spring" as const,
@@ -56,7 +26,40 @@ const idleFloat = {
 
 const HINT_SCROLL_THRESHOLD = 200;
 
-export default function SocialCircles() {
+export default function SocialCircles({ lang }: { lang: Lang }) {
+  const ui = UI[lang].socialCircles;
+  const personal = PERSONAL[lang];
+  const socialLinks: {
+    href: string;
+    label: string;
+    icon: React.ComponentType<{ size?: number }> | null;
+    external: boolean;
+  }[] = [
+    {
+      href: personal.social.linkedin,
+      label: "LinkedIn",
+      icon: LinkedInIcon,
+      external: true,
+    },
+    {
+      href: `mailto:${personal.email}`,
+      label: "Email",
+      icon: MailIcon,
+      external: false,
+    },
+    {
+      href: personal.social.github,
+      label: "GitHub",
+      icon: GitHubIcon,
+      external: true,
+    },
+    {
+      href: personal.cvPath,
+      label: "CV",
+      icon: null,
+      external: false,
+    },
+  ];
   const [isOpen, setIsOpen] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -151,7 +154,7 @@ export default function SocialCircles() {
               exit={{ opacity: 0, x: 16, scale: 0.9 }}
               transition={{ type: "spring", stiffness: 300, damping: 24 }}
             >
-              <span className="social-hint-text">Mis enlaces</span>
+              <span className="social-hint-text">{ui.hint}</span>
               <span className="social-hint-arrow" aria-hidden="true">
                 →
               </span>
@@ -163,7 +166,7 @@ export default function SocialCircles() {
       <motion.button
         className="social-trigger"
         onClick={toggle}
-        aria-label={isOpen ? "Cerrar contactos" : "Abrir contactos"}
+        aria-label={isOpen ? ui.close : ui.open}
         aria-expanded={isOpen}
         animate={isOpen ? { rotate: 45, y: 0 } : idleFloat}
         whileHover={{

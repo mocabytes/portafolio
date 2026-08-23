@@ -8,9 +8,25 @@ import EducationCard from "./EducationCard.astro";
 
 import { PERSONAL, STATS } from "@data/personal";
 
+import { UI } from "@/i18n/ui";
+
+import type { Lang } from "@/i18n/lang";
 
 
-const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitle } = PERSONAL;
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const personal = PERSONAL[lang];
+
+const stats = STATS[lang];
+
+const ui = UI[lang];
+
+const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitle } = personal;
 
 ---
 
@@ -24,7 +40,7 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
       <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
 
-      <span class="title-main">Sobre mí</span>
+      <span class="title-main">{ui.sections.about}</span>
 
       <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
 
@@ -114,7 +130,7 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
           {
 
-            STATS.map((stat) => {
+            stats.map((stat) => {
 
               const variantClass =
 
@@ -170,7 +186,7 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
         <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
 
-        <span class="title-main">Tecnologías</span>
+        <span class="title-main">{ui.sections.technologies}</span>
 
         <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
 
@@ -180,7 +196,7 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
 
 
-    <TechCardGrid client:visible />
+    <TechCardGrid lang={lang} client:visible />
 
   </div>
 
@@ -194,7 +210,7 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
         <span class="bracket bracket--open" aria-hidden="true">&lt;</span>
 
-        <span class="title-main">Educación</span>
+        <span class="title-main">{ui.sections.education}</span>
 
         <span class="bracket bracket--close" aria-hidden="true">/&gt;</span>
 
@@ -204,7 +220,7 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
 
 
-    <EducationCard />
+    <EducationCard lang={lang} />
 
   </div>
 

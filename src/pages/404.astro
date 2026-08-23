@@ -1,11 +1,18 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
 import { PERSONAL } from "@data/personal";
+import { UI } from "@/i18n/ui";
+import type { Lang } from "@/i18n/lang";
+
+const lang: Lang = "es";
+const personal = PERSONAL[lang];
+const ui = UI[lang];
 ---
 
 <BaseLayout
-  title={`404 — Página no encontrada | ${PERSONAL.name}`}
-  description="La página que buscas no existe o fue movida."
+  lang={lang}
+  title={`404 — ${ui.notFound.title} | ${personal.name}`}
+  description={ui.notFound.description}
 >
   <main class="page-container notfound-container">
     <section class="notfound">
@@ -16,24 +23,21 @@ import { PERSONAL } from "@data/personal";
         <span class="notfound-error">404</span> page not found
       </p>
 
-      <h1 class="notfound-title">Página no encontrada</h1>
-      <p class="notfound-description">
-        La ruta que buscas no existe o fue movida a otro lugar. Puedes volver al inicio para
-        seguir explorando mi trabajo.
-      </p>
+      <h1 class="notfound-title">{ui.notFound.heading}</h1>
+      <p class="notfound-description">{ui.notFound.body}</p>
 
       <div class="notfound-actions">
         <a href="/" class="btn btn-primary">
-          Volver al inicio
+          {ui.notFound.backHome}
         </a>
-        <a href="/#proyectos" class="btn btn-ghost">Ver proyectos</a>
+        <a href="/#proyectos" class="btn btn-ghost">{ui.notFound.viewProjects}</a>
       </div>
     </section>
   </main>
 <Fragment slot="head">
     <meta name="robots" content="noindex, nofollow" />
-    <meta property="og:title" content="404 — Página no encontrada" />
-    <meta name="twitter:title" content="404 — Página no encontrada" />
+    <meta property="og:title" content={`404 — ${ui.notFound.title}`} />
+    <meta name="twitter:title" content={`404 — ${ui.notFound.title}`} />
   </Fragment>
 </BaseLayout>
 

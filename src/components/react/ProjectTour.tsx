@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { createPortal } from "react-dom";
 import type { Project, ProjectTourStep } from "@data/projects";
+import { UI } from "@/i18n/ui";
+import type { Lang } from "@/i18n/lang";
 import "./ProjectTour.css";
 
 type TourPhase = "idle" | "entering" | "open" | "exiting";
@@ -57,7 +59,8 @@ function PauseIcon() {
  * Escucha el evento `open-tour` en window:
  *   detail: { projectId: string }
  */
-export default function ProjectTour({ projects }: { projects: Project[] }) {
+export default function ProjectTour({ projects, lang }: { projects: Project[]; lang: Lang }) {
+  const ui = UI[lang].projectTour;
   const [open, setOpen] = useState(false);
   const [steps, setSteps] = useState<ProjectTourStep[]>([]);
   const [images, setImages] = useState<Project["images"]>([]);
@@ -179,9 +182,9 @@ export default function ProjectTour({ projects }: { projects: Project[] }) {
       onClick={handleOverlayClick}
       role="dialog"
       aria-modal="true"
-      aria-label={`Tour del producto${step ? `: ${step.title}` : ""}`}
+      aria-label={step ? ui.tourAria(step.title) : undefined}
     >
-      <button className="tour-close" onClick={handleClose} aria-label="Cerrar tour">
+      <button className="tour-close" onClick={handleClose} aria-label={ui.closeAria}>
         <CloseIcon />
       </button>
 
@@ -193,7 +196,7 @@ export default function ProjectTour({ projects }: { projects: Project[] }) {
         <button
           className="tour-arrow tour-arrow--prev"
           onClick={prev}
-          aria-label="Paso anterior"
+          aria-label={ui.prevAria}
         >
           <ChevronIcon direction="left" />
         </button>
@@ -202,7 +205,7 @@ export default function ProjectTour({ projects }: { projects: Project[] }) {
         <button
           className="tour-arrow tour-arrow--next"
           onClick={next}
-          aria-label="Paso siguiente"
+          aria-label={ui.nextAria}
         >
           <ChevronIcon direction="right" />
         </button>
@@ -227,7 +230,7 @@ export default function ProjectTour({ projects }: { projects: Project[] }) {
           <p className="tour-panel__desc">{step?.description}</p>
         </div>
         <div className="tour-panel__controls">
-          <div className="tour-dots" role="tablist" aria-label="Pasos del tour">
+          <div className="tour-dots" role="tablist" aria-label={ui.stepsAria}>
             {steps.map((s, i) => (
               <button
                 key={i}
@@ -235,7 +238,7 @@ export default function ProjectTour({ projects }: { projects: Project[] }) {
                 onClick={() => goTo(i)}
                 role="tab"
                 aria-selected={i === index}
-                aria-label={`Paso ${i + 1}: ${s.title}`}
+                aria-label={ui.stepAria(i + 1, s.title)}
               />
             ))}
           </div>
@@ -244,10 +247,10 @@ export default function ProjectTour({ projects }: { projects: Project[] }) {
               className={`tour-play ${playing ? "is-playing" : ""}`}
               onClick={toggleAutoplay}
               aria-pressed={playing}
-              aria-label={playing ? "Pausar recorrido automático" : "Reproducir recorrido automático"}
+              aria-label={playing ? ui.pauseAria : ui.playAria}
             >
               {playing ? <PauseIcon /> : <PlayIcon />}
-              {playing ? "Pausar" : "Reproducir"}
+              {playing ? ui.pause : ui.play}
             </button>
           )}
         </div>
