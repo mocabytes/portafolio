@@ -31,3 +31,12 @@ skills-lock.json
 
 # TypeScript
 *.tsbuildinfo
+
+# Reportes y artefactos de test
+.a11y-report.json
+playwright-report/
+test-results/
+dev-server.log
+tmp-*.png
+.playwright-mcp/
+

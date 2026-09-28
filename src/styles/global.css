@@ -538,17 +538,17 @@ ol {
 
   display: block;
 
-  width: 60px;
+  width: 90px;
 
   height: 3px;
 
   margin: 0.5em auto 0;
 
-  border-radius: 2px;
+  border-radius: 999px;
 
-  background: var(--color-accent);
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover) 55%, transparent 130%);
 
-  opacity: 0.5;
+  opacity: 0.7;
 
   transition:
 
@@ -564,11 +564,11 @@ ol {
 
 .section-heading .title-block:hover::after {
 
-  width: 90px;
+  width: 130px;
 
   opacity: 1;
 
-    box-shadow: 0 0 12px var(--color-accent-muted);
+  box-shadow: 0 0 12px var(--color-accent-muted);
 
 }
 
@@ -1037,8 +1037,7 @@ body::before {
   height: 480px;
   top: -120px;
   right: -80px;
-  background: radial-gradient(circle, rgb(124 58 237 / 0.16) 0%, transparent 70%);
-  animation: float-slow 14s ease-in-out infinite;
+  background: radial-gradient(circle, rgb(244 114 182 / 0.16) 0%, transparent 70%);
 }
 
 #hero::after {
@@ -1046,8 +1045,7 @@ body::before {
   height: 420px;
   bottom: -140px;
   left: -100px;
-  background: radial-gradient(circle, rgb(167 139 250 / 0.12) 0%, transparent 70%);
-  animation: float-slow 18s ease-in-out infinite reverse;
+  background: radial-gradient(circle, rgb(249 168 212 / 0.12) 0%, transparent 70%);
 }
 
 #proyectos::before {
@@ -1055,8 +1053,7 @@ body::before {
   height: 420px;
   top: 8%;
   left: -160px;
-  background: radial-gradient(circle, rgb(124 58 237 / 0.1) 0%, transparent 70%);
-  animation: float-slow 16s ease-in-out infinite;
+  background: radial-gradient(circle, rgb(244 114 182 / 0.1) 0%, transparent 70%);
 }
 
 #proyectos::after {
@@ -1064,8 +1061,7 @@ body::before {
   height: 380px;
   bottom: 10%;
   right: -140px;
-  background: radial-gradient(circle, rgb(139 92 246 / 0.12) 0%, transparent 70%);
-  animation: float-slow 20s ease-in-out infinite reverse;
+  background: radial-gradient(circle, rgb(244 114 182 / 0.12) 0%, transparent 70%);
 }
 
 #experiencia::before {
@@ -1073,8 +1069,7 @@ body::before {
   height: 400px;
   top: 12%;
   right: -140px;
-  background: radial-gradient(circle, rgb(139 92 246 / 0.12) 0%, transparent 70%);
-  animation: float-slow 17s ease-in-out infinite;
+  background: radial-gradient(circle, rgb(244 114 182 / 0.12) 0%, transparent 70%);
 }
 
 #experiencia::after {
@@ -1082,8 +1077,7 @@ body::before {
   height: 360px;
   bottom: 8%;
   left: -120px;
-  background: radial-gradient(circle, rgb(124 58 237 / 0.1) 0%, transparent 70%);
-  animation: float-slow 21s ease-in-out infinite reverse;
+  background: radial-gradient(circle, rgb(244 114 182 / 0.1) 0%, transparent 70%);
 }
 
 #perfil::before {
@@ -1091,8 +1085,7 @@ body::before {
   height: 440px;
   top: 30%;
   left: -160px;
-  background: radial-gradient(circle, rgb(124 58 237 / 0.09) 0%, transparent 70%);
-  animation: float-slow 19s ease-in-out infinite;
+  background: radial-gradient(circle, rgb(244 114 182 / 0.09) 0%, transparent 70%);
 }
 
 #perfil::after {
@@ -1100,8 +1093,7 @@ body::before {
   height: 400px;
   bottom: 5%;
   right: -150px;
-  background: radial-gradient(circle, rgb(167 139 250 / 0.1) 0%, transparent 70%);
-  animation: float-slow 15s ease-in-out infinite reverse;
+  background: radial-gradient(circle, rgb(249 168 212 / 0.1) 0%, transparent 70%);
 }
 
 /* Faded code snippets behind projects & experience */
@@ -1129,19 +1121,6 @@ body::before {
   bottom: 14%;
   left: 5%;
   transform: rotate(-2deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #hero::before,
-  #hero::after,
-  #proyectos::before,
-  #proyectos::after,
-  #experiencia::before,
-  #experiencia::after,
-  #perfil::before,
-  #perfil::after {
-    animation: none;
-  }
 }
 
 @layer base {

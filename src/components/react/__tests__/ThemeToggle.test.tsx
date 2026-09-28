@@ -11,6 +11,10 @@ describe("ThemeToggle", () => {
 
   it("toggles theme on click", async () => {
     render(<ThemeToggle lang="es" />);
+
+    // Flush the queueMicrotask sync so state matches the DOM (jsdom starts without "dark")
+    await act(async () => {});
+
     const button = screen.getByRole("button");
 
     const setItemSpy = vi.spyOn(globalThis.localStorage, "setItem");

@@ -19,13 +19,18 @@ const experience = EXPERIENCE[lang];
 
 const ui = UI[lang];
 
+const achievementsLog =
+  lang === "en"
+    ? "3+ completed projects\n✓ 150+ supported devices"
+    : "3+ proyectos completados\n✓ 150+ dispositivos soportados";
+
 ---
 
 
 
 <section id="experiencia" class="section-wrapper experience-section">
 
-  <div class="code-snippet code-snippet--top" aria-hidden="true">{`$ whoami\n→ developer · infrastructure\n$ cat achievements.log\n✓ shipped 20+ projects\n✓ 5+ yrs building`}</div>
+  <div class="code-snippet code-snippet--top" aria-hidden="true">{`$ whoami\n→ developer · infrastructure\n$ cat achievements.log\n✓ ${achievementsLog}`}</div>
   <div class="code-snippet code-snippet--bottom" aria-hidden="true">{`if (bugs.length) {\n  debug(mode);\n  ship(patches);\n  iterate();\n} else {\n  celebrate();\n}`}</div>
 
   <div class="section-heading reveal-item">

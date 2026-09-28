@@ -20,7 +20,7 @@ export const UI = {
       about: "Sobre mí",
       technologies: "Tecnologías",
       education: "Educación",
-      strengths: "Competencias",
+      strengths: "Fortalezas",
       experience: "Experiencia",
       certifications: "Certificaciones",
       viewCredential: "Ver credencial",
@@ -73,7 +73,7 @@ export const UI = {
     contactInfo: {
       contactTitle: "Información de contacto",
       availabilityTitle: "Disponibilidad",
-      cvTitle: "Curriculum",
+      cvTitle: "Currículum",
       cvDownload: "Descargar CV",
       socialTitle: "Social",
     },
@@ -101,7 +101,8 @@ export const UI = {
       placeholder: "Buscar proyectos...",
       ariaLabel: "Buscar proyectos",
       clearAriaLabel: "Limpiar búsqueda",
-      resultsFound: "proyecto(s) encontrado(s)",
+      resultsFound: "proyectos encontrados",
+      resultFound: "proyecto encontrado",
     },
     projectCardGrid: {
       noResults: "No se encontraron proyectos que coincidan con la búsqueda.",
@@ -117,7 +118,7 @@ export const UI = {
         deployed: "PRODUCCIÓN",
         development: "DESARROLLO",
       },
-      placeholder: "Demo visual pronta",
+      placeholder: "En construcción",
     },
     projectLightbox: {
       galleryAria: "Galería de imágenes",
@@ -238,7 +239,8 @@ export const UI = {
       placeholder: "Search projects...",
       ariaLabel: "Search projects",
       clearAriaLabel: "Clear search",
-      resultsFound: "project(s) found",
+      resultsFound: "projects found",
+      resultFound: "project found",
     },
     projectCardGrid: {
       noResults: "No projects matching your search were found.",
@@ -254,7 +256,7 @@ export const UI = {
         deployed: "PRODUCTION",
         development: "DEVELOPMENT",
       },
-      placeholder: "Visual demo coming soon",
+      placeholder: "Under construction",
     },
     projectLightbox: {
       galleryAria: "Image gallery",

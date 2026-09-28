@@ -19,19 +19,19 @@
   --color-card-bg-gradient-hover-end: rgb(255 255 255 / 0.04);
 
   --color-border-default: rgb(255 255 255 / 0.06);
-  --color-border-hover: rgb(124 58 237 / 0.25);
-  --color-border-active: #7C3AED;
+  --color-border-hover: rgb(244 114 182 / 0.3);
+  --color-border-active: #F472B6;
 
   --color-text-primary: #fafafa;
   --color-text-secondary: #e0e0e0;
   --color-text-tertiary: #c1c1c1;
   --color-text-disabled: #9ca3af;
-  --color-text-on-accent: #ffffff;
+  --color-text-on-accent: #141414;
 
-  --color-accent: #7C3AED;
-  --color-accent-hover: #6D28D9;
-  --color-accent-muted: rgb(124 58 237 / 0.12);
-  --color-accent-hover-2: rgba(124, 58, 237, 0.3);
+  --color-accent: #F472B6;
+  --color-accent-hover: #F9A8D4;
+  --color-accent-muted: rgb(244 114 182 / 0.12);
+  --color-accent-hover-2: rgba(244, 114, 182, 0.3);
 
   --color-success: #4ade80;
   --color-success-muted: rgb(74 222 128 / 0.12);
@@ -103,14 +103,19 @@
   --color-card-bg-gradient-hover-end: rgb(0 0 0 / 0);
 
   --color-border-default: rgb(0 0 0 / 0.1);
-  --color-border-hover: rgb(124 58 237 / 0.35);
-  --color-border-active: #7C3AED;
+  --color-border-hover: rgb(190 24 93 / 0.35);
+  --color-border-active: #BE185D;
 
   --color-text-primary: #0a0a0f;
   --color-text-secondary: #1f1f23;
   --color-text-tertiary: #4a4a52;
   --color-text-disabled: #a1a1aa;
   --color-text-on-accent: #ffffff;
+
+  --color-accent: #BE185D;
+  --color-accent-hover: #9D174D;
+  --color-accent-muted: rgb(190 24 93 / 0.12);
+  --color-accent-hover-2: rgba(190, 24, 93, 0.3);
 
   /* Semantic colors - Light mode */
   --color-success: #15803d;

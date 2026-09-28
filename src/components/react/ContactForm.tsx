@@ -262,11 +262,15 @@ export default function ContactForm({ lang }: { lang: Lang }) {
                 required
                 disabled={isDisabled}
                 autoComplete="name"
+                aria-invalid={fieldErrors.name ? true : undefined}
+                aria-describedby={fieldErrors.name ? "contact-name-error" : undefined}
                 onBlur={(e) => handleFieldBlur("name", e.target.value)}
                 onChange={(e) => handleFieldChange("name", e.target.value)}
               />
               {fieldErrors.name && touchedFields.name && (
-                <span className="form-field-error">{fieldErrors.name}</span>
+                <span id="contact-name-error" className="form-field-error" role="alert">
+                  {fieldErrors.name}
+                </span>
               )}
             </div>
 
@@ -283,11 +287,15 @@ export default function ContactForm({ lang }: { lang: Lang }) {
                 required
                 disabled={isDisabled}
                 autoComplete="email"
+                aria-invalid={fieldErrors.email ? true : undefined}
+                aria-describedby={fieldErrors.email ? "contact-email-error" : undefined}
                 onBlur={(e) => handleFieldBlur("email", e.target.value)}
                 onChange={(e) => handleFieldChange("email", e.target.value)}
               />
               {fieldErrors.email && touchedFields.email && (
-                <span className="form-field-error">{fieldErrors.email}</span>
+                <span id="contact-email-error" className="form-field-error" role="alert">
+                  {fieldErrors.email}
+                </span>
               )}
             </div>
 
@@ -304,6 +312,8 @@ export default function ContactForm({ lang }: { lang: Lang }) {
                 className={`form-textarea${fieldErrors.message ? " form-textarea--error" : ""}`}
                 required
                 disabled={isDisabled}
+                aria-invalid={fieldErrors.message ? true : undefined}
+                aria-describedby={fieldErrors.message ? "contact-message-error" : undefined}
                 onChange={(e) => {
                   setCharCount(e.target.value.length);
                   handleFieldChange("message", e.target.value);
@@ -317,19 +327,21 @@ export default function ContactForm({ lang }: { lang: Lang }) {
                 {charCount}/{MESSAGE_MAX}
               </span>
               {fieldErrors.message && touchedFields.message && (
-                <span className="form-field-error">{fieldErrors.message}</span>
+                <span id="contact-message-error" className="form-field-error" role="alert">
+                  {fieldErrors.message}
+                </span>
               )}
             </div>
 
             {status === "error" && (
-              <div className="form-alert form-alert--error">
+              <div className="form-alert form-alert--error" role="alert">
                 <ErrorIcon size={16} className="form-alert-icon" />
                 <span>{errorMsg}</span>
               </div>
             )}
 
             {status === "success" ? (
-              <div className="form-success">
+              <div className="form-success" role="status">
                 <CheckIcon size={48} className="form-success-icon" />
                 <span>{t.contact.sent}</span>
                 <button type="button" className="form-send-another" onClick={handleRetry}>

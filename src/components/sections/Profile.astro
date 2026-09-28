@@ -299,23 +299,15 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
 
 
-  .terminal-frame-inner {
-
-    animation: float-slow 6s ease-in-out infinite;
-
-  }
-
-
-
   .terminal-frame:hover {
 
-    border-color: rgba(139, 92, 246, 0.3);
+    border-color: rgba(244, 114, 182, 0.3);
 
     box-shadow:
 
-      0 0 30px rgb(139 92 246 / 0.08),
+      0 0 30px rgb(244 114 182 / 0.08),
 
-      0 0 60px rgb(139 92 246 / 0.03);
+      0 0 60px rgb(244 114 182 / 0.03);
 
     transform: translateY(-2px);
 
@@ -343,13 +335,13 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
       135deg,
 
-       rgba(139, 92, 246, 0.12) 0%,
+       rgba(244, 114, 182, 0.12) 0%,
 
        transparent 40%,
 
        transparent 60%,
 
-       rgba(139, 92, 246, 0.08) 100%
+       rgba(244, 114, 182, 0.08) 100%
 
     );
 
@@ -616,7 +608,7 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
       ellipse 80% 80% at 50% 50%,
 
-      rgb(139 92 246 / 0.06) 0%,
+      rgb(244 114 182 / 0.06) 0%,
 
       transparent 70%
 
@@ -650,7 +642,7 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
   .stat-card:hover {
 
-    border-color: rgb(139 92 246 / 0.3);
+    border-color: rgb(244 114 182 / 0.3);
 
     transform: translateY(-2px);
 
@@ -658,7 +650,7 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
       0 8px 30px rgb(0 0 0 / 0.4),
 
-      0 0 40px rgb(139 92 246 / 0.05);
+      0 0 40px rgb(244 114 182 / 0.05);
     background: var(--color-bg-elevated);
 
   }
@@ -1026,14 +1018,6 @@ const { name, jobTitle: originalJobTitle, bio: originalBio, avatar, terminalTitl
 
 
   @media (prefers-reduced-motion: reduce) {
-
-    .terminal-frame-inner {
-
-      animation: none;
-
-    }
-
-
 
     .stat-card {
 

@@ -40,9 +40,6 @@ const otherHref = LANG_PATHS[otherLang];
       <div class="nav-indicator" aria-hidden="true"></div>
     </div>
   </div>
-
-  <div class="nav-controls">
-  </div>
 </nav>
 
 <!-- Fixed controls (outside nav to avoid pointer-events: none interference) -->
@@ -323,7 +320,7 @@ const otherHref = LANG_PATHS[otherLang];
         const first = menu.querySelector(".nav-menu-link") as HTMLElement;
 
         if (first) first.focus();
-      }, 400);
+      }, 0);
     }
 
     function closeMenu() {
@@ -362,6 +359,28 @@ const otherHref = LANG_PATHS[otherLang];
 
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && menuOpen) closeMenu();
+
+      if (e.key === "Tab" && menuOpen && menu) {
+        const focusable = Array.from(
+          menu.querySelectorAll<HTMLElement>('a[href], button, [tabindex]:not([tabindex="-1"])')
+        ).filter((el) => !el.hasAttribute("disabled"));
+
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+
+          first.focus();
+        }
+      }
     });
 
     linksMobile.forEach(function (link) {
@@ -444,18 +463,6 @@ const otherHref = LANG_PATHS[otherLang];
     align-items: center;
 
     gap: var(--space-3);
-  }
-
-  .nav-controls {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    pointer-events: auto;
-    margin-left: auto;
-    position: absolute;
-    right: var(--content-padding);
-    top: 50%;
-    transform: translateY(-50%);
   }
 
   /* ═══ BRAND ═══ */
@@ -567,7 +574,7 @@ const otherHref = LANG_PATHS[otherLang];
   }
 
   .nav-link[aria-current="true"] {
-    color: #ffffff;
+    color: var(--color-text-on-accent);
 
     font-weight: 600;
   }
@@ -581,7 +588,7 @@ const otherHref = LANG_PATHS[otherLang];
 
     left: 5px;
 
-    background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+    background: linear-gradient(135deg, var(--color-accent-hover), var(--color-accent));
 
     border-radius: 12px;
 
@@ -594,7 +601,7 @@ const otherHref = LANG_PATHS[otherLang];
 
     pointer-events: none;
 
-    box-shadow: 0 0 12px rgba(139, 92, 246, 0.3);
+    box-shadow: 0 0 12px rgba(244, 114, 182, 0.3);
   }
 
   /* ═══ FIXED CONTROLS (outside nav) ═══ */
@@ -651,14 +658,14 @@ const otherHref = LANG_PATHS[otherLang];
 
   @media (max-width: 640px) {
     .lang-toggle {
-      width: 28px;
-      height: 28px;
+      width: 44px;
+      height: 44px;
       box-shadow: none;
-      border-radius: 8px;
+      border-radius: 12px;
     }
 
     .lang-toggle__code {
-      font-size: 0.625rem;
+      font-size: 0.6875rem;
     }
   }
 
@@ -853,13 +860,12 @@ const otherHref = LANG_PATHS[otherLang];
 
     height: 300px;
 
-    background: #8b5cf6;
+    background: #F472B6;
 
     top: -10%;
 
     left: -20%;
 
-    animation: orbDrift1 12s ease-in-out infinite;
   }
 
   .orb-2 {
@@ -867,47 +873,12 @@ const otherHref = LANG_PATHS[otherLang];
 
     height: 250px;
 
-    background: #60a5fa;
+    background: #F9A8D4;
 
     bottom: -15%;
 
     right: -15%;
 
-    animation: orbDrift2 14s ease-in-out infinite;
-  }
-
-  @keyframes orbDrift1 {
-    0%,
-    100% {
-      transform: translate(0, 0) scale(1);
-    }
-
-    25% {
-      transform: translate(60px, 40px) scale(1.15);
-    }
-
-    50% {
-      transform: translate(-20px, 80px) scale(0.9);
-    }
-
-    75% {
-      transform: translate(40px, -20px) scale(1.1);
-    }
-  }
-
-  @keyframes orbDrift2 {
-    0%,
-    100% {
-      transform: translate(0, 0) scale(1);
-    }
-
-    33% {
-      transform: translate(-50px, -30px) scale(1.2);
-    }
-
-    66% {
-      transform: translate(30px, -60px) scale(0.85);
-    }
   }
 
   .menu-grid {
@@ -1253,10 +1224,6 @@ const otherHref = LANG_PATHS[otherLang];
     }
 
     .nav-desktop {
-      display: none;
-    }
-
-    .nav-controls {
       display: none;
     }
 

@@ -21,8 +21,10 @@ export default function ProjectLightbox({ projects, lang }: { projects: Project[
   const [phase, setPhase] = useState<LightboxPhase>("idle");
   const [direction, setDirection] = useState<-1 | 0 | 1>(0);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const handleOpen = useCallback((projectImages: ProjectImage[], startIndex = 0) => {
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
     setImages(projectImages);
     setIndex(startIndex);
     setDirection(0);
@@ -42,6 +44,8 @@ export default function ProjectLightbox({ projects, lang }: { projects: Project[
       setOpen(false);
       setPhase("idle");
       document.body.style.overflow = "";
+      previousFocusRef.current?.focus();
+      previousFocusRef.current = null;
     }, 300);
   }, []);
 
@@ -68,6 +72,21 @@ export default function ProjectLightbox({ projects, lang }: { projects: Project[
       if (e.key === "Escape") handleClose();
       if (e.key === "ArrowLeft") prev();
       if (e.key === "ArrowRight") next();
+      if (e.key === "Tab" && overlayRef.current) {
+        const focusable = overlayRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -89,6 +108,9 @@ export default function ProjectLightbox({ projects, lang }: { projects: Project[
       const timer = setTimeout(() => setPhase("open"), 400);
       return () => clearTimeout(timer);
     }
+    if (phase === "open") {
+      overlayRef.current?.focus();
+    }
   }, [phase]);
 
   if (!open) return null;
@@ -105,6 +127,7 @@ export default function ProjectLightbox({ projects, lang }: { projects: Project[
       role="dialog"
       aria-modal="true"
       aria-label={ui.galleryAria}
+      tabIndex={-1}
     >
       <button className="lightbox-close" onClick={handleClose} aria-label={ui.closeAria}>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">

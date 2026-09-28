@@ -12,7 +12,7 @@ const { lang } = Astro.props;
 const personal = PERSONAL[lang];
 const stats = STATS[lang];
 const ui = UI[lang];
-const { fullName, jobTitle, tagline, cvPath, availability, terminalTitle } = personal;
+const { fullName, jobTitle, tagline, cvPath, availability, terminalTitle, terminal } = personal;
 ---
 
 <section id="hero" class="section-wrapper hero-section">
@@ -144,15 +144,15 @@ const { fullName, jobTitle, tagline, cvPath, availability, terminalTitle } = per
 
         <p class="hero-terminal-line"><span class="hero-terminal-prompt">$</span> whoami</p>
 
-        <p class="hero-terminal-output">→ maria.serrano · developer</p>
+        <p class="hero-terminal-output">→ {terminal.whoami}</p>
 
         <p class="hero-terminal-line"><span class="hero-terminal-prompt">$</span> ls ./stack</p>
 
-        <p class="hero-terminal-output">laravel react python typescript mysql</p>
+        <p class="hero-terminal-output">{terminal.stack}</p>
 
         <p class="hero-terminal-line"><span class="hero-terminal-prompt">$</span> git status</p>
 
-        <p class="hero-terminal-output">✓ building the future</p>
+        <p class="hero-terminal-output">{terminal.status}</p>
 
         <p class="hero-terminal-line"><span class="hero-terminal-prompt">$</span> <span class="hero-terminal-cursor">▊</span></p>
 
@@ -210,7 +210,7 @@ const { fullName, jobTitle, tagline, cvPath, availability, terminalTitle } = per
     width: 150px;
     height: 150px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(124, 58, 237, 0.5) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(244, 114, 182, 0.5) 0%, transparent 70%);
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -350,7 +350,7 @@ const { fullName, jobTitle, tagline, cvPath, availability, terminalTitle } = per
     position: absolute;
     inset: -40px;
     border-radius: 24px;
-    background: radial-gradient(circle, rgb(124 58 237 / 0.22) 0%, transparent 70%);
+    background: radial-gradient(circle, rgb(244 114 182 / 0.22) 0%, transparent 70%);
     filter: blur(30px);
     pointer-events: none;
     z-index: -1;
@@ -432,7 +432,7 @@ const { fullName, jobTitle, tagline, cvPath, availability, terminalTitle } = per
     position: absolute;
     inset: 0;
     border-radius: 14px;
-    background: linear-gradient(135deg, rgb(124 58 237 / 0.1) 0%, transparent 45%, transparent 65%, rgb(139 92 246 / 0.08) 100%);
+    background: linear-gradient(135deg, rgb(244 114 182 / 0.1) 0%, transparent 45%, transparent 65%, rgb(244 114 182 / 0.08) 100%);
     opacity: 0;
     transition: opacity 0.5s var(--ease-out-quint);
     pointer-events: none;
@@ -513,6 +513,6 @@ const { fullName, jobTitle, tagline, cvPath, availability, terminalTitle } = per
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-bg-glow, .hero-terminal-cursor { animation: none; }
+    .hero-terminal-cursor { animation: none; }
   }
 </style>

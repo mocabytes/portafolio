@@ -140,12 +140,7 @@ export const PROJECTS: Record<Lang, Project[]> = {
         "Tienda en línea de productos artesanales que conecta a artesanos de distintas regiones con personas interesadas en adquirir piezas únicas hechas a mano. **Retos técnicos:** Integración de pasarela de pagos, gestión de inventario en tiempo real, y optimización de imágenes para carga rápida. **Resultados:** Plataforma funcional con carrito de compras, sistema de gestión de catálogo para artesanos, y arquitectura escalable para soportar múltiples vendedores. Desarrollado con Flask y Reflow para gestión del catálogo.",
       accentColor: "#5F1BF2",
       techStack: ["python", "flask", "bootstrap", "reflow"],
-      images: [
-        {
-          src: "/coming-soon.webp",
-          alt: "Página principal de Manos Creativas - Próximamente",
-        },
-      ],
+      images: [],
       screenshotPending: true,
       demoUrl: "https://github.com/mocabytes/Manos-Creativas",
       codeUrl: "https://github.com/mocabytes/Manos-Creativas",
@@ -157,11 +152,10 @@ export const PROJECTS: Record<Lang, Project[]> = {
       description:
         "Portafolio personal desarrollado con Astro y React, optimizado para performance y accesibilidad.",
       longDescription:
-        "Este portafolio personal fue diseñado para showcase de habilidades y proyectos. **Retos técnicos:** Implementación de animaciones con Motion, optimización de imágenes con Astro Image, y configuración de PWA. **Resultados:** Sitio web con puntuación perfecta en Lighthouse, animaciones fluidas, modo oscuro/claro, y arquitectura de componentes escalable. Utiliza Astro para generación estática y React para componentes interactivos.",
-      accentColor: "#7C3AED",
+        "Este portafolio personal fue diseñado para mostrar habilidades y proyectos. **Retos técnicos:** Implementación de animaciones con Motion, optimización de imágenes con Astro Image, y configuración de PWA. **Resultados:** Sitio web optimizado y accesible, animaciones fluidas, modo oscuro/claro, y arquitectura de componentes escalable. Utiliza Astro para generación estática y React para componentes interactivos.",
+      accentColor: "#BE123C",
       techStack: ["astro", "react", "typescript", "tailwindcss", "motion"],
-      images: [{ src: "/coming-soon.webp", alt: "Portafolio de Maria Serrano" }],
-      screenshotPending: true,
+      images: [{ src: "/og-image.png", alt: "Portafolio de Maria Serrano - vista principal" }],
       demoUrl: "https://mariaserrano.tech/",
       codeUrl: "https://github.com/mocabytes/portafolio",
     },
@@ -224,12 +218,7 @@ export const PROJECTS: Record<Lang, Project[]> = {
         "An online store for handmade products that connects artisans from different regions with people interested in acquiring unique handcrafted pieces. **Technical challenges:** Payment gateway integration, real-time inventory management, and image optimization for fast loading. **Results:** Functional platform with a shopping cart, a catalog management system for artisans, and a scalable architecture to support multiple sellers. Built with Flask and Reflow for catalog management.",
       accentColor: "#5F1BF2",
       techStack: ["python", "flask", "bootstrap", "reflow"],
-      images: [
-        {
-          src: "/coming-soon.webp",
-          alt: "Manos Creativas homepage - Coming soon",
-        },
-      ],
+      images: [],
       screenshotPending: true,
       demoUrl: "https://github.com/mocabytes/Manos-Creativas",
       codeUrl: "https://github.com/mocabytes/Manos-Creativas",
@@ -241,11 +230,10 @@ export const PROJECTS: Record<Lang, Project[]> = {
       description:
         "Personal portfolio built with Astro and React, optimized for performance and accessibility.",
       longDescription:
-        "This personal portfolio was designed to showcase skills and projects. **Technical challenges:** Implementing animations with Motion, image optimization with Astro Image, and PWA setup. **Results:** Website with a perfect Lighthouse score, smooth animations, dark/light mode, and a scalable component architecture. Uses Astro for static generation and React for interactive components.",
-      accentColor: "#7C3AED",
+        "This personal portfolio was designed to showcase skills and projects. **Technical challenges:** Implementing animations with Motion, image optimization with Astro Image, and PWA setup. **Results:** An optimized, accessible website, fluid animations, dark/light mode, and a scalable component architecture. Uses Astro for static generation and React for interactive components.",
+      accentColor: "#BE123C",
       techStack: ["astro", "react", "typescript", "tailwindcss", "motion"],
-      images: [{ src: "/coming-soon.webp", alt: "Maria Serrano portfolio" }],
-      screenshotPending: true,
+      images: [{ src: "/og-image.png", alt: "Maria Serrano portfolio - main view" }],
       demoUrl: "https://mariaserrano.tech/",
       codeUrl: "https://github.com/mocabytes/portafolio",
     },

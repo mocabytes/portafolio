@@ -1,5 +1,5 @@
-import { useState, useCallback, useEffect } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useState, useCallback, useEffect, useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PERSONAL } from "@data/personal";
 import { UI } from "@/i18n/ui";
 import type { Lang } from "@/i18n/lang";
@@ -29,6 +29,7 @@ const HINT_SCROLL_THRESHOLD = 200;
 export default function SocialCircles({ lang }: { lang: Lang }) {
   const ui = UI[lang].socialCircles;
   const personal = PERSONAL[lang];
+  const reducedMotion = useReducedMotion();
   const socialLinks: {
     href: string;
     label: string;
@@ -63,6 +64,7 @@ export default function SocialCircles({ lang }: { lang: Lang }) {
   const [isOpen, setIsOpen] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   const toggle = useCallback(() => {
     setDismissed(true);
@@ -84,7 +86,10 @@ export default function SocialCircles({ lang }: { lang: Lang }) {
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
+      if (e.key === "Escape") {
+        close();
+        triggerRef.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -100,11 +105,40 @@ export default function SocialCircles({ lang }: { lang: Lang }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={close}
+            tabIndex={-1}
           />
         )}
       </AnimatePresence>
 
-      <div className="social-circles-wrapper">
+      <motion.button
+        ref={triggerRef}
+        className="social-trigger"
+        onClick={toggle}
+        aria-label={isOpen ? ui.close : ui.open}
+        aria-expanded={isOpen}
+        aria-controls="social-circles-panel"
+        animate={
+          reducedMotion
+            ? { rotate: isOpen ? 45 : 0 }
+            : isOpen
+              ? { rotate: 45, y: 0 }
+              : idleFloat
+        }
+        whileHover={reducedMotion ? undefined : { scale: 1.12 }}
+        whileTap={reducedMotion ? undefined : { scale: 0.93 }}
+        transition={
+          isOpen
+            ? { type: "spring", stiffness: 300, damping: 22 }
+            : {
+                rotate: { type: "spring", stiffness: 300, damping: 22 },
+                y: { duration: 0.3, ease: "easeOut" },
+              }
+        }
+      >
+        <img src="/favicon.svg" alt="" aria-hidden="true" width="26" height="26" />
+      </motion.button>
+
+      <div id="social-circles-panel" className="social-circles-wrapper">
         <AnimatePresence>
           {isOpen &&
             socialLinks.map((link, i) => {
@@ -121,18 +155,22 @@ export default function SocialCircles({ lang }: { lang: Lang }) {
                   href={link.href}
                   className="social-circle"
                   aria-label={link.label}
-                  initial={{ scale: 0, opacity: 0, y: 10 }}
-                  animate={{ scale: 1, opacity: 1, y: 0 }}
-                  exit={{ scale: 0, opacity: 0, y: -10 }}
-                  whileHover={{
-                    scale: 1.12,
-                    borderColor: "var(--color-accent)",
-                    color: "var(--color-text-primary)",
-                  }}
-                  whileTap={{ scale: 0.93 }}
+                  initial={reducedMotion ? false : { scale: 0, opacity: 0, y: 10 }}
+                  animate={reducedMotion ? { scale: 1, opacity: 1, y: 0 } : { scale: 1, opacity: 1, y: 0 }}
+                  exit={reducedMotion ? { scale: 1, opacity: 1, y: 0 } : { scale: 0, opacity: 0, y: -10 }}
+                  whileHover={
+                    reducedMotion
+                      ? undefined
+                      : {
+                          scale: 1.12,
+                          borderColor: "var(--color-accent)",
+                          color: "var(--color-text-primary)",
+                        }
+                  }
+                  whileTap={reducedMotion ? undefined : { scale: 0.93 }}
                   transition={{
                     ...enterSpring,
-                    delay: (socialLinks.length - 1 - i) * 0.04,
+                    delay: reducedMotion ? 0 : (socialLinks.length - 1 - i) * 0.04,
                   }}
                   onClick={() => setTimeout(close, 120)}
                   {...extraProps}
@@ -162,28 +200,6 @@ export default function SocialCircles({ lang }: { lang: Lang }) {
           )}
         </AnimatePresence>
       </div>
-
-      <motion.button
-        className="social-trigger"
-        onClick={toggle}
-        aria-label={isOpen ? ui.close : ui.open}
-        aria-expanded={isOpen}
-        animate={isOpen ? { rotate: 45, y: 0 } : idleFloat}
-        whileHover={{
-          scale: 1.12,
-        }}
-        whileTap={{ scale: 0.93 }}
-        transition={
-          isOpen
-            ? { type: "spring", stiffness: 300, damping: 22 }
-            : {
-                rotate: { type: "spring", stiffness: 300, damping: 22 },
-                y: { duration: 0.3, ease: "easeOut" },
-              }
-        }
-      >
-        <img src="/favicon.svg" alt="" aria-hidden="true" width="26" height="26" />
-      </motion.button>
 
       <style>{`
         .social-container {
@@ -291,6 +307,12 @@ export default function SocialCircles({ lang }: { lang: Lang }) {
 
         .social-trigger img {
           display: block;
+        }
+
+        .social-trigger:focus-visible,
+        .social-circle:focus-visible {
+          outline: 2px solid var(--color-accent);
+          outline-offset: 2px;
         }
 
         @media (prefers-reduced-motion: reduce) {

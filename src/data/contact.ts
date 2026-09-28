@@ -67,7 +67,7 @@ export const CONTACT_TEXT: Record<Lang, ContactText> = {
     info: {
       contactTitle: "Información de contacto",
       availabilityTitle: "Disponibilidad",
-      cvTitle: "Curriculum",
+      cvTitle: "Currículum",
       cvDownload: "Descargar CV",
       socialTitle: "Social",
       copied: "Copiado",

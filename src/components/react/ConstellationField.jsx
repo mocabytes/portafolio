@@ -75,7 +75,7 @@ const ConstellationField = ({
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < effectiveLinkDistance) {
             const alpha = (1 - dist / effectiveLinkDistance) * 0.16;
-            ctx.strokeStyle = `rgba(124, 58, 237, ${alpha})`;
+            ctx.strokeStyle = `rgba(244, 114, 182, ${alpha})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -86,7 +86,7 @@ const ConstellationField = ({
       }
 
       for (const p of points) {
-        ctx.fillStyle = "rgba(167, 139, 250, 0.6)";
+        ctx.fillStyle = "rgba(249, 168, 212, 0.6)";
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();

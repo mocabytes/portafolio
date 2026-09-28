@@ -1,7 +1,6 @@
 ---
-import ProjectCardGrid from "@components/react/ProjectCardGrid.tsx";
+import ProjectBrowser from "@components/react/ProjectBrowser.tsx";
 import ProjectLightbox from "@components/react/ProjectLightbox.tsx";
-import ProjectSearch from "@components/react/ProjectSearch.tsx";
 import ProjectTour from "@components/react/ProjectTour.tsx";
 import { PROJECTS } from "@data/projects";
 import { UI } from "@/i18n/ui";
@@ -17,7 +16,7 @@ const ui = UI[lang];
 ---
 
 <section id="proyectos" class="section-wrapper projects-section">
-  <div class="code-snippet code-snippet--top" aria-hidden="true">{`npm install portfolio@latest\n→ ✓ installed 128 packages\n$ ls -la src/\ndrwxr-xr-x  components\n-rw-r--r--  data.ts\n$ git push --set-upstream origin main`}</div>
+  <div class="code-snippet code-snippet--top" aria-hidden="true">{`$ ls -la src/\ndrwxr-xr-x  components\n-rw-r--r--  data.ts\n$ git push --set-upstream origin main\n→ ✓ deployed`}</div>
   <div class="code-snippet code-snippet--bottom" aria-hidden="true">{`const stack = {\n  laravel: "api",\n  react: "spa",\n  python: "etl",\n  mysql: "persist",\n};\nmodule.exports = stack;`}</div>
   <div class="section-heading reveal-item">
     <h2 class="title-block">
@@ -27,50 +26,10 @@ const ui = UI[lang];
     </h2>
   </div>
 
-  <ProjectSearch projects={projects} lang={lang} client:idle />
-
-  <div class="projects-filters reveal-item">
-    <button class="filter-btn filter-btn--active" data-filter="all">{ui.projectsFilters.all}</button>
-    <button class="filter-btn" data-filter="development">{ui.projectsFilters.development}</button>
-    <button class="filter-btn" data-filter="deployed">{ui.projectsFilters.deployed}</button>
-  </div>
-
-  <ProjectCardGrid projects={projects} lang={lang} client:visible />
+  <ProjectBrowser projects={projects} lang={lang} client:visible />
   <ProjectLightbox projects={projects} lang={lang} client:idle />
   <ProjectTour projects={projects} lang={lang} client:idle />
 </section>
-
-<script>
-  (function() {
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    filterButtons.forEach(button => {
-      const buttonEl = button as HTMLElement;
-      buttonEl.addEventListener('click', () => {
-        const filter = buttonEl.dataset.filter;
-
-        filterButtons.forEach(btn => {
-          const btnEl = btn as HTMLElement;
-          btnEl.classList.remove('filter-btn--active');
-        });
-        buttonEl.classList.add('filter-btn--active');
-
-        projectCards.forEach(card => {
-          const cardEl = card as HTMLElement;
-          const status = cardEl.dataset.status;
-          if (filter === 'all' || status === filter) {
-            cardEl.style.display = '';
-            cardEl.classList.add('reveal-item');
-          } else {
-            cardEl.style.display = 'none';
-            cardEl.classList.remove('reveal-item');
-          }
-        });
-      });
-    });
-  })();
-</script>
 
 <style>
   .projects-section {
@@ -81,51 +40,9 @@ const ui = UI[lang];
     padding: 24px;
   }
 
-  .projects-filters {
-    display: flex;
-    gap: var(--space-3);
-    margin-bottom: var(--space-8);
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .filter-btn {
-    padding: 0.5rem 1rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--color-text-secondary);
-    background: var(--color-bg-elevated);
-    border: 1px solid var(--color-border-default);
-    border-radius: 20px;
-    cursor: pointer;
-    transition: all 0.2s var(--ease-out-quint);
-  }
-
-  .filter-btn:hover {
-    color: var(--color-text-primary);
-    border-color: var(--color-accent);
-    background: var(--color-accent-muted);
-  }
-
-  .filter-btn--active {
-    color: var(--color-text-primary);
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-  }
-
   @media (max-width: 640px) {
     .projects-section {
       padding: var(--space-6) var(--space-4);
-    }
-
-    .projects-filters {
-      gap: var(--space-2);
-    }
-
-    .filter-btn {
-      padding: 0.4rem 0.8rem;
-      font-size: 0.6875rem;
     }
   }
 </style>

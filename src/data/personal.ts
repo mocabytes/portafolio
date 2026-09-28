@@ -26,6 +26,11 @@ export interface PersonalInfo {
   tagline: string;
   bio: string;
   terminalTitle: string;
+  terminal: {
+    whoami: string;
+    stack: string;
+    status: string;
+  };
   jobTitle: string;
 }
 
@@ -47,6 +52,11 @@ export const PERSONAL: Record<Lang, PersonalInfo> = {
     tagline: "Construyendo software. Conectando infraestructura.",
     bio: "Soy estudiante de Ingeniería Informática con un perfil híbrido que integra la lógica del desarrollo y la gestión de infraestructura de redes. Gracias a mi nivel de inglés C1 certificado, me enfoco en diseñar aplicaciones estructuradas, optimizar flujos operativos y resolver problemas complejos mediante soluciones basadas en datos.",
     terminalTitle: "/mocabyte — bash — 80×24",
+    terminal: {
+      whoami: "maria.serrano · desarrolladora",
+      stack: "laravel react python typescript mysql",
+      status: "✓ construyendo el futuro",
+    },
     jobTitle: "Desarrolladora",
   },
   en: {
@@ -66,6 +76,11 @@ export const PERSONAL: Record<Lang, PersonalInfo> = {
     tagline: "Building software. Connecting infrastructure.",
     bio: "I am a Computer Engineering student with a hybrid profile that combines development logic and network infrastructure management. Thanks to my certified C1 English level, I focus on designing structured applications, optimizing operational flows, and solving complex problems with data-driven solutions.",
     terminalTitle: "/mocabyte — bash — 80×24",
+    terminal: {
+      whoami: "maria.serrano · developer",
+      stack: "laravel react python typescript mysql",
+      status: "✓ building the future",
+    },
     jobTitle: "Developer",
   },
 };
@@ -73,7 +88,7 @@ export const PERSONAL: Record<Lang, PersonalInfo> = {
 export const STATS: Record<Lang, StatConfig[]> = {
   es: [
     {
-      target: 1,
+      target: 5,
       prefix: "+",
       label: "Años de Experiencia",
       variant: "default",
@@ -82,28 +97,28 @@ export const STATS: Record<Lang, StatConfig[]> = {
     {
       target: 3,
       prefix: "+",
-      label: "Proyectos Completados",
+      label: "Proyectos Construidos",
       variant: "alt",
       duration: 2500,
     },
     {
-      target: 6,
+      target: 18,
       prefix: "+",
-      label: "Tecnologías Dominadas",
+      label: "Tecnologías en mi Stack",
       variant: "cyan",
       duration: 2500,
     },
     {
-      target: 100,
-      suffix: "%",
-      label: "Inglés C1 Certificado",
+      target: 4,
+      prefix: "+",
+      label: "Certificaciones",
       variant: "red",
       duration: 2500,
     },
   ],
   en: [
     {
-      target: 1,
+      target: 5,
       prefix: "+",
       label: "Years of Experience",
       variant: "default",
@@ -112,21 +127,21 @@ export const STATS: Record<Lang, StatConfig[]> = {
     {
       target: 3,
       prefix: "+",
-      label: "Completed Projects",
+      label: "Projects Built",
       variant: "alt",
       duration: 2500,
     },
     {
-      target: 6,
+      target: 18,
       prefix: "+",
-      label: "Technologies Mastered",
+      label: "Technologies in My Stack",
       variant: "cyan",
       duration: 2500,
     },
     {
-      target: 100,
-      suffix: "%",
-      label: "Certified C1 English",
+      target: 4,
+      prefix: "+",
+      label: "Certifications",
       variant: "red",
       duration: 2500,
     },

@@ -100,7 +100,7 @@ export const POST: APIRoute = async ({ request }) => {
       });
     }
 
-    if (name.length > 100 || message.length > 5000) {
+    if (name.length > 100 || email.length > 254 || message.length > 1000) {
       return new Response(
         JSON.stringify({ error: msgs.tooLong }),
         { status: 400, headers: { "Content-Type": "application/json" } }
@@ -115,11 +115,18 @@ export const POST: APIRoute = async ({ request }) => {
       });
     }
 
+    const escapeHtml = (value: string) =>
+      value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
     const subject = msgs.subject.replace("{name}", name);
     const text = msgs.emailText
       .replace("{name}", name)
       .replace("{email}", email)
       .replace("{message}", message);
+
+    const safeName = escapeHtml(name);
+    const safeEmail = escapeHtml(email);
+    const safeMessage = escapeHtml(message);
 
     const { error } = await resend.emails.send({
       from: "Portafolio <web@mariaserrano.tech>",
@@ -143,7 +150,7 @@ export const POST: APIRoute = async ({ request }) => {
 
                   <!-- Header -->
                   <tr>
-                    <td style="background:linear-gradient(135deg,#7c3aed 0%,#a78bfa 100%);padding:36px 40px 32px;">
+                    <td style="background:linear-gradient(135deg,#BE185D 0%,#FDA4AF 100%);padding:36px 40px 32px;">
                       <p style="margin:0 0 4px;font-size:12px;font-weight:600;color:#ddd6fe;text-transform:uppercase;letter-spacing:0.12em;">mariaserrano.tech</p>
                       <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#ffffff;line-height:1.2;letter-spacing:-0.02em;">
                         Hola, Maria 👋
@@ -157,7 +164,7 @@ export const POST: APIRoute = async ({ request }) => {
                   <!-- Divider accent -->
                   <tr>
                     <td style="padding:0;">
-                      <div style="height:3px;background:linear-gradient(90deg,#7c3aed,#c4b5fd,transparent);"></div>
+                      <div style="height:3px;background:linear-gradient(90deg,#BE185D,#FDA4AF,transparent);"></div>
                     </td>
                   </tr>
 
@@ -169,31 +176,31 @@ export const POST: APIRoute = async ({ request }) => {
                       <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-bottom:28px;">
                         <tr>
                           <td style="padding-bottom:20px;border-bottom:1px solid #f3f4f6;">
-                            <p style="margin:0 0 4px;font-size:10px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:0.1em;">Nombre</p>
-                            <p style="margin:0;font-size:16px;font-weight:600;color:#111827;">${name}</p>
+                            <p style="margin:0 0 4px;font-size:10px;font-weight:700;color:#BE185D;text-transform:uppercase;letter-spacing:0.1em;">Nombre</p>
+                            <p style="margin:0;font-size:16px;font-weight:600;color:#111827;">${safeName}</p>
                           </td>
                         </tr>
                         <tr>
                           <td style="padding-top:20px;">
-                            <p style="margin:0 0 4px;font-size:10px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:0.1em;">Email</p>
-                            <a href="mailto:${email}" style="font-size:16px;color:#7c3aed;text-decoration:none;font-weight:500;">${email}</a>
+                            <p style="margin:0 0 4px;font-size:10px;font-weight:700;color:#BE185D;text-transform:uppercase;letter-spacing:0.1em;">Email</p>
+                            <a href="mailto:${safeEmail}" style="font-size:16px;color:#BE185D;text-decoration:none;font-weight:500;">${safeEmail}</a>
                           </td>
                         </tr>
                       </table>
 
                       <!-- Message block -->
-                      <p style="margin:0 0 10px;font-size:10px;font-weight:700;color:#7c3aed;text-transform:uppercase;letter-spacing:0.1em;">Mensaje</p>
-                      <div style="border-left:3px solid #a78bfa;background:#faf5ff;border-radius:0 8px 8px 0;padding:18px 20px;">
-                        <p style="margin:0;font-size:14px;color:#374151;line-height:1.7;white-space:pre-wrap;">${message}</p>
+                      <p style="margin:0 0 10px;font-size:10px;font-weight:700;color:#BE185D;text-transform:uppercase;letter-spacing:0.1em;">Mensaje</p>
+                      <div style="border-left:3px solid #FDA4AF;background:#FFF1F2;border-radius:0 8px 8px 0;padding:18px 20px;">
+                        <p style="margin:0;font-size:14px;color:#374151;line-height:1.7;white-space:pre-wrap;">${safeMessage}</p>
                       </div>
 
                       <!-- CTA -->
                       <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:32px;">
                         <tr>
                           <td align="center">
-                            <a href="mailto:${email}?subject=Re: Tu mensaje en mariaserrano.tech"
-                               style="display:inline-block;background:#7c3aed;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;padding:13px 32px;border-radius:8px;letter-spacing:0.01em;">
-                              Responder a ${name}
+                            <a href="mailto:${safeEmail}?subject=Re: Tu mensaje en mariaserrano.tech"
+                               style="display:inline-block;background:#BE185D;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;padding:13px 32px;border-radius:8px;letter-spacing:0.01em;">
+                              Responder a ${safeName}
                             </a>
                           </td>
                         </tr>
@@ -204,10 +211,10 @@ export const POST: APIRoute = async ({ request }) => {
 
                   <!-- Footer -->
                   <tr>
-                    <td style="background:#faf5ff;border-top:1px solid #ede9fe;padding:20px 40px;">
-                      <p style="margin:0;font-size:12px;color:#a78bfa;text-align:center;line-height:1.5;">
+                    <td style="background:#FFF1F2;border-top:1px solid #ede9fe;padding:20px 40px;">
+                      <p style="margin:0;font-size:12px;color:#FDA4AF;text-align:center;line-height:1.5;">
                         Enviado desde el formulario de contacto de
-                        <a href="https://mariaserrano.tech" style="color:#7c3aed;text-decoration:none;font-weight:600;">mariaserrano.tech</a>
+                        <a href="https://mariaserrano.tech" style="color:#BE185D;text-decoration:none;font-weight:600;">mariaserrano.tech</a>
                       </p>
                     </td>
                   </tr>

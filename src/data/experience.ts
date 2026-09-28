@@ -80,7 +80,7 @@ export const EXPERIENCE: Record<Lang, ExperienceItem[]> = {
         "Managed network infrastructure and incident tracking during 180 hours of professional internship within the General Technology and Operations Management (GTO), ensuring operational continuity.",
         "Produced specialized technical documentation to standardize support processes and optimize system troubleshooting.",
       ],
-      technologies: ["redes", "soporte", "documentación", "infraestructura", "monitoreo"],
+      technologies: ["networking", "support", "documentation", "infrastructure", "monitoring"],
     },
     {
       company: "Canguro",
@@ -94,7 +94,7 @@ export const EXPERIENCE: Record<Lang, ExperienceItem[]> = {
         "Diagnosed and resolved hardware and software technical issues across 150+ devices, maintaining a high standard of quality and user satisfaction under pressure.",
         "Coordinated technical onboarding for new hires, standardizing the Odoo ERP and operational flows to shorten the team's learning curve.",
       ],
-      technologies: ["odoo", "soporte", "hardware", "software", "ventas", "gestión"],
+      technologies: ["odoo", "support", "hardware", "software", "sales", "management"],
     },
   ],
 };

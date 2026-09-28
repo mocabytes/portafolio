@@ -30,26 +30,47 @@ export default function AnimatedCounter({
     const el = ref.current;
     if (!el) return;
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const run = () => {
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      if (reducedMotion.matches) {
+        startedRef.current = true;
+        setCount(target);
+        return;
+      }
+      startedRef.current = true;
+      const startTime = performance.now();
+
+      const step = (now: number) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = easeOutExpo(progress);
+        setCount(Math.round(eased * target));
+
+        if (progress < 1) {
+          rafRef.current = requestAnimationFrame(step);
+        }
+      };
+
+      rafRef.current = requestAnimationFrame(step);
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !startedRef.current) {
-          startedRef.current = true;
+          run();
           if (once) observer.disconnect();
-
-          const startTime = performance.now();
-
-          const step = (now: number) => {
-            const elapsed = now - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const eased = easeOutExpo(progress);
-            setCount(Math.round(eased * target));
-
-            if (progress < 1) {
-              rafRef.current = requestAnimationFrame(step);
-            }
-          };
-
-          rafRef.current = requestAnimationFrame(step);
+        } else if (!entry.isIntersecting && !once) {
+          startedRef.current = false;
+          if (rafRef.current !== null) {
+            cancelAnimationFrame(rafRef.current);
+            rafRef.current = null;
+          }
+          setCount(0);
         }
       },
       { threshold: 0.3 }
@@ -59,7 +80,7 @@ export default function AnimatedCounter({
 
     return () => {
       observer.disconnect();
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     };
   }, [target, duration, once]);
 

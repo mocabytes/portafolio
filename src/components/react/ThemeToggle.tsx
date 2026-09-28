@@ -14,25 +14,21 @@ interface ThemeToggleProps {
  */
 export default function ThemeToggle({ lang }: ThemeToggleProps) {
   const ui = UI[lang].themeToggle;
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    if (typeof window !== "undefined") {
-      const isDark = document.documentElement.classList.contains("dark");
-      return isDark ? "dark" : "light";
-    }
-    return "dark";
-  });
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   useEffect(() => {
-    const handler = () => {
+    const syncTheme = () => {
       const isDark = document.documentElement.classList.contains("dark");
       setTheme(isDark ? "dark" : "light");
     };
 
-    const observer = new MutationObserver(handler);
+    const observer = new MutationObserver(syncTheme);
     observer.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["class"],
     });
+
+    queueMicrotask(syncTheme);
 
     return () => observer.disconnect();
   }, []);
@@ -131,33 +127,45 @@ export default function ThemeToggle({ lang }: ThemeToggleProps) {
           transform: scale(0.95);
         }
 
+        .theme-toggle:focus-visible {
+          outline: 2px solid var(--color-accent);
+          outline-offset: 2px;
+        }
+
         .theme-toggle svg {
           display: block;
         }
 
         @media (max-width: 640px) {
           .theme-toggle-wrapper {
-            width: 28px;
-            height: 28px;
-            margin-top: 8px;
+            width: 44px;
+            height: 44px;
+            overflow: visible;
           }
 
           .theme-toggle {
-            width: 28px;
-            height: 28px;
+            width: 44px;
+            height: 44px;
+            margin-top: 0;
             box-shadow: none;
             transition: none;
-            border-radius: 8px;
+            border-radius: 12px;
+            position: relative;
           }
 
           .theme-toggle:hover,
-          .theme-toggle:active,
-          .theme-toggle:focus {
+          .theme-toggle:active {
             border-color: var(--color-border-default);
             color: var(--color-text-secondary);
             background: var(--color-bg-glass-nav);
             transform: none;
             box-shadow: none;
+          }
+
+          .theme-toggle:focus-visible {
+            outline: 2px solid var(--color-accent);
+            outline-offset: 2px;
+            border-color: transparent;
           }
 
           .theme-toggle svg {

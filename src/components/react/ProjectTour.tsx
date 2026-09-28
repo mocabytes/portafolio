@@ -69,12 +69,14 @@ export default function ProjectTour({ projects, lang }: { projects: Project[]; l
   const [direction, setDirection] = useState<-1 | 0 | 1>(0);
   const [playing, setPlaying] = useState(false);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
   const reducedMotion =
     typeof window !== "undefined" &&
     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
   const handleOpen = useCallback(
     (tourSteps: ProjectTourStep[], projectImages: Project["images"]) => {
+      previousFocusRef.current = document.activeElement as HTMLElement | null;
       setSteps(tourSteps);
       setImages(projectImages);
       setIndex(0);
@@ -101,6 +103,8 @@ export default function ProjectTour({ projects, lang }: { projects: Project[]; l
       setOpen(false);
       setPhase("idle");
       document.body.style.overflow = "";
+      previousFocusRef.current?.focus();
+      previousFocusRef.current = null;
     }, 300);
   }, []);
 
@@ -145,6 +149,21 @@ export default function ProjectTour({ projects, lang }: { projects: Project[]; l
       if (e.key === "Escape") handleClose();
       if (e.key === "ArrowLeft") prev();
       if (e.key === "ArrowRight") next();
+      if (e.key === "Tab" && overlayRef.current) {
+        const focusable = overlayRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -166,6 +185,9 @@ export default function ProjectTour({ projects, lang }: { projects: Project[]; l
       const timer = setTimeout(() => setPhase("open"), 400);
       return () => clearTimeout(timer);
     }
+    if (phase === "open") {
+      overlayRef.current?.focus();
+    }
   }, [phase]);
 
   if (!open) return null;
@@ -183,6 +205,7 @@ export default function ProjectTour({ projects, lang }: { projects: Project[]; l
       role="dialog"
       aria-modal="true"
       aria-label={step ? ui.tourAria(step.title) : undefined}
+      tabIndex={-1}
     >
       <button className="tour-close" onClick={handleClose} aria-label={ui.closeAria}>
         <CloseIcon />

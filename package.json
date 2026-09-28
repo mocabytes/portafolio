@@ -13,7 +13,7 @@
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,astro,css,md,json}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,astro,css,md,json}\"",
     "a11y": "node scripts/a11y-test.js",
-    "a11y:ci": "npm run build && npm run preview & sleep 5 && npm run a11y",
+    "a11y:ci": "npm run build && astro dev --port 4321 & sleep 5 && npm run a11y",
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:run": "vitest run",

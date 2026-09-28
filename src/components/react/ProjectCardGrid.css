@@ -250,15 +250,23 @@
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 550;
-  color: var(--card-accent);
+  color: color-mix(in srgb, var(--card-accent) 62%, white);
   cursor: pointer;
   line-height: inherit;
   vertical-align: baseline;
   transition: color 0.2s var(--ease-out-quint);
 }
 
+[data-theme="light"] .gallery-card__inline-expand {
+  color: color-mix(in srgb, var(--card-accent) 70%, black);
+}
+
 .gallery-card__inline-expand:hover {
-  color: color-mix(in srgb, var(--card-accent) 85%, white);
+  color: color-mix(in srgb, var(--card-accent) 72%, white);
+}
+
+[data-theme="light"] .gallery-card__inline-expand:hover {
+  color: color-mix(in srgb, var(--card-accent) 55%, black);
 }
 
 .gallery-card__tech {
@@ -339,14 +347,14 @@
 }
 
 .gallery-card__btn--demo {
-  color: var(--color-text-primary);
-  background: var(--card-accent);
-  border: 1px solid var(--card-accent);
+  color: #fff;
+  background: color-mix(in srgb, var(--card-accent) 88%, black);
+  border: 1px solid color-mix(in srgb, var(--card-accent) 88%, black);
 }
 
 .gallery-card__btn--demo:hover {
-  color: var(--color-text-primary);
-  background: color-mix(in srgb, var(--card-accent) 85%, white);
+  color: #fff;
+  background: color-mix(in srgb, var(--card-accent) 80%, black);
   box-shadow: 0 0 20px var(--card-accent-muted);
 }
 
@@ -363,16 +371,33 @@
 }
 
 .gallery-card__btn--tour {
-  color: var(--card-accent);
+  color: color-mix(in srgb, var(--card-accent) 62%, white);
   background: transparent;
   border: 1px solid color-mix(in srgb, var(--card-accent) 45%, transparent);
 }
 
+[data-theme="light"] .gallery-card__btn--tour {
+  color: color-mix(in srgb, var(--card-accent) 70%, black);
+}
+
 .gallery-card__btn--tour:hover {
-  color: var(--color-text-primary);
-  background: var(--card-accent);
-  border-color: var(--card-accent);
+  color: #fff;
+  background: color-mix(in srgb, var(--card-accent) 88%, black);
+  border-color: color-mix(in srgb, var(--card-accent) 88%, black);
   box-shadow: 0 0 20px var(--card-accent-muted);
+}
+
+.no-results {
+  width: 100%;
+  max-width: 1200px;
+  padding: var(--space-10) var(--content-padding);
+  text-align: center;
+}
+
+.no-results p {
+  font-family: var(--font-mono);
+  font-size: var(--text-body-sm);
+  color: var(--color-text-secondary);
 }
 
 /* Responsive */

@@ -3,7 +3,7 @@ import { Renderer, Camera, Geometry, Program, Mesh } from "ogl";
 
 import "./Particles.css";
 
-const defaultColors = ["#7C3AED", "#8B5CF6", "#A78BFA"];
+const defaultColors = ["#F472B6", "#F472B6", "#F9A8D4"];
 
 const hexToRgb = (hex) => {
   hex = hex.replace(/^#/, "");
@@ -192,6 +192,8 @@ const Particles = ({
 
     const particles = new Mesh(gl, { mode: gl.POINTS, geometry, program });
 
+    const pausedRef = { current: false };
+
     let animationFrameId;
     let lastTime = performance.now();
     let elapsed = 0;
@@ -229,7 +231,6 @@ const Particles = ({
 
     animationFrameId = requestAnimationFrame(update);
 
-    const pausedRef = { current: false };
     const io = new IntersectionObserver(
       ([entry]) => {
         pausedRef.current = !entry.isIntersecting;

@@ -22,7 +22,7 @@ export const STRENGTHS: Record<Lang, StrengthCard[]> = {
   es: [
     {
       column: "hire",
-      title: "Sinergía en sistemas y desarrollo",
+      title: "Sinergia en sistemas y desarrollo",
       description:
         "Tengo la versatilidad para moverme fluidamente entre el desarrollo de software y la infraestructura de redes o soporte técnico de sistemas.",
       icon: "multitool",

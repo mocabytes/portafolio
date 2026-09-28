@@ -139,7 +139,7 @@ export default function ProjectCard({
     );
   }, [project.id]);
 
-  const accent = project.accentColor || "#8B5CF6";
+  const accent = project.accentColor || "#F472B6";
   const mainImage = project.images[0];
   const hasGallery = project.images.length > 1;
 

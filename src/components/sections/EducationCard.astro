@@ -117,10 +117,10 @@ const ringDash = getProgressRingDash(education);
   }
 
   .edu-card:hover {
-    border-color: rgb(139 92 246 / 0.25);
+    border-color: rgb(244 114 182 / 0.25);
     box-shadow:
       0 8px 40px rgb(0 0 0 / 0.45),
-      0 0 60px rgb(139 92 246 / 0.06);
+      0 0 60px rgb(244 114 182 / 0.06);
     transform: translateY(-3px);
   }
 
@@ -163,7 +163,7 @@ const ringDash = getProgressRingDash(education);
     transition: opacity 0.8s var(--ease-out-quint);
     background: radial-gradient(
       ellipse 60% 50% at 30% 50%,
-      rgb(139 92 246 / 0.08) 0%,
+      rgb(244 114 182 / 0.08) 0%,
       transparent 60%
     );
   }
@@ -286,19 +286,19 @@ const ringDash = getProgressRingDash(education);
   }
 
   .edu-gpa-ring__track {
-    stroke: rgb(139 92 246 / 0.12);
+    stroke: rgb(244 114 182 / 0.12);
   }
 
   .edu-gpa-ring__fill {
     stroke: var(--color-accent);
-    filter: drop-shadow(0 0 6px rgb(139 92 246 / 0.4));
+    filter: drop-shadow(0 0 6px rgb(244 114 182 / 0.4));
     transition:
       stroke-dashoffset 1.2s var(--ease-out-expo),
       filter 0.6s var(--ease-out-quint);
   }
 
   .edu-card:hover .edu-gpa-ring__fill {
-    filter: drop-shadow(0 0 12px rgb(139 92 246 / 0.7));
+    filter: drop-shadow(0 0 12px rgb(244 114 182 / 0.7));
   }
 
   .edu-gpa-ring__content {
@@ -325,39 +325,6 @@ const ringDash = getProgressRingDash(education);
     color: var(--color-text-tertiary);
     text-transform: uppercase;
     letter-spacing: 0.1em;
-  }
-
-  .edu-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: 0.625rem 1.25rem;
-    font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--color-text-primary);
-    background: var(--color-accent);
-    border: 1px solid var(--color-accent);
-    border-radius: 10px;
-    text-decoration: none;
-    cursor: pointer;
-    transition:
-      background 0.2s var(--ease-out-quint),
-      border-color 0.2s var(--ease-out-quint),
-      transform 0.2s var(--ease-spring),
-      box-shadow 0.2s var(--ease-out-quint);
-    white-space: nowrap;
-  }
-
-  .edu-cta:hover {
-    background: var(--color-accent-hover);
-    border-color: var(--color-accent-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 20px rgb(139 92 246 / 0.35);
-  }
-
-  .edu-cta:active {
-    transform: scale(0.97);
   }
 
   @media (max-width: 640px) {

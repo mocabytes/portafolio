@@ -58,17 +58,18 @@ function TechCard({ id, name, color }: TechCardProps) {
   useEffect(() => {
     const card = cardRef.current;
     if (!card) return;
-    card.addEventListener("mousemove", handleMouseMove, { passive: true });
-    card.addEventListener("mouseleave", handleMouseLeave);
-    card.addEventListener("mouseenter", () => {
+    const handleMouseEnter = () => {
       if (innerRef.current) {
         innerRef.current.style.transition = "transform 0.1s ease-out";
       }
-    });
+    };
+    card.addEventListener("mousemove", handleMouseMove, { passive: true });
+    card.addEventListener("mouseleave", handleMouseLeave);
+    card.addEventListener("mouseenter", handleMouseEnter);
     return () => {
       card.removeEventListener("mousemove", handleMouseMove);
       card.removeEventListener("mouseleave", handleMouseLeave);
-      card.removeEventListener("mouseenter", () => {});
+      card.removeEventListener("mouseenter", handleMouseEnter);
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
         rafRef.current = null;
