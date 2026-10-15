@@ -7,6 +7,7 @@ import { PERSONAL } from "@data/personal";
 import { UI } from "@/i18n/ui";
 import { LANG_HTML_LOCALES, LANG_LOCALES, LANG_PATHS, type Lang } from "@/i18n/lang";
 import { pwaInfo } from "virtual:pwa-info";
+import SpeedInsights from "@vercel/speed-insights/astro";
 
 export interface Props {
   lang: Lang;
@@ -160,6 +161,7 @@ const webSiteSchemaData = {
     <div id="main-content">
       <slot />
     </div>
+    <SpeedInsights />
 
     <script>
       (function () {
